@@ -1,0 +1,6 @@
+{
+  "name": "SellerKit — E-Commerce Seller Tools & Calculators",
+  "description": "30 free, 100% client-side e-commerce seller tools for Amazon, Shopify, Etsy, eBay, TikTok Shop, and WooCommerce. Calculate profit margins, ROAS, DIM weight, crop 4x6 thermal labels, and generate variant CSVs locally in your browser.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

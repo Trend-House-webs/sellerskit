@@ -1,6 +1,3 @@
-import JSZip from 'jszip';
-import { jsPDF } from 'jspdf';
-import { PDFDocument, StandardFonts, rgb } from 'pdf-lib';
 import JsBarcode from 'jsbarcode';
 
 export function downloadCSV(filename: string, headers: string[], rows: (string | number)[][]) {
@@ -55,6 +52,7 @@ export function generateBarcodeDataUrl(code: string): string {
 }
 
 export async function generateDemoShippingSheetPdfBytes(): Promise<Uint8Array> {
+  const { PDFDocument, StandardFonts, rgb } = await import('pdf-lib');
   const pdfDoc = await PDFDocument.create();
   // Standard 8.5 x 11 inch Letter page in points (612 x 792)
   const page = pdfDoc.addPage([612, 792]);
@@ -81,7 +79,7 @@ export async function generateDemoShippingSheetPdfBytes(): Promise<Uint8Array> {
     color: rgb(0.06, 0.09, 0.16),
   });
 
-  page.drawText('FROM: SELLERKIT FULFILLMENT WAREHOUSE', {
+  page.drawText('FROM: SELLERSKIT FULFILLMENT WAREHOUSE', {
     x: labelX + 16,
     y: labelY + 372,
     size: 8.5,
@@ -125,7 +123,6 @@ export async function generateDemoShippingSheetPdfBytes(): Promise<Uint8Array> {
     color: rgb(0.06, 0.09, 0.16),
   });
 
-  // Simulated tracking bar area
   for (let i = 0; i < 42; i++) {
     const barW = i % 3 === 0 ? 3.5 : 1.5;
     page.drawRectangle({
@@ -164,8 +161,9 @@ export interface CropRegionPct {
 export async function exportCropped4x6LabelPdf(
   sourcePdfBytes: Uint8Array | null,
   region: CropRegionPct,
-  filename = 'sellerkit-4x6-thermal-label.pdf'
+  filename = 'sellerskit-4x6-thermal-label.pdf'
 ) {
+  const { PDFDocument } = await import('pdf-lib');
   const bytes = sourcePdfBytes || (await generateDemoShippingSheetPdfBytes());
   const srcDoc = await PDFDocument.load(bytes);
   const outDoc = await PDFDocument.create();
@@ -177,7 +175,6 @@ export async function exportCropped4x6LabelPdf(
   const cropX = (region.xPct / 100) * width;
   const cropW = (region.widthPct / 100) * width;
   const cropH = (region.heightPct / 100) * height;
-  // PDF Y starts at bottom-left
   const cropY = height - ((region.yPct + region.heightPct) / 100) * height;
 
   const [embeddedPage] = await outDoc.embedPages([firstPage], [
@@ -189,7 +186,6 @@ export async function exportCropped4x6LabelPdf(
     },
   ]);
 
-  // 4x6 inches at 72 DPI = 288 x 432 points
   const outPage = outDoc.addPage([288, 432]);
   outPage.drawPage(embeddedPage, {
     x: 0,
@@ -203,12 +199,12 @@ export async function exportCropped4x6LabelPdf(
   triggerBrowserDownload(blob, filename);
 }
 
-export function exportFnsku30UpPdf(
+export async function exportFnsku30UpPdf(
   items: { fnsku: string; title: string; condition: string }[],
-  filename = 'sellerkit-fnsku-30-up-sheet.pdf'
+  filename = 'sellerskit-fnsku-30-up-sheet.pdf'
 ) {
+  const { jsPDF } = await import('jspdf');
   const doc = new jsPDF({ unit: 'pt', format: 'letter' });
-  // Avery 5160: 3 columns x 10 rows on 8.5x11" (612 x 792 pt)
   const colWidth = 189;
   const rowHeight = 72;
   const marginX = 14;
@@ -247,10 +243,11 @@ export function exportFnsku30UpPdf(
   doc.save(filename);
 }
 
-export function exportAvery5160AddressPdf(
+export async function exportAvery5160AddressPdf(
   addresses: { name: string; street: string; cityStateZip: string; country: string }[],
-  filename = 'sellerkit-avery-5160-addresses.pdf'
+  filename = 'sellerskit-avery-5160-addresses.pdf'
 ) {
+  const { jsPDF } = await import('jspdf');
   const doc = new jsPDF({ unit: 'pt', format: 'letter' });
   const colWidth = 189;
   const rowHeight = 72;
@@ -297,10 +294,11 @@ export interface InvoiceSlipData {
   items: { title: string; sku: string; qty: number; unitPrice: number }[];
 }
 
-export function exportInvoicePackingSlipPdf(
+export async function exportInvoicePackingSlipPdf(
   data: InvoiceSlipData,
-  filename = 'sellerkit-invoice-packing-slip.pdf'
+  filename = 'sellerskit-invoice-packing-slip.pdf'
 ) {
+  const { jsPDF } = await import('jspdf');
   const doc = new jsPDF({ unit: 'pt', format: 'letter' });
 
   doc.setFont('helvetica', 'bold');
@@ -334,7 +332,6 @@ export function exportInvoicePackingSlipPdf(
   doc.setFont('helvetica', 'normal');
   doc.text(data.buyerAddress, 44, 158);
 
-  // Table header
   let y = 198;
   doc.setFillColor(248, 250, 252);
   doc.rect(44, y - 14, 524, 22, 'F');
@@ -414,7 +411,7 @@ export async function createSampleProductImages(): Promise<ImageRenameItem[]> {
       ctx.fillRect(140, 140, 520, 520);
       ctx.fillStyle = '#FFFFFF';
       ctx.font = 'bold 34px sans-serif';
-      ctx.fillText(`SELLERKIT SAMPLE #${idx + 1}`, 190, 390);
+      ctx.fillText(`SELLERSKIT SAMPLE #${idx + 1}`, 185, 390);
       ctx.font = '24px sans-serif';
       ctx.fillText(spec.label, 250, 440);
     }
@@ -430,8 +427,9 @@ export async function createSampleProductImages(): Promise<ImageRenameItem[]> {
 
 export async function stripExifAndDownloadZip(
   items: ImageRenameItem[],
-  zipFilename = 'sellerkit-clean-product-images.zip'
+  zipFilename = 'sellerskit-clean-product-images.zip'
 ) {
+  const { default: JSZip } = await import('jszip');
   const zip = new JSZip();
   for (const item of items) {
     const base64Data = item.dataUrl.split(',')[1] || '';

@@ -33,10 +33,10 @@ export function Navbar({
           <span>SellersKit</span>
         </a>
 
-        {/* Zone 2: Exactly 4 clean navigation links (Tools Directory, Categories, Guides, About) */}
+        {/* Zone 2: 4 clean navigation links (Tools Directory, Categories, Guides, About) */}
         <nav
           aria-label="Primary navigation"
-          className="flex items-center gap-4 sm:gap-7 text-sm font-medium text-slate-600 overflow-x-auto"
+          className="flex items-center gap-4 sm:gap-7 text-sm font-medium text-slate-700 overflow-x-auto"
         >
           <a
             href="/tools"
@@ -44,9 +44,9 @@ export function Navbar({
               e.preventDefault();
               onNavigate({ view: 'tools' });
             }}
-            className={`hover:text-slate-900 transition-colors whitespace-nowrap shrink-0 ${
+            className={`hover:text-slate-950 transition-colors whitespace-nowrap shrink-0 ${
               currentRoute.view === 'tools' || currentRoute.view === 'tool'
-                ? 'text-slate-900 font-semibold underline underline-offset-4 decoration-emerald-500'
+                ? 'text-slate-950 font-semibold underline underline-offset-4 decoration-emerald-600'
                 : ''
             }`}
           >
@@ -58,9 +58,9 @@ export function Navbar({
               e.preventDefault();
               onNavigate({ view: 'categories' });
             }}
-            className={`hover:text-slate-900 transition-colors whitespace-nowrap shrink-0 ${
+            className={`hover:text-slate-950 transition-colors whitespace-nowrap shrink-0 ${
               currentRoute.view === 'categories'
-                ? 'text-slate-900 font-semibold underline underline-offset-4 decoration-emerald-500'
+                ? 'text-slate-950 font-semibold underline underline-offset-4 decoration-emerald-600'
                 : ''
             }`}
           >
@@ -72,9 +72,9 @@ export function Navbar({
               e.preventDefault();
               onNavigate({ view: 'guides' });
             }}
-            className={`hover:text-slate-900 transition-colors whitespace-nowrap shrink-0 ${
+            className={`hover:text-slate-950 transition-colors whitespace-nowrap shrink-0 ${
               currentRoute.view === 'guides' || currentRoute.view === 'guide'
-                ? 'text-slate-900 font-semibold underline underline-offset-4 decoration-emerald-500'
+                ? 'text-slate-950 font-semibold underline underline-offset-4 decoration-emerald-600'
                 : ''
             }`}
           >
@@ -86,9 +86,9 @@ export function Navbar({
               e.preventDefault();
               onNavigate({ view: 'about' });
             }}
-            className={`hover:text-slate-900 transition-colors whitespace-nowrap shrink-0 ${
+            className={`hover:text-slate-950 transition-colors whitespace-nowrap shrink-0 ${
               currentRoute.view === 'about'
-                ? 'text-slate-900 font-semibold underline underline-offset-4 decoration-emerald-500'
+                ? 'text-slate-950 font-semibold underline underline-offset-4 decoration-emerald-600'
                 : ''
             }`}
           >
@@ -96,27 +96,25 @@ export function Navbar({
           </a>
         </nav>
 
-        {/* Zone 3: Compact ⌘K / / search trigger */}
-        <div className="flex items-center shrink-0">
-          <button
-            type="button"
-            onClick={() => {
-              if (onTriggerSearch) {
-                onTriggerSearch();
-              } else {
-                onNavigate({ view: 'tools' });
-              }
-            }}
-            aria-label="Search 30 seller tools"
-            className="inline-flex items-center gap-2 px-3 py-1.5 text-xs font-medium text-slate-600 hover:text-slate-900 bg-slate-100 hover:bg-slate-200/80 border border-slate-200 rounded-lg transition-colors cursor-pointer whitespace-nowrap"
-          >
-            <Search className="w-3.5 h-3.5 text-slate-500" />
-            <span className="hidden sm:inline">Search tools...</span>
-            <kbd className="px-1.5 py-0.5 text-[10px] font-mono font-semibold text-slate-500 bg-white border border-slate-200 rounded">
-              ⌘K
-            </kbd>
-          </button>
-        </div>
+        {/* Zone 3: Compact ⌘K / / search trigger with high WCAG AA contrast */}
+        <button
+          type="button"
+          onClick={() => {
+            if (onTriggerSearch) {
+              onTriggerSearch();
+            } else {
+              onNavigate({ view: 'tools' });
+            }
+          }}
+          aria-label="Search 30 seller tools"
+          className="inline-flex items-center gap-2 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:text-slate-950 bg-slate-100 hover:bg-slate-200/80 border border-slate-300 rounded-lg transition-colors cursor-pointer whitespace-nowrap shrink-0"
+        >
+          <Search className="w-3.5 h-3.5 text-slate-700" aria-hidden="true" />
+          <span className="hidden sm:inline">Search tools...</span>
+          <kbd className="px-1.5 py-0.5 text-[10px] font-mono font-semibold text-slate-700 bg-white border border-slate-300 rounded">
+            ⌘K
+          </kbd>
+        </button>
       </div>
     </header>
   );

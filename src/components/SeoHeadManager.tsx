@@ -1,7 +1,11 @@
 import { useEffect } from 'react';
 import { AppRoute } from '../types/sellerkit';
-import { TOOLS_CATALOG, CATEGORY_META, getToolBySlug } from '../data/toolsCatalog';
-import { GUIDES_CATALOG, getGuideBySlug } from '../data/guidesData';
+import {
+  TOOL_SUMMARIES,
+  CATEGORY_META,
+  getToolSummaryBySlug,
+  getGuideSummaryBySlug,
+} from '../data/catalogSummaries';
 
 export const PRIMARY_ORIGIN = 'https://sellerskit.vercel.app';
 
@@ -36,6 +40,7 @@ export function routeToCanonicalPath(route: AppRoute): string {
 
 export function SeoHeadManager({ route }: { route: AppRoute }) {
   useEffect(() => {
+    let cancelled = false;
     const path = routeToCanonicalPath(route);
     const canonicalUrl =
       route.view === 'not-found'
@@ -48,7 +53,7 @@ export function SeoHeadManager({ route }: { route: AppRoute }) {
       '30 fast, 100% client-side e-commerce seller tools for Amazon FBA, Shopify, Etsy, eBay, TikTok Shop, and WooCommerce. Calculate net profit after marketplace & shipping fees, Break-Even ROAS, reorder point & safety stock, DIM weight divisors, 4x6 thermal labels, and bulk variant CSVs.';
     let robotsDirective = 'index, follow, max-image-preview:large, max-snippet:-1';
 
-    const graph: Record<string, unknown>[] = [
+    const baseGraph: Record<string, unknown>[] = [
       {
         '@type': 'Organization',
         '@id': `${PRIMARY_ORIGIN}/#organization`,
@@ -70,26 +75,61 @@ export function SeoHeadManager({ route }: { route: AppRoute }) {
       },
     ];
 
-    if (route.view === 'home') {
-      graph.push({
-        '@type': 'WebApplication',
-        '@id': `${PRIMARY_ORIGIN}/#webapp`,
-        name: 'SellersKit E-Commerce Seller Operations Suite',
-        url: `${PRIMARY_ORIGIN}/`,
-        applicationCategory: 'BusinessApplication',
-        operatingSystem: 'All (100% Client-Side Browser Execution)',
-        description,
-        offers: {
-          '@type': 'Offer',
-          price: '0',
-          priceCurrency: 'USD',
-        },
+    const writeHeadAndSchema = (graph: Record<string, unknown>[]) => {
+      if (cancelled) return;
+      document.title = title;
+
+      const setMeta = (selector: string, attr: string, value: string) => {
+        const el = document.querySelector(selector);
+        if (el) el.setAttribute(attr, value);
+      };
+
+      setMeta('meta[name="description"]', 'content', description);
+      setMeta('meta[name="robots"]', 'content', robotsDirective);
+      setMeta('#canonical-link', 'href', canonicalUrl);
+      setMeta('#og-url', 'content', canonicalUrl);
+      setMeta('#og-title', 'content', title);
+      setMeta('#og-description', 'content', description);
+      setMeta('#twitter-title', 'content', title);
+      setMeta('#twitter-description', 'content', description);
+
+      let scriptEl = document.getElementById('sellerkit-dynamic-jsonld') as HTMLScriptElement | null;
+      if (!scriptEl) {
+        scriptEl = document.createElement('script');
+        scriptEl.id = 'sellerkit-dynamic-jsonld';
+        scriptEl.type = 'application/ld+json';
+        document.head.appendChild(scriptEl);
+      }
+      scriptEl.textContent = JSON.stringify({
+        '@context': 'https://schema.org',
+        '@graph': graph,
       });
+    };
+
+    if (route.view === 'home') {
+      writeHeadAndSchema([
+        ...baseGraph,
+        {
+          '@type': 'WebApplication',
+          '@id': `${PRIMARY_ORIGIN}/#webapp`,
+          name: 'SellersKit E-Commerce Seller Operations Suite',
+          url: `${PRIMARY_ORIGIN}/`,
+          applicationCategory: 'BusinessApplication',
+          operatingSystem: 'All (100% Client-Side Browser Execution)',
+          description,
+          offers: {
+            '@type': 'Offer',
+            price: '0',
+            priceCurrency: 'USD',
+          },
+        },
+      ]);
     } else if (route.view === 'tools') {
       title = 'All 30 E-Commerce Seller Tools, Profit Calculators & Label Utilities | SellersKit';
       description =
         'Complete directory of 30 client-side e-commerce seller tools: net profit after marketplace & shipping fees, Break-Even ROAS formula calculator, 4x6 thermal label cropper, 30-up FNSKU barcode generator, safety stock, and bulk variant CSV workflows.';
-      graph.push(
+      writeHeadAndSchema([
+        ...baseGraph,
         {
           '@type': 'BreadcrumbList',
           itemListElement: [
@@ -100,22 +140,23 @@ export function SeoHeadManager({ route }: { route: AppRoute }) {
         {
           '@type': 'ItemList',
           name: 'SellersKit 30 Client-Side E-Commerce Seller Tools',
-          numberOfItems: TOOLS_CATALOG.length,
-          itemListElement: TOOLS_CATALOG.map((t, idx) => ({
+          numberOfItems: TOOL_SUMMARIES.length,
+          itemListElement: TOOL_SUMMARIES.map((t, idx) => ({
             '@type': 'ListItem',
             position: idx + 1,
             name: t.name,
             url: `${PRIMARY_ORIGIN}/tools/${t.slug}`,
           })),
-        }
-      );
+        },
+      ]);
     } else if (route.view === 'categories') {
       const catSlug = route.categorySlug || 'profit-pricing';
       const meta = CATEGORY_META[catSlug];
-      const catTools = TOOLS_CATALOG.filter((t) => t.categorySlug === catSlug);
+      const catTools = TOOL_SUMMARIES.filter((t) => t.categorySlug === catSlug);
       title = `${meta.name} E-Commerce Seller Tools & Calculators (${catTools.length} Utilities) | SellersKit`;
       description = meta.description;
-      graph.push(
+      writeHeadAndSchema([
+        ...baseGraph,
         {
           '@type': 'BreadcrumbList',
           itemListElement: [
@@ -134,14 +175,15 @@ export function SeoHeadManager({ route }: { route: AppRoute }) {
           name: `${meta.name} Tools — SellersKit`,
           url: canonicalUrl,
           description: meta.description,
-        }
-      );
+        },
+      ]);
     } else if (route.view === 'tool') {
-      const tool = getToolBySlug(route.slug);
-      if (tool) {
-        title = `${tool.name} — Free Client-Side E-Commerce Tool | SellersKit`;
-        description = `${tool.shortDescription} Includes exact formula, worked numeric example, and 100% client-side browser processing with zero server uploads.`;
-        graph.push(
+      const summary = getToolSummaryBySlug(route.slug);
+      if (summary) {
+        title = `${summary.name} — Free Client-Side E-Commerce Tool | SellersKit`;
+        description = `${summary.shortDescription} Includes exact formula, worked numeric example, and 100% client-side browser processing with zero server uploads.`;
+        const initialToolGraph = [
+          ...baseGraph,
           {
             '@type': 'BreadcrumbList',
             itemListElement: [
@@ -155,19 +197,19 @@ export function SeoHeadManager({ route }: { route: AppRoute }) {
               {
                 '@type': 'ListItem',
                 position: 3,
-                name: tool.category,
-                item: `${PRIMARY_ORIGIN}/categories/${tool.categorySlug}`,
+                name: summary.category,
+                item: `${PRIMARY_ORIGIN}/categories/${summary.categorySlug}`,
               },
-              { '@type': 'ListItem', position: 4, name: tool.name, item: canonicalUrl },
+              { '@type': 'ListItem', position: 4, name: summary.name, item: canonicalUrl },
             ],
           },
           {
             '@type': ['WebApplication', 'SoftwareApplication'],
-            name: tool.name,
+            name: summary.name,
             url: canonicalUrl,
             applicationCategory: 'BusinessApplication',
             operatingSystem: 'All (Web Browser)',
-            description: tool.quickAnswer,
+            description: summary.shortDescription,
             isPartOf: { '@id': `${PRIMARY_ORIGIN}/#website` },
             offers: {
               '@type': 'Offer',
@@ -175,37 +217,52 @@ export function SeoHeadManager({ route }: { route: AppRoute }) {
               priceCurrency: 'USD',
             },
           },
-          {
-            '@type': 'FAQPage',
-            mainEntity: tool.faqs.map((f) => ({
-              '@type': 'Question',
-              name: f.question,
-              acceptedAnswer: {
-                '@type': 'Answer',
-                text: f.answer,
+        ];
+        writeHeadAndSchema(initialToolGraph);
+
+        // Enrich with full FAQPage schema asynchronously from the lazy tool catalog chunk
+        import('../data/toolsCatalog').then(({ getToolBySlug }) => {
+          const fullTool = getToolBySlug(route.slug);
+          if (fullTool) {
+            writeHeadAndSchema([
+              ...initialToolGraph,
+              {
+                '@type': 'FAQPage',
+                mainEntity: fullTool.faqs.map((f) => ({
+                  '@type': 'Question',
+                  name: f.question,
+                  acceptedAnswer: {
+                    '@type': 'Answer',
+                    text: f.answer,
+                  },
+                })),
               },
-            })),
+            ]);
           }
-        );
+        });
       }
     } else if (route.view === 'guides') {
       title =
         'Practical Guides & Seller Tutorials: Break-Even ROAS, DIM Divisors & Safety Stock | SellersKit';
       description =
         'Answer-first technical reference guides for e-commerce sellers: break-even ROAS formula for sellers, dimensional weight divisor comparison (139 vs 166 vs 5000), reorder point & safety stock calculation, and marketplace fee schedules.';
-      graph.push({
-        '@type': 'BreadcrumbList',
-        itemListElement: [
-          { '@type': 'ListItem', position: 1, name: 'Home', item: `${PRIMARY_ORIGIN}/` },
-          { '@type': 'ListItem', position: 2, name: 'Seller Guides', item: canonicalUrl },
-        ],
-      });
+      writeHeadAndSchema([
+        ...baseGraph,
+        {
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Home', item: `${PRIMARY_ORIGIN}/` },
+            { '@type': 'ListItem', position: 2, name: 'Seller Guides', item: canonicalUrl },
+          ],
+        },
+      ]);
     } else if (route.view === 'guide') {
-      const guide = getGuideBySlug(route.slug);
-      if (guide) {
-        title = `${guide.title} | SellersKit Reference Guide`;
-        description = guide.subtitle;
-        graph.push(
+      const guideSummary = getGuideSummaryBySlug(route.slug);
+      if (guideSummary) {
+        title = `${guideSummary.title} | SellersKit Reference Guide`;
+        description = guideSummary.subtitle;
+        const initialGuideGraph = [
+          ...baseGraph,
           {
             '@type': 'BreadcrumbList',
             itemListElement: [
@@ -216,83 +273,75 @@ export function SeoHeadManager({ route }: { route: AppRoute }) {
                 name: 'Seller Guides',
                 item: `${PRIMARY_ORIGIN}/guides`,
               },
-              { '@type': 'ListItem', position: 3, name: guide.title, item: canonicalUrl },
+              { '@type': 'ListItem', position: 3, name: guideSummary.title, item: canonicalUrl },
             ],
           },
           {
             '@type': 'TechArticle',
-            headline: guide.title,
-            description: guide.quickSummary,
+            headline: guideSummary.title,
+            description: guideSummary.subtitle,
             url: canonicalUrl,
             author: { '@id': `${PRIMARY_ORIGIN}/#organization` },
             publisher: { '@id': `${PRIMARY_ORIGIN}/#organization` },
           },
-          {
-            '@type': 'FAQPage',
-            mainEntity: guide.faqs.map((f) => ({
-              '@type': 'Question',
-              name: f.question,
-              acceptedAnswer: {
-                '@type': 'Answer',
-                text: f.answer,
+        ];
+        writeHeadAndSchema(initialGuideGraph);
+
+        import('../data/guidesData').then(({ getGuideBySlug }) => {
+          const fullGuide = getGuideBySlug(route.slug);
+          if (fullGuide) {
+            writeHeadAndSchema([
+              ...initialGuideGraph,
+              {
+                '@type': 'FAQPage',
+                mainEntity: fullGuide.faqs.map((f) => ({
+                  '@type': 'Question',
+                  name: f.question,
+                  acceptedAnswer: {
+                    '@type': 'Answer',
+                    text: f.answer,
+                  },
+                })),
               },
-            })),
+            ]);
           }
-        );
+        });
       }
     } else if (route.view === 'about') {
       title = 'About SellersKit — 100% Client-Side E-Commerce Seller Tools';
       description =
         'Learn how SellersKit executes PDF thermal label cropping, FNSKU barcode generation, EXIF stripping, and e-commerce unit-economics calculations locally in your browser.';
+      writeHeadAndSchema(baseGraph);
     } else if (route.view === 'privacy-policy') {
       title = 'Privacy Policy — 100% Client-Side Browser Processing & Cookie Disclosures | SellersKit';
       description =
         'SellersKit Privacy Policy: all 30 e-commerce calculators, PDF label croppers, and CSV tools run locally in your browser memory with zero file uploads, plus cookie and ad disclosures.';
+      writeHeadAndSchema(baseGraph);
     } else if (route.view === 'terms') {
       title = 'Terms of Service | SellersKit';
       description = 'Terms of Service and commercial utility usage terms for SellersKit.';
+      writeHeadAndSchema(baseGraph);
     } else if (route.view === 'disclaimer') {
       title = 'Marketplace Fee, Carrier DIM Divisor & Calculation Disclaimer | SellersKit';
       description =
         'Estimation and accuracy disclosures for marketplace fee schedules, carrier dimensional weight divisors, and unit-economics calculations on SellersKit.';
+      writeHeadAndSchema(baseGraph);
     } else if (route.view === 'contact') {
       title = 'Contact & Seller Feedback | SellersKit';
       description =
         'Submit a new e-commerce calculator request, report a marketplace fee update, or contact the SellersKit team.';
+      writeHeadAndSchema(baseGraph);
     } else if (route.view === 'not-found') {
       title = '404 — Page or Seller Tool Not Found | SellersKit';
       description =
         'The requested page or tool URL could not be found on SellersKit. Return to the 30 client-side e-commerce seller tools directory.';
       robotsDirective = 'noindex, follow';
+      writeHeadAndSchema(baseGraph);
     }
 
-    document.title = title;
-
-    const setMeta = (selector: string, attr: string, value: string) => {
-      const el = document.querySelector(selector);
-      if (el) el.setAttribute(attr, value);
+    return () => {
+      cancelled = true;
     };
-
-    setMeta('meta[name="description"]', 'content', description);
-    setMeta('meta[name="robots"]', 'content', robotsDirective);
-    setMeta('#canonical-link', 'href', canonicalUrl);
-    setMeta('#og-url', 'content', canonicalUrl);
-    setMeta('#og-title', 'content', title);
-    setMeta('#og-description', 'content', description);
-    setMeta('#twitter-title', 'content', title);
-    setMeta('#twitter-description', 'content', description);
-
-    let scriptEl = document.getElementById('sellerkit-dynamic-jsonld') as HTMLScriptElement | null;
-    if (!scriptEl) {
-      scriptEl = document.createElement('script');
-      scriptEl.id = 'sellerkit-dynamic-jsonld';
-      scriptEl.type = 'application/ld+json';
-      document.head.appendChild(scriptEl);
-    }
-    scriptEl.textContent = JSON.stringify({
-      '@context': 'https://schema.org',
-      '@graph': graph,
-    });
   }, [route]);
 
   return null;

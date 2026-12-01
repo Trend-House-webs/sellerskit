@@ -26,18 +26,18 @@ export function Footer({ onNavigate }: { onNavigate: (route: AppRoute) => void }
               />
               <span>SellersKit</span>
             </a>
-            <p className="text-xs text-slate-600 leading-relaxed">
+            <p className="text-xs text-slate-700 leading-relaxed">
               Built with client-side browser technology so your files, labels, and financial
               calculations are processed locally without server uploads.
             </p>
             <div className="flex flex-wrap gap-1.5 pt-1">
-              <span className="px-2 py-0.5 text-[11px] font-medium text-emerald-800 bg-emerald-50 border border-emerald-200 rounded-md">
+              <span className="px-2 py-0.5 text-[11px] font-semibold text-emerald-900 bg-emerald-50 border border-emerald-200 rounded-md">
                 Client-Side Processing
               </span>
-              <span className="px-2 py-0.5 text-[11px] font-medium text-slate-700 bg-slate-100 border border-slate-200 rounded-md">
+              <span className="px-2 py-0.5 text-[11px] font-semibold text-slate-800 bg-slate-100 border border-slate-200 rounded-md">
                 Instant Execution
               </span>
-              <span className="px-2 py-0.5 text-[11px] font-medium text-slate-700 bg-slate-100 border border-slate-200 rounded-md">
+              <span className="px-2 py-0.5 text-[11px] font-semibold text-slate-800 bg-slate-100 border border-slate-200 rounded-md">
                 No Accounts Required
               </span>
             </div>
@@ -46,7 +46,7 @@ export function Footer({ onNavigate }: { onNavigate: (route: AppRoute) => void }
           {/* Column 2: Tools Catalog */}
           <div>
             <div className="text-xs font-bold text-slate-900 mb-3">Tools Catalog</div>
-            <ul className="space-y-2 text-xs text-slate-600">
+            <ul className="space-y-2 text-xs text-slate-700">
               <li>
                 <a
                   href="/tools"
@@ -54,7 +54,7 @@ export function Footer({ onNavigate }: { onNavigate: (route: AppRoute) => void }
                     e.preventDefault();
                     onNavigate({ view: 'tools' });
                   }}
-                  className="hover:text-slate-900 font-medium"
+                  className="hover:text-slate-950 font-medium"
                 >
                   All Tools Directory (30)
                 </a>
@@ -66,9 +66,9 @@ export function Footer({ onNavigate }: { onNavigate: (route: AppRoute) => void }
                     e.preventDefault();
                     onNavigate({ view: 'categories', categorySlug: 'profit-pricing' });
                   }}
-                  className="hover:text-slate-900"
+                  className="hover:text-slate-950"
                 >
-                  Profit & Pricing (13)
+                  Profit &amp; Pricing (13)
                 </a>
               </li>
               <li>
@@ -78,9 +78,9 @@ export function Footer({ onNavigate }: { onNavigate: (route: AppRoute) => void }
                     e.preventDefault();
                     onNavigate({ view: 'categories', categorySlug: 'shipping-labels' });
                   }}
-                  className="hover:text-slate-900"
+                  className="hover:text-slate-950"
                 >
-                  Shipping & Labels (7)
+                  Shipping &amp; Labels (7)
                 </a>
               </li>
               <li>
@@ -90,9 +90,9 @@ export function Footer({ onNavigate }: { onNavigate: (route: AppRoute) => void }
                     e.preventDefault();
                     onNavigate({ view: 'categories', categorySlug: 'catalog-csv' });
                   }}
-                  className="hover:text-slate-900"
+                  className="hover:text-slate-950"
                 >
-                  Catalog & CSV (6)
+                  Catalog &amp; CSV (6)
                 </a>
               </li>
               <li>
@@ -102,9 +102,9 @@ export function Footer({ onNavigate }: { onNavigate: (route: AppRoute) => void }
                     e.preventDefault();
                     onNavigate({ view: 'categories', categorySlug: 'listing-seo' });
                   }}
-                  className="hover:text-slate-900"
+                  className="hover:text-slate-950"
                 >
-                  Listing & SEO (4)
+                  Listing &amp; SEO (4)
                 </a>
               </li>
             </ul>
@@ -113,7 +113,7 @@ export function Footer({ onNavigate }: { onNavigate: (route: AppRoute) => void }
           {/* Column 3: Seller Guides */}
           <div>
             <div className="text-xs font-bold text-slate-900 mb-3">Seller Guides</div>
-            <ul className="space-y-2 text-xs text-slate-600">
+            <ul className="space-y-2 text-xs text-slate-700">
               <li>
                 <a
                   href="/guides/break-even-roas-formula"
@@ -121,9 +121,9 @@ export function Footer({ onNavigate }: { onNavigate: (route: AppRoute) => void }
                     e.preventDefault();
                     onNavigate({ view: 'guide', slug: 'break-even-roas-formula' });
                   }}
-                  className="hover:text-slate-900"
+                  className="hover:text-slate-950"
                 >
-                  Break-Even ROAS & Max CPC Guide
+                  Break-Even ROAS &amp; Max CPC Guide
                 </a>
               </li>
               <li>
@@ -133,7 +133,7 @@ export function Footer({ onNavigate }: { onNavigate: (route: AppRoute) => void }
                     e.preventDefault();
                     onNavigate({ view: 'guide', slug: 'dimensional-weight-dim-guide' });
                   }}
-                  className="hover:text-slate-900"
+                  className="hover:text-slate-950"
                 >
                   Dimensional Weight Divisors Guide
                 </a>
@@ -145,9 +145,9 @@ export function Footer({ onNavigate }: { onNavigate: (route: AppRoute) => void }
                     e.preventDefault();
                     onNavigate({ view: 'guide', slug: 'safety-stock-and-eoq-guide' });
                   }}
-                  className="hover:text-slate-900"
+                  className="hover:text-slate-950"
                 >
-                  Safety Stock & EOQ Formula Guide
+                  Safety Stock &amp; EOQ Formula Guide
                 </a>
               </li>
               <li>
@@ -157,7 +157,7 @@ export function Footer({ onNavigate }: { onNavigate: (route: AppRoute) => void }
                     e.preventDefault();
                     onNavigate({ view: 'guide', slug: 'marketplace-fees-comparison' });
                   }}
-                  className="hover:text-slate-900"
+                  className="hover:text-slate-950"
                 >
                   2026 Marketplace Fees Comparison
                 </a>
@@ -169,9 +169,9 @@ export function Footer({ onNavigate }: { onNavigate: (route: AppRoute) => void }
                     e.preventDefault();
                     onNavigate({ view: 'guides' });
                   }}
-                  className="text-emerald-700 hover:text-emerald-800 font-semibold inline-flex items-center gap-1"
+                  className="text-emerald-800 hover:text-emerald-900 font-semibold inline-flex items-center gap-1"
                 >
-                  All Guides & Tutorials <ArrowRight className="w-3 h-3" />
+                  All Guides &amp; Tutorials <ArrowRight className="w-3 h-3" />
                 </a>
               </li>
             </ul>
@@ -179,8 +179,8 @@ export function Footer({ onNavigate }: { onNavigate: (route: AppRoute) => void }
 
           {/* Column 4: Information & Legal */}
           <div>
-            <div className="text-xs font-bold text-slate-900 mb-3">Information & Legal</div>
-            <ul className="space-y-2 text-xs text-slate-600">
+            <div className="text-xs font-bold text-slate-900 mb-3">Information &amp; Legal</div>
+            <ul className="space-y-2 text-xs text-slate-700">
               <li>
                 <a
                   href="/about"
@@ -188,7 +188,7 @@ export function Footer({ onNavigate }: { onNavigate: (route: AppRoute) => void }
                     e.preventDefault();
                     onNavigate({ view: 'about' });
                   }}
-                  className="hover:text-slate-900"
+                  className="hover:text-slate-950"
                 >
                   About SellersKit
                 </a>
@@ -200,9 +200,9 @@ export function Footer({ onNavigate }: { onNavigate: (route: AppRoute) => void }
                     e.preventDefault();
                     onNavigate({ view: 'contact' });
                   }}
-                  className="hover:text-slate-900"
+                  className="hover:text-slate-950"
                 >
-                  Contact & Feedback
+                  Contact &amp; Feedback
                 </a>
               </li>
               <li>
@@ -212,7 +212,7 @@ export function Footer({ onNavigate }: { onNavigate: (route: AppRoute) => void }
                     e.preventDefault();
                     onNavigate({ view: 'privacy-policy' });
                   }}
-                  className="hover:text-slate-900"
+                  className="hover:text-slate-950"
                 >
                   Privacy Policy
                 </a>
@@ -224,7 +224,7 @@ export function Footer({ onNavigate }: { onNavigate: (route: AppRoute) => void }
                     e.preventDefault();
                     onNavigate({ view: 'terms' });
                   }}
-                  className="hover:text-slate-900"
+                  className="hover:text-slate-950"
                 >
                   Terms of Service
                 </a>
@@ -236,7 +236,7 @@ export function Footer({ onNavigate }: { onNavigate: (route: AppRoute) => void }
                     e.preventDefault();
                     onNavigate({ view: 'disclaimer' });
                   }}
-                  className="hover:text-slate-900"
+                  className="hover:text-slate-950"
                 >
                   Disclaimer
                 </a>
@@ -245,9 +245,9 @@ export function Footer({ onNavigate }: { onNavigate: (route: AppRoute) => void }
           </div>
         </div>
 
-        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-700">
           <div>© {new Date().getFullYear()} SellersKit (sellerskit.vercel.app). All rights reserved.</div>
-          <div>Built for Amazon, Shopify, Etsy, eBay, TikTok Shop & WooCommerce operators.</div>
+          <div>Built for Amazon, Shopify, Etsy, eBay, TikTok Shop &amp; WooCommerce operators.</div>
         </div>
       </div>
     </footer>

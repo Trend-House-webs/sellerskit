@@ -1,100 +1,130 @@
-import React from 'react';
+import React, { Suspense, lazy } from 'react';
 import { ArrowLeft, ArrowRight, ShieldCheck, BookOpen, HelpCircle } from 'lucide-react';
 import { ToolDefinition, AppRoute } from '../../types/sellerkit';
 import { getToolBySlug, getToolCtaLabel } from '../../data/toolsCatalog';
 import { GUIDES_CATALOG } from '../../data/guidesData';
 import { ToolIcon } from '../ToolIcon';
 
-// Import all 30 tool components
-import {
-  MarketplaceProfitTool,
-  BundlePackPricingTool,
-  ReturnRefundLossTool,
-  BreakEvenRoasTool,
-  WholesaleTieredDiscountTool,
-  CartAbandonmentRecoveryTool,
-  CodRemittanceLossTool,
-  MultiCurrencyPsychologicalRounderTool,
-  MarketplaceFeeComparisonTool,
-  SaleDiscountStrikethroughTool,
-  CustomerLtvRepeatTool,
-  DropshippingPodMarginTool,
-  MonthlyStorePnlBuilderTool,
-} from './ProfitPricingTools';
+// Lazy-load the 4 tool category modules so only the active category's code is fetched
+const WORKSPACE_MAP: Record<string, React.LazyExoticComponent<React.ComponentType>> = {
+  // Profit & Pricing (13)
+  'marketplace-profit-calculator': lazy(() =>
+    import('./ProfitPricingTools').then((m) => ({ default: m.MarketplaceProfitTool }))
+  ),
+  'bundle-pack-pricing-calculator': lazy(() =>
+    import('./ProfitPricingTools').then((m) => ({ default: m.BundlePackPricingTool }))
+  ),
+  'return-refund-loss-calculator': lazy(() =>
+    import('./ProfitPricingTools').then((m) => ({ default: m.ReturnRefundLossTool }))
+  ),
+  'break-even-roas-calculator': lazy(() =>
+    import('./ProfitPricingTools').then((m) => ({ default: m.BreakEvenRoasTool }))
+  ),
+  'wholesale-tiered-discount-calculator': lazy(() =>
+    import('./ProfitPricingTools').then((m) => ({ default: m.WholesaleTieredDiscountTool }))
+  ),
+  'cart-abandonment-recovery-estimator': lazy(() =>
+    import('./ProfitPricingTools').then((m) => ({ default: m.CartAbandonmentRecoveryTool }))
+  ),
+  'cod-remittance-loss-calculator': lazy(() =>
+    import('./ProfitPricingTools').then((m) => ({ default: m.CodRemittanceLossTool }))
+  ),
+  'multi-currency-psychological-rounder': lazy(() =>
+    import('./ProfitPricingTools').then((m) => ({
+      default: m.MultiCurrencyPsychologicalRounderTool,
+    }))
+  ),
+  'marketplace-fee-comparison': lazy(() =>
+    import('./ProfitPricingTools').then((m) => ({ default: m.MarketplaceFeeComparisonTool }))
+  ),
+  'sale-discount-strikethrough-calculator': lazy(() =>
+    import('./ProfitPricingTools').then((m) => ({ default: m.SaleDiscountStrikethroughTool }))
+  ),
+  'customer-ltv-repeat-calculator': lazy(() =>
+    import('./ProfitPricingTools').then((m) => ({ default: m.CustomerLtvRepeatTool }))
+  ),
+  'dropshipping-pod-margin-calculator': lazy(() =>
+    import('./ProfitPricingTools').then((m) => ({ default: m.DropshippingPodMarginTool }))
+  ),
+  'monthly-store-pnl-builder': lazy(() =>
+    import('./ProfitPricingTools').then((m) => ({ default: m.MonthlyStorePnlBuilderTool }))
+  ),
 
-import {
-  ThermalLabelCropperTool,
-  FnskuBarcode30UpTool,
-  InvoicePackingSlipTool,
-  Avery5160AddressLabelTool,
-  ShippingBoxDimTool,
-  PalletCartonFitTool,
-  OrderTrackingLinkTool,
-} from './ShippingLabelsTools';
+  // Shipping & Labels (7)
+  'thermal-label-cropper': lazy(() =>
+    import('./ShippingLabelsTools').then((m) => ({ default: m.ThermalLabelCropperTool }))
+  ),
+  'fnsku-barcode-30-up-sheet': lazy(() =>
+    import('./ShippingLabelsTools').then((m) => ({ default: m.FnskuBarcode30UpTool }))
+  ),
+  'invoice-packing-slip-generator': lazy(() =>
+    import('./ShippingLabelsTools').then((m) => ({ default: m.InvoicePackingSlipTool }))
+  ),
+  'avery-5160-address-label-sheet': lazy(() =>
+    import('./ShippingLabelsTools').then((m) => ({ default: m.Avery5160AddressLabelTool }))
+  ),
+  'shipping-box-dim-calculator': lazy(() =>
+    import('./ShippingLabelsTools').then((m) => ({ default: m.ShippingBoxDimTool }))
+  ),
+  'pallet-carton-fit-estimator': lazy(() =>
+    import('./ShippingLabelsTools').then((m) => ({ default: m.PalletCartonFitTool }))
+  ),
+  'order-tracking-link-generator': lazy(() =>
+    import('./ShippingLabelsTools').then((m) => ({ default: m.OrderTrackingLinkTool }))
+  ),
 
-import {
-  VariantCsvGeneratorTool,
-  BulkImageRenamerExifStripperTool,
-  SafetyStockReorderPointTool,
-  EoqCalculatorTool,
-  SkuBarcodePrefixTool,
-  PromoCouponBulkTool,
-} from './CatalogCsvTools';
+  // Catalog & CSV (6)
+  'variant-csv-generator': lazy(() =>
+    import('./CatalogCsvTools').then((m) => ({ default: m.VariantCsvGeneratorTool }))
+  ),
+  'bulk-image-renamer-exif-stripper': lazy(() =>
+    import('./CatalogCsvTools').then((m) => ({ default: m.BulkImageRenamerExifStripperTool }))
+  ),
+  'safety-stock-reorder-point': lazy(() =>
+    import('./CatalogCsvTools').then((m) => ({ default: m.SafetyStockReorderPointTool }))
+  ),
+  'eoq-calculator': lazy(() =>
+    import('./CatalogCsvTools').then((m) => ({ default: m.EoqCalculatorTool }))
+  ),
+  'sku-barcode-prefix-generator': lazy(() =>
+    import('./CatalogCsvTools').then((m) => ({ default: m.SkuBarcodePrefixTool }))
+  ),
+  'promo-coupon-bulk-generator': lazy(() =>
+    import('./CatalogCsvTools').then((m) => ({ default: m.PromoCouponBulkTool }))
+  ),
 
-import {
-  ListingTitleBulletCheckerTool,
-  SeoMetaPixelCharCheckerTool,
-  BannedWordsCheckerTool,
-  RefundExchangePolicyTool,
-} from './ListingSeoTools';
-
-const WORKSPACE_MAP: Record<string, React.ComponentType> = {
-  'thermal-label-cropper': ThermalLabelCropperTool,
-  'marketplace-profit-calculator': MarketplaceProfitTool,
-  'variant-csv-generator': VariantCsvGeneratorTool,
-  'fnsku-barcode-30-up-sheet': FnskuBarcode30UpTool,
-  'bundle-pack-pricing-calculator': BundlePackPricingTool,
-  'listing-title-bullet-checker': ListingTitleBulletCheckerTool,
-  'bulk-image-renamer-exif-stripper': BulkImageRenamerExifStripperTool,
-  'return-refund-loss-calculator': ReturnRefundLossTool,
-  'break-even-roas-calculator': BreakEvenRoasTool,
-  'invoice-packing-slip-generator': InvoicePackingSlipTool,
-  'avery-5160-address-label-sheet': Avery5160AddressLabelTool,
-  'wholesale-tiered-discount-calculator': WholesaleTieredDiscountTool,
-  'cart-abandonment-recovery-estimator': CartAbandonmentRecoveryTool,
-  'cod-remittance-loss-calculator': CodRemittanceLossTool,
-  'multi-currency-psychological-rounder': MultiCurrencyPsychologicalRounderTool,
-  'marketplace-fee-comparison': MarketplaceFeeComparisonTool,
-  'safety-stock-reorder-point': SafetyStockReorderPointTool,
-  'eoq-calculator': EoqCalculatorTool,
-  'sku-barcode-prefix-generator': SkuBarcodePrefixTool,
-  'seo-meta-pixel-char-checker': SeoMetaPixelCharCheckerTool,
-  'banned-words-checker': BannedWordsCheckerTool,
-  'shipping-box-dim-calculator': ShippingBoxDimTool,
-  'pallet-carton-fit-estimator': PalletCartonFitTool,
-  'sale-discount-strikethrough-calculator': SaleDiscountStrikethroughTool,
-  'customer-ltv-repeat-calculator': CustomerLtvRepeatTool,
-  'order-tracking-link-generator': OrderTrackingLinkTool,
-  'refund-exchange-policy-generator': RefundExchangePolicyTool,
-  'dropshipping-pod-margin-calculator': DropshippingPodMarginTool,
-  'promo-coupon-bulk-generator': PromoCouponBulkTool,
-  'monthly-store-pnl-builder': MonthlyStorePnlBuilderTool,
+  // Listing & SEO (4)
+  'listing-title-bullet-checker': lazy(() =>
+    import('./ListingSeoTools').then((m) => ({ default: m.ListingTitleBulletCheckerTool }))
+  ),
+  'seo-meta-pixel-char-checker': lazy(() =>
+    import('./ListingSeoTools').then((m) => ({ default: m.SeoMetaPixelCharCheckerTool }))
+  ),
+  'banned-words-checker': lazy(() =>
+    import('./ListingSeoTools').then((m) => ({ default: m.BannedWordsCheckerTool }))
+  ),
+  'refund-exchange-policy-generator': lazy(() =>
+    import('./ListingSeoTools').then((m) => ({ default: m.RefundExchangePolicyTool }))
+  ),
 };
 
 export function ToolWorkspaceView({
-  tool,
+  slug,
   onNavigate,
 }: {
-  tool: ToolDefinition;
+  slug: string;
   onNavigate: (route: AppRoute) => void;
 }) {
-  const WorkspaceComponent = WORKSPACE_MAP[tool.slug] || MarketplaceProfitTool;
+  const tool = getToolBySlug(slug);
+  if (!tool) return null;
+
+  const WorkspaceComponent =
+    WORKSPACE_MAP[tool.slug] || WORKSPACE_MAP['marketplace-profit-calculator'];
 
   const relatedTools = tool.relatedSlugs
     .map((s) => getToolBySlug(s))
     .filter((t): t is ToolDefinition => Boolean(t));
 
-  // Match topic cluster guide for bi-directional internal linking
   const matchingGuide =
     GUIDES_CATALOG.find((g) => g.relatedToolSlugs.includes(tool.slug)) ||
     GUIDES_CATALOG.find((g) => g.category === tool.category) ||
@@ -104,7 +134,7 @@ export function ToolWorkspaceView({
     <div className="max-w-6xl mx-auto px-4 sm:px-6 py-8 space-y-10">
       {/* Semantic Breadcrumb Navigation + Header + Top Direct Answer (AEO / GEO) */}
       <div className="space-y-4">
-        <div className="flex flex-wrap items-center justify-between gap-4 text-xs text-slate-500">
+        <div className="flex flex-wrap items-center justify-between gap-4 text-xs text-slate-600">
           <nav aria-label="Breadcrumb">
             <ol className="flex flex-wrap items-center gap-2">
               <li>
@@ -153,41 +183,41 @@ export function ToolWorkspaceView({
             </ol>
           </nav>
 
-          <div className="inline-flex items-center gap-1.5 text-emerald-700 font-semibold">
-            <ShieldCheck className="w-4 h-4 text-emerald-600" />
+          <div className="inline-flex items-center gap-1.5 text-emerald-800 font-semibold">
+            <ShieldCheck className="w-4 h-4 text-emerald-700" />
             <span>100% Client-Side • Zero Server Uploads</span>
           </div>
         </div>
 
         <div className="flex items-start gap-4">
-          <div className="w-12 h-12 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-center text-emerald-700 shrink-0">
+          <div className="w-12 h-12 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-center text-emerald-800 shrink-0">
             <ToolIcon name={tool.iconName} className="w-6 h-6" />
           </div>
           <div className="space-y-1.5">
             <h1 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
               {tool.name}
             </h1>
-            <p className="text-slate-600 text-sm sm:text-base max-w-3xl">
+            <p className="text-slate-700 text-sm sm:text-base max-w-3xl">
               {tool.shortDescription}
             </p>
-            <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500 pt-0.5">
-              <span>Supported Platforms:</span>
+            <div className="flex flex-wrap items-center gap-2 text-xs text-slate-600 pt-0.5">
+              <span className="font-semibold text-slate-700">Supported Platforms:</span>
               {tool.platforms.map((p, i) => (
                 <React.Fragment key={p}>
                   {i > 0 && <span aria-hidden="true">·</span>}
-                  <span className="font-medium text-slate-700">{p}</span>
+                  <span className="font-medium text-slate-800">{p}</span>
                 </React.Fragment>
               ))}
               <span aria-hidden="true">·</span>
-              <a href="#how-to-use" className="text-emerald-700 hover:underline font-medium">
-                How to Use & Formula ↓
+              <a href="#how-to-use" className="text-emerald-800 hover:underline font-semibold">
+                How to Use &amp; Formula ↓
               </a>
               <span aria-hidden="true">·</span>
-              <a href="#faqs" className="text-emerald-700 hover:underline font-medium">
+              <a href="#faqs" className="text-emerald-800 hover:underline font-semibold">
                 Seller FAQs ({tool.faqs.length}) ↓
               </a>
               <span aria-hidden="true">·</span>
-              <a href="#related-tools" className="text-emerald-700 hover:underline font-medium">
+              <a href="#related-tools" className="text-emerald-800 hover:underline font-semibold">
                 Related Tools ↓
               </a>
             </div>
@@ -198,13 +228,13 @@ export function ToolWorkspaceView({
         <section
           id="quick-answer"
           aria-label="Direct Answer and Quick Definition"
-          className="bg-white border border-slate-200 border-l-4 border-l-emerald-600 rounded-xl p-4 sm:p-5 shadow-2xs"
+          className="bg-white border border-slate-200 border-l-4 border-l-emerald-700 rounded-xl p-4 sm:p-5 shadow-2xs"
         >
           <div className="flex flex-wrap items-center justify-between gap-2 mb-1">
-            <span className="text-xs font-bold uppercase tracking-wider text-emerald-700">
-              Quick Answer & Seller Definition
+            <span className="text-xs font-bold uppercase tracking-wider text-emerald-800">
+              Quick Answer &amp; Seller Definition
             </span>
-            <span className="text-xs text-slate-500 font-mono tabular-nums">
+            <span className="text-xs text-slate-600 font-mono tabular-nums">
               Tool #{tool.number} · {tool.category}
             </span>
           </div>
@@ -214,16 +244,24 @@ export function ToolWorkspaceView({
         </section>
       </div>
 
-      {/* 2. Main Interactive Two-Column Tool Workspace */}
+      {/* 2. Main Interactive Two-Column Tool Workspace (Lazy-Loaded Chunk with CLS-Safe Skeleton) */}
       <section id="workspace" aria-label={`${tool.name} interactive workspace`}>
-        <WorkspaceComponent />
+        <Suspense
+          fallback={
+            <div className="min-h-[420px] bg-white border border-slate-200 rounded-xl p-8 flex items-center justify-center text-sm font-medium text-slate-700">
+              Loading {tool.name} workspace...
+            </div>
+          }
+        >
+          <WorkspaceComponent />
+        </Suspense>
       </section>
 
       {/* 3. How to Use, Formula / Worked Example (GEO), and 4. FAQs + Schema */}
       <article className="bg-white border border-slate-200 rounded-xl p-6 sm:p-8 space-y-8">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 border-b border-slate-200 pb-8">
           <div id="how-to-use">
-            <div className="text-xs font-semibold text-emerald-700 mb-1.5">
+            <div className="text-xs font-semibold text-emerald-800 mb-1.5">
               Step-by-Step Seller Workflow
             </div>
             <h2 className="text-lg font-bold text-slate-900 mb-3">
@@ -232,7 +270,7 @@ export function ToolWorkspaceView({
             <ol className="space-y-3 text-sm text-slate-700">
               {tool.howToUse.map((step, idx) => (
                 <li key={idx} className="flex items-start gap-3">
-                  <span className="font-mono font-bold text-xs text-emerald-700 mt-0.5 shrink-0 tabular-nums">
+                  <span className="font-mono font-bold text-xs text-emerald-800 mt-0.5 shrink-0 tabular-nums">
                     0{idx + 1}.
                   </span>
                   <span className="leading-relaxed">{step}</span>
@@ -242,16 +280,16 @@ export function ToolWorkspaceView({
           </div>
 
           <div id="formula" className="space-y-3">
-            <div className="text-xs font-semibold text-emerald-700 mb-1.5">
-              Exact Formula & Worked Numeric Example (GEO)
+            <div className="text-xs font-semibold text-emerald-800 mb-1.5">
+              Exact Formula &amp; Worked Numeric Example (GEO)
             </div>
             <h2 className="text-lg font-bold text-slate-900">
-              {tool.name} Formula & Calculation Logic
+              {tool.name} Formula &amp; Calculation Logic
             </h2>
-            <div className="p-3.5 bg-slate-900 text-emerald-400 rounded-lg font-mono text-xs leading-relaxed overflow-x-auto tabular-nums">
+            <div className="p-3.5 bg-slate-900 text-emerald-300 rounded-lg font-mono text-xs leading-relaxed overflow-x-auto tabular-nums">
               {tool.formulaAndExample.formula}
             </div>
-            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
               {tool.formulaAndExample.explanation}
             </p>
             <div className="p-3.5 bg-slate-50 border border-slate-200 rounded-lg text-xs sm:text-sm text-slate-800 leading-relaxed tabular-nums">
@@ -265,15 +303,15 @@ export function ToolWorkspaceView({
         <div id="faqs">
           <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
             <div>
-              <div className="text-xs font-semibold text-emerald-700 mb-1">
-                Seller Q&A & Structured Data
+              <div className="text-xs font-semibold text-emerald-800 mb-1">
+                Seller Q&amp;A &amp; Structured Data
               </div>
               <h2 className="text-lg font-bold text-slate-900">
                 Frequently Asked Questions: {tool.name}
               </h2>
             </div>
-            <span className="text-xs text-slate-500 font-mono inline-flex items-center gap-1">
-              <HelpCircle className="w-3.5 h-3.5 text-emerald-600" />
+            <span className="text-xs text-slate-600 font-mono inline-flex items-center gap-1">
+              <HelpCircle className="w-3.5 h-3.5 text-emerald-700" />
               FAQPage JSON-LD Active
             </span>
           </div>
@@ -288,7 +326,7 @@ export function ToolWorkspaceView({
                 <summary className="text-sm font-bold text-slate-900 cursor-pointer list-none flex items-start justify-between gap-2">
                   <span>{faq.question}</span>
                 </summary>
-                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mt-2 pt-2 border-t border-slate-200/80">
+                <p className="text-xs sm:text-sm text-slate-700 leading-relaxed mt-2 pt-2 border-t border-slate-200/80">
                   {faq.answer}
                 </p>
               </details>
@@ -300,17 +338,17 @@ export function ToolWorkspaceView({
         {matchingGuide && (
           <div className="pt-4 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="flex items-start gap-3">
-              <div className="w-9 h-9 rounded-lg bg-emerald-50 text-emerald-700 flex items-center justify-center shrink-0 mt-0.5">
+              <div className="w-9 h-9 rounded-lg bg-emerald-50 text-emerald-800 flex items-center justify-center shrink-0 mt-0.5">
                 <BookOpen className="w-4 h-4" />
               </div>
               <div>
-                <div className="text-xs font-semibold text-emerald-700">
+                <div className="text-xs font-semibold text-emerald-800">
                   Companion Technical Reference Guide
                 </div>
                 <div className="text-sm font-bold text-slate-900 mt-0.5">
                   {matchingGuide.title}
                 </div>
-                <p className="text-xs text-slate-600 mt-0.5">{matchingGuide.subtitle}</p>
+                <p className="text-xs text-slate-700 mt-0.5">{matchingGuide.subtitle}</p>
               </div>
             </div>
             <div className="flex flex-wrap items-center gap-2 shrink-0">
@@ -320,7 +358,7 @@ export function ToolWorkspaceView({
                   e.preventDefault();
                   onNavigate({ view: 'categories', categorySlug: tool.categorySlug });
                 }}
-                className="px-3.5 py-2 border border-slate-300 hover:bg-slate-50 text-slate-700 text-xs font-semibold rounded-lg"
+                className="px-3.5 py-2 border border-slate-300 hover:bg-slate-50 text-slate-800 text-xs font-semibold rounded-lg"
               >
                 More {tool.category} Tools
               </a>
@@ -343,11 +381,11 @@ export function ToolWorkspaceView({
       <section id="related-tools" className="space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <div className="text-xs font-semibold text-emerald-700">
+            <div className="text-xs font-semibold text-emerald-800">
               Connected Workflow Utilities
             </div>
             <h2 className="text-lg font-bold text-slate-900">
-              Related {tool.category} & E-Commerce Seller Tools
+              Related {tool.category} &amp; E-Commerce Seller Tools
             </h2>
           </div>
           <div className="flex items-center gap-4 text-xs font-semibold">
@@ -357,7 +395,7 @@ export function ToolWorkspaceView({
                 e.preventDefault();
                 onNavigate({ view: 'categories', categorySlug: tool.categorySlug });
               }}
-              className="text-slate-700 hover:text-emerald-700"
+              className="text-slate-700 hover:text-emerald-800"
             >
               View All {tool.category} Tools
             </a>
@@ -367,7 +405,7 @@ export function ToolWorkspaceView({
                 e.preventDefault();
                 onNavigate({ view: 'tools' });
               }}
-              className="text-emerald-700 hover:text-emerald-800 inline-flex items-center gap-1"
+              className="text-emerald-800 hover:text-emerald-900 inline-flex items-center gap-1"
             >
               Browse All 30 Seller Tools <ArrowRight className="w-3.5 h-3.5" />
             </a>
@@ -383,21 +421,21 @@ export function ToolWorkspaceView({
                 e.preventDefault();
                 onNavigate({ view: 'tool', slug: rel.slug });
               }}
-              className="text-left bg-white border border-slate-200 hover:border-emerald-500/60 rounded-xl p-4 transition-colors flex flex-col justify-between group"
+              className="text-left bg-white border border-slate-200 hover:border-emerald-600 rounded-xl p-4 transition-colors flex flex-col justify-between group"
             >
               <div>
-                <div className="flex items-center justify-between text-xs text-slate-500 mb-2 tabular-nums">
+                <div className="flex items-center justify-between text-xs text-slate-600 mb-2 tabular-nums">
                   <span>{rel.category}</span>
-                  <span className="font-mono">#{rel.number}</span>
+                  <span className="font-mono text-slate-700">#{rel.number}</span>
                 </div>
-                <h3 className="text-sm font-bold text-slate-900 group-hover:text-emerald-700 transition-colors">
+                <h3 className="text-sm font-bold text-slate-900 group-hover:text-emerald-800 transition-colors">
                   {rel.name}
                 </h3>
-                <p className="text-xs text-slate-600 mt-1 line-clamp-2">
+                <p className="text-xs text-slate-700 mt-1 line-clamp-2">
                   {rel.shortDescription}
                 </p>
               </div>
-              <div className="mt-3 text-xs font-semibold text-emerald-700 inline-flex items-center gap-1">
+              <div className="mt-3 text-xs font-semibold text-emerald-800 inline-flex items-center gap-1">
                 {getToolCtaLabel(rel.slug, rel.name)} <ArrowRight className="w-3 h-3 shrink-0" />
               </div>
             </a>
@@ -407,3 +445,4 @@ export function ToolWorkspaceView({
     </div>
   );
 }
+export default ToolWorkspaceView;

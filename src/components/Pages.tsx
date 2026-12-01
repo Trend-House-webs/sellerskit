@@ -8,7 +8,7 @@ import {
 } from 'lucide-react';
 import { AppRoute, CategorySlug, GuideDefinition, ToolCategory } from '../types/sellerkit';
 import { TOOLS_CATALOG, CATEGORY_META, getToolBySlug, getToolCtaLabel } from '../data/toolsCatalog';
-import { GUIDES_CATALOG } from '../data/guidesData';
+import { GUIDES_CATALOG, getGuideBySlug } from '../data/guidesData';
 import { ToolIcon } from './ToolIcon';
 
 const GUIDE_CTA_MAP: Record<string, string> = {
@@ -416,16 +416,18 @@ export function GuidesHubPage({ onNavigate }: { onNavigate: (route: AppRoute) =>
 }
 
 export function GuideDetailView({
-  guide,
+  slug,
+  guide: providedGuide,
   onNavigate,
 }: {
-  guide: GuideDefinition;
+  slug?: string;
+  guide?: GuideDefinition;
   onNavigate: (route: AppRoute) => void;
 }) {
+  const guide = providedGuide || (slug ? getGuideBySlug(slug) : undefined) || GUIDES_CATALOG[0];
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-6 py-10 space-y-8">
-
-      <nav aria-label="Breadcrumb" className="text-xs text-slate-500">
+      <nav aria-label="Breadcrumb" className="text-xs text-slate-600">
         <ol className="flex flex-wrap items-center gap-2">
           <li>
             <a
@@ -642,7 +644,7 @@ export function AboutPage({ onNavigate }: { onNavigate: (route: AppRoute) => voi
               e.preventDefault();
               onNavigate({ view: 'tools' });
             }}
-            className="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold rounded-lg"
+            className="px-5 py-2.5 bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-semibold rounded-lg"
           >
             Explore All 30 Seller Tools
           </a>
@@ -885,7 +887,7 @@ export function ContactPage() {
             </div>
             <button
               type="submit"
-              className="px-6 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold rounded-lg transition-colors cursor-pointer"
+              className="px-6 py-2.5 bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-semibold rounded-lg transition-colors cursor-pointer"
             >
               Send Feedback
             </button>
@@ -944,7 +946,7 @@ export function NotFoundPage({
               e.preventDefault();
               onNavigate({ view: 'tools' });
             }}
-            className="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold rounded-lg inline-flex items-center gap-2"
+            className="px-5 py-2.5 bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-semibold rounded-lg inline-flex items-center gap-2"
           >
             Browse All 30 Seller Tools
             <ArrowRight className="w-4 h-4" />

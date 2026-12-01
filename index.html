@@ -29,12 +29,26 @@
       id="twitter-description"
       content="30 fast, 100% client-side e-commerce seller tools for Amazon, Shopify, Etsy, eBay, TikTok Shop, and WooCommerce. Calculate profit margins, Break-Even ROAS, DIM weight, crop 4x6 thermal labels, and generate variant CSVs with zero server uploads."
     />
+    <!-- Non-render-blocking Google Fonts (only essential 400/600/700 weights with instant system font swap) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
+      rel="preload"
+      as="style"
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap"
     />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap"
+      media="print"
+      onload="this.media='all'"
+    />
+    <noscript>
+      <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap"
+      />
+    </noscript>
     <script id="sellerkit-dynamic-jsonld" type="application/ld+json">
       {
         "@context": "https://schema.org",

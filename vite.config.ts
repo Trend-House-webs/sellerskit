@@ -28,6 +28,35 @@ export default defineConfig(() => {
         },
       },
     ],
+    build: {
+      rollupOptions: {
+        output: {
+          manualChunks(id) {
+            if (
+              id.includes('node_modules/pdf-lib') ||
+              id.includes('node_modules/@pdf-lib') ||
+              id.includes('node_modules/pako')
+            ) {
+              return 'vendor-pdf-lib';
+            }
+            if (
+              id.includes('node_modules/jspdf') ||
+              id.includes('node_modules/fflate') ||
+              id.includes('node_modules/fast-png') ||
+              id.includes('node_modules/iobuffer')
+            ) {
+              return 'vendor-jspdf';
+            }
+            if (id.includes('node_modules/jszip') || id.includes('node_modules/lie') || id.includes('node_modules/immediate') || id.includes('node_modules/readable-stream')) {
+              return 'vendor-jszip';
+            }
+            if (id.includes('node_modules/jsbarcode')) {
+              return 'vendor-jsbarcode';
+            }
+          },
+        },
+      },
+    },
     resolve: {
       alias: {
         '@': path.resolve(__dirname, '.'),

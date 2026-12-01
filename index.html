@@ -3,22 +3,29 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>SellerKit — 30 Client-Side E-Commerce Seller Tools & Calculators</title>
+    <title>SellerKit (SellersKit) — 30 Client-Side E-Commerce Seller Tools & Calculators</title>
     <meta
       name="description"
       content="30 fast, 100% client-side e-commerce seller tools for Amazon, Shopify, Etsy, eBay, TikTok Shop, and WooCommerce. Calculate profit margins, Break-Even ROAS, DIM weight, crop 4x6 thermal labels, and generate variant CSVs with zero server uploads."
     />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <link rel="canonical" id="canonical-link" href="https://sellerskit.vercel.app/" />
+    <link rel="icon" type="image/svg+xml" href="/logo.svg" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="SellerKit" />
-    <meta property="og:title" content="SellerKit — 30 Client-Side E-Commerce Seller Tools & Calculators" />
+    <meta property="og:url" id="og-url" content="https://sellerskit.vercel.app/" />
+    <meta property="og:title" id="og-title" content="SellerKit (SellersKit) — 30 Client-Side E-Commerce Seller Tools & Calculators" />
     <meta
       property="og:description"
+      id="og-description"
       content="30 fast, 100% client-side e-commerce seller tools for Amazon, Shopify, Etsy, eBay, TikTok Shop, and WooCommerce. Calculate profit margins, Break-Even ROAS, DIM weight, crop 4x6 thermal labels, and generate variant CSVs with zero server uploads."
     />
+    <meta property="og:image" content="https://sellerskit.vercel.app/assets/aistudio/712d79f9-0c8b-476d-89fe-e1ecfc3ef7dd_32943f27.webp" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="SellerKit — 30 Client-Side E-Commerce Seller Tools & Calculators" />
+    <meta name="twitter:title" id="twitter-title" content="SellerKit (SellersKit) — 30 Client-Side E-Commerce Seller Tools & Calculators" />
     <meta
       name="twitter:description"
+      id="twitter-description"
       content="30 fast, 100% client-side e-commerce seller tools for Amazon, Shopify, Etsy, eBay, TikTok Shop, and WooCommerce. Calculate profit margins, Break-Even ROAS, DIM weight, crop 4x6 thermal labels, and generate variant CSVs with zero server uploads."
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -27,19 +34,35 @@
       href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <script type="application/ld+json">
+    <script id="sellerkit-static-jsonld" type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "WebApplication",
-        "name": "SellerKit",
-        "applicationCategory": "BusinessApplication",
-        "operatingSystem": "All",
-        "description": "30 fast, 100% client-side e-commerce seller tools for Amazon, Shopify, Etsy, eBay, TikTok Shop, and WooCommerce.",
-        "offers": {
-          "@type": "Offer",
-          "price": "0",
-          "priceCurrency": "USD"
-        }
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://sellerskit.vercel.app/#organization",
+            "name": "SellerKit",
+            "alternateName": "SellersKit",
+            "url": "https://sellerskit.vercel.app/",
+            "logo": {
+              "@type": "ImageObject",
+              "url": "https://sellerskit.vercel.app/logo.svg",
+              "width": 64,
+              "height": 64
+            },
+            "description": "100% client-side e-commerce seller calculators, thermal label croppers, barcode sheet generators, and catalog CSV tools."
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://sellerskit.vercel.app/#website",
+            "url": "https://sellerskit.vercel.app/",
+            "name": "SellerKit",
+            "alternateName": "SellersKit",
+            "publisher": {
+              "@id": "https://sellerskit.vercel.app/#organization"
+            }
+          }
+        ]
       }
     </script>
   </head>

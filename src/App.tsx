@@ -4,7 +4,6 @@ import {
   X,
   ArrowRight,
   ShieldCheck,
-  BookOpen,
 } from 'lucide-react';
 import { AppRoute, ToolCategory, CategorySlug } from './types/sellerkit';
 import { TOOLS_CATALOG, getToolBySlug } from './data/toolsCatalog';
@@ -13,6 +12,7 @@ import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
 import { ToolIcon } from './components/ToolIcon';
 import { ToolWorkspaceView } from './components/tools/ToolWorkspaceView';
+import { SeoHeadManager, routeToCanonicalPath } from './components/SeoHeadManager';
 import {
   ToolsDirectoryPage,
   CategoriesHubPage,
@@ -27,8 +27,8 @@ import {
 
 function parseLocationToRoute(): AppRoute {
   const hash = window.location.hash.replace(/^#/, '');
-  const path = hash || window.location.pathname || '/';
-  const clean = path.split('?')[0].replace(/\/+$/, '') || '/';
+  const rawPath = hash && hash.startsWith('/') ? hash : window.location.pathname || '/';
+  const clean = rawPath.split('?')[0].replace(/\/+$/, '') || '/';
 
   if (clean === '/' || clean === '') return { view: 'home' };
   if (clean === '/tools') return { view: 'tools' };
@@ -54,33 +54,6 @@ function parseLocationToRoute(): AppRoute {
   return { view: 'home' };
 }
 
-function routeToHash(route: AppRoute): string {
-  switch (route.view) {
-    case 'home':
-      return '#/';
-    case 'tools':
-      return '#/tools';
-    case 'tool':
-      return `#/tools/${route.slug}`;
-    case 'categories':
-      return route.categorySlug ? `#/categories/${route.categorySlug}` : '#/categories';
-    case 'guides':
-      return '#/guides';
-    case 'guide':
-      return `#/guides/${route.slug}`;
-    case 'about':
-      return '#/about';
-    case 'privacy-policy':
-      return '#/privacy-policy';
-    case 'terms':
-      return '#/terms';
-    case 'disclaimer':
-      return '#/disclaimer';
-    case 'contact':
-      return '#/contact';
-  }
-}
-
 export default function App() {
   const [route, setRoute] = useState<AppRoute>(() => parseLocationToRoute());
   const [searchQuery, setSearchQuery] = useState('');
@@ -89,9 +62,9 @@ export default function App() {
 
   const navigate = (nextRoute: AppRoute) => {
     setRoute(nextRoute);
-    const nextHash = routeToHash(nextRoute);
-    if (window.location.hash !== nextHash) {
-      window.history.pushState(null, '', nextHash);
+    const nextPath = routeToCanonicalPath(nextRoute);
+    if (window.location.pathname !== nextPath || window.location.hash) {
+      window.history.pushState(null, '', nextPath);
     }
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -123,32 +96,6 @@ export default function App() {
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [route.view]);
-
-  // Sync document.title for every route view
-  useEffect(() => {
-    if (route.view === 'home') {
-      document.title = 'SellerKit — 30 Client-Side E-Commerce Seller Tools & Calculators';
-    } else if (route.view === 'tools') {
-      document.title = 'All 30 E-Commerce Seller Tools Directory | SellerKit';
-    } else if (route.view === 'categories') {
-      document.title = 'E-Commerce Seller Tool Categories | SellerKit';
-    } else if (route.view === 'guides') {
-      document.title = 'E-Commerce Seller Formulas & Reference Guides | SellerKit';
-    } else if (route.view === 'guide') {
-      const g = getGuideBySlug(route.slug);
-      document.title = g ? `${g.title} | SellerKit` : 'Seller Guide | SellerKit';
-    } else if (route.view === 'about') {
-      document.title = 'About SellerKit — 100% Client-Side E-Commerce Tools';
-    } else if (route.view === 'privacy-policy') {
-      document.title = 'Privacy Policy — Zero Server Upload Guarantee | SellerKit';
-    } else if (route.view === 'terms') {
-      document.title = 'Terms of Service | SellerKit';
-    } else if (route.view === 'disclaimer') {
-      document.title = 'Marketplace Fee & Carrier Rate Disclaimer | SellerKit';
-    } else if (route.view === 'contact') {
-      document.title = 'Contact & Seller Feedback | SellerKit';
-    }
-  }, [route]);
 
   const categoryCounts = useMemo(() => {
     return {
@@ -265,46 +212,58 @@ export default function App() {
               )}
             </div>
 
-            {/* Quick-access links */}
+            {/* Quick-access crawlable links */}
             <div className="mt-3 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-xs text-slate-500">
-              <span className="font-medium text-slate-400">Quick launch:</span>
-              <button
-                type="button"
-                onClick={() => navigate({ view: 'tool', slug: 'thermal-label-cropper' })}
-                className="hover:text-emerald-700 font-medium underline underline-offset-2 cursor-pointer"
+              <span className="font-medium text-slate-400">Popular tools:</span>
+              <a
+                href="/tools/thermal-label-cropper"
+                onClick={(e) => {
+                  e.preventDefault();
+                  navigate({ view: 'tool', slug: 'thermal-label-cropper' });
+                }}
+                className="hover:text-emerald-700 font-medium underline underline-offset-2"
               >
-                4x6 Label Cropper
-              </button>
+                4x6 Thermal Label Cropper
+              </a>
               <span>·</span>
-              <button
-                type="button"
-                onClick={() => navigate({ view: 'tool', slug: 'marketplace-profit-calculator' })}
-                className="hover:text-emerald-700 font-medium underline underline-offset-2 cursor-pointer"
+              <a
+                href="/tools/marketplace-profit-calculator"
+                onClick={(e) => {
+                  e.preventDefault();
+                  navigate({ view: 'tool', slug: 'marketplace-profit-calculator' });
+                }}
+                className="hover:text-emerald-700 font-medium underline underline-offset-2"
               >
-                Profit Calculator
-              </button>
+                Marketplace Profit Calculator
+              </a>
               <span>·</span>
-              <button
-                type="button"
-                onClick={() => navigate({ view: 'tool', slug: 'fnsku-barcode-30-up-sheet' })}
-                className="hover:text-emerald-700 font-medium underline underline-offset-2 cursor-pointer"
+              <a
+                href="/tools/fnsku-barcode-30-up-sheet"
+                onClick={(e) => {
+                  e.preventDefault();
+                  navigate({ view: 'tool', slug: 'fnsku-barcode-30-up-sheet' });
+                }}
+                className="hover:text-emerald-700 font-medium underline underline-offset-2"
               >
-                FNSKU 30-Up Sheet
-              </button>
+                Amazon FNSKU 30-Up Sheet
+              </a>
               <span>·</span>
-              <button
-                type="button"
-                onClick={() => navigate({ view: 'tool', slug: 'break-even-roas-calculator' })}
-                className="hover:text-emerald-700 font-medium underline underline-offset-2 cursor-pointer"
+              <a
+                href="/tools/break-even-roas-calculator"
+                onClick={(e) => {
+                  e.preventDefault();
+                  navigate({ view: 'tool', slug: 'break-even-roas-calculator' });
+                }}
+                className="hover:text-emerald-700 font-medium underline underline-offset-2"
               >
-                Break-Even ROAS
-              </button>
+                Break-Even ROAS Calculator
+              </a>
             </div>
           </div>
         </section>
 
         {/* Category Filter Tabs + Live Count */}
-        <section className="space-y-6">
+        <section aria-label="E-Commerce Seller Tools Catalog" className="space-y-6">
           <div className="flex flex-col sm:flex-row items-center justify-between gap-4 border-b border-slate-200 pb-4">
             <div
               role="tablist"
@@ -342,7 +301,7 @@ export default function App() {
             </div>
           </div>
 
-          {/* 3-Column Responsive Grid of All 30 Tools */}
+          {/* 3-Column Responsive Grid of All 30 Tools (Crawlable Anchor Cards) */}
           {filteredTools.length === 0 ? (
             <div className="bg-white border border-slate-200 rounded-xl p-12 text-center space-y-3">
               <div className="text-base font-bold text-slate-900">
@@ -365,11 +324,14 @@ export default function App() {
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
               {filteredTools.map((tool) => (
-                <button
+                <a
                   key={tool.slug}
-                  type="button"
-                  onClick={() => navigate({ view: 'tool', slug: tool.slug })}
-                  className="text-left bg-white border border-slate-200 hover:border-emerald-500/80 rounded-xl p-5 transition-colors flex flex-col justify-between group cursor-pointer"
+                  href={`/tools/${tool.slug}`}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    navigate({ view: 'tool', slug: tool.slug });
+                  }}
+                  className="text-left bg-white border border-slate-200 hover:border-emerald-500/80 rounded-xl p-5 transition-colors flex flex-col justify-between group"
                 >
                   <div>
                     <div className="flex items-center justify-between mb-3.5">
@@ -393,21 +355,98 @@ export default function App() {
                   </div>
 
                   <div className="mt-5 pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
-                    <span className="text-slate-500 truncate max-w-[190px]">
+                    <span className="text-slate-500 truncate max-w-[175px]">
                       {tool.platforms.slice(0, 2).join(' · ')}
                     </span>
                     <span className="font-semibold text-emerald-700 group-hover:translate-x-0.5 transition-transform inline-flex items-center gap-1 shrink-0">
-                      Use Tool <ArrowRight className="w-3.5 h-3.5" />
+                      Open {tool.name.split(' ')[0]} Tool <ArrowRight className="w-3.5 h-3.5" />
                     </span>
                   </div>
-                </button>
+                </a>
               ))}
             </div>
           )}
         </section>
 
+        {/* Answer-First AEO / GEO Definition & Platform Architecture Block */}
+        <section className="bg-white border border-slate-200 rounded-xl p-6 sm:p-8 space-y-6">
+          <div className="max-w-3xl space-y-2">
+            <div className="text-xs font-semibold text-emerald-700">
+              What is SellerKit (SellersKit)? · Answer Engine & Seller Summary
+            </div>
+            <h2 className="text-xl sm:text-2xl font-bold text-slate-900">
+              100% Client-Side E-Commerce Operations Suite
+            </h2>
+            <p className="text-sm text-slate-700 leading-relaxed">
+              <strong>SellerKit</strong> (deployed at <span className="font-mono">sellerskit.vercel.app</span>)
+              is a free, browser-native e-commerce utility suite providing 30 tools across four core
+              workflows: <strong>Profit & Pricing</strong> (13 calculators),{' '}
+              <strong>Shipping & Labels</strong> (7 PDF/label utilities),{' '}
+              <strong>Catalog & CSV</strong> (6 inventory & batch generators), and{' '}
+              <strong>Listing & SEO</strong> (4 compliance checkers). Unlike cloud tools that
+              require uploading customer shipping addresses or private cost spreadsheets, SellerKit
+              executes all calculations and file generation locally inside your browser.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-2">
+            <a
+              href="/categories/profit-pricing"
+              onClick={(e) => {
+                e.preventDefault();
+                navigate({ view: 'categories', categorySlug: 'profit-pricing' });
+              }}
+              className="p-4 bg-slate-50 hover:bg-emerald-50/50 border border-slate-200 hover:border-emerald-400 rounded-lg transition-colors"
+            >
+              <h3 className="text-sm font-bold text-slate-900">Profit & Pricing (13)</h3>
+              <p className="text-xs text-slate-600 mt-1">
+                Marketplace fees, Break-Even ROAS, return loss, COD remittance, and monthly P&L.
+              </p>
+            </a>
+            <a
+              href="/categories/shipping-labels"
+              onClick={(e) => {
+                e.preventDefault();
+                navigate({ view: 'categories', categorySlug: 'shipping-labels' });
+              }}
+              className="p-4 bg-slate-50 hover:bg-emerald-50/50 border border-slate-200 hover:border-emerald-400 rounded-lg transition-colors"
+            >
+              <h3 className="text-sm font-bold text-slate-900">Shipping & Labels (7)</h3>
+              <p className="text-xs text-slate-600 mt-1">
+                4×6 thermal PDF cropper, 30-up FNSKU barcodes, Avery 5160, DIM weight & pallet Ti×Hi.
+              </p>
+            </a>
+            <a
+              href="/categories/catalog-csv"
+              onClick={(e) => {
+                e.preventDefault();
+                navigate({ view: 'categories', categorySlug: 'catalog-csv' });
+              }}
+              className="p-4 bg-slate-50 hover:bg-emerald-50/50 border border-slate-200 hover:border-emerald-400 rounded-lg transition-colors"
+            >
+              <h3 className="text-sm font-bold text-slate-900">Catalog & CSV (6)</h3>
+              <p className="text-xs text-slate-600 mt-1">
+                Shopify variant CSVs, bulk image EXIF stripper ZIP, Safety Stock, EOQ & UPC/EANs.
+              </p>
+            </a>
+            <a
+              href="/categories/listing-seo"
+              onClick={(e) => {
+                e.preventDefault();
+                navigate({ view: 'categories', categorySlug: 'listing-seo' });
+              }}
+              className="p-4 bg-slate-50 hover:bg-emerald-50/50 border border-slate-200 hover:border-emerald-400 rounded-lg transition-colors"
+            >
+              <h3 className="text-sm font-bold text-slate-900">Listing & SEO (4)</h3>
+              <p className="text-xs text-slate-600 mt-1">
+                Title & bullet char limits, Google SERP pixel width, banned trigger words & policies.
+              </p>
+            </a>
+          </div>
+        </section>
+
         {/* Answer-First Reference Guides Strip */}
-        <section className="pt-6 border-t border-slate-200 space-y-5">
+        <section className="pt-4 space-y-5">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
             <div>
               <div className="text-xs font-semibold text-emerald-700">
@@ -417,22 +456,28 @@ export default function App() {
                 E-Commerce Operations & Unit Economics Reference Guides
               </h2>
             </div>
-            <button
-              type="button"
-              onClick={() => navigate({ view: 'guides' })}
-              className="text-xs font-semibold text-emerald-700 hover:text-emerald-800 inline-flex items-center gap-1 cursor-pointer"
+            <a
+              href="/guides"
+              onClick={(e) => {
+                e.preventDefault();
+                navigate({ view: 'guides' });
+              }}
+              className="text-xs font-semibold text-emerald-700 hover:text-emerald-800 inline-flex items-center gap-1"
             >
-              View All Guides <ArrowRight className="w-3.5 h-3.5" />
-            </button>
+              Explore All Seller Guides <ArrowRight className="w-3.5 h-3.5" />
+            </a>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {GUIDES_CATALOG.map((guide) => (
-              <button
+              <a
                 key={guide.slug}
-                type="button"
-                onClick={() => navigate({ view: 'guide', slug: guide.slug })}
-                className="text-left bg-white border border-slate-200 hover:border-emerald-500 rounded-xl p-4 transition-colors flex flex-col justify-between group cursor-pointer"
+                href={`/guides/${guide.slug}`}
+                onClick={(e) => {
+                  e.preventDefault();
+                  navigate({ view: 'guide', slug: guide.slug });
+                }}
+                className="text-left bg-white border border-slate-200 hover:border-emerald-500 rounded-xl p-4 transition-colors flex flex-col justify-between group"
               >
                 <div>
                   <div className="text-xs text-slate-500 mb-1.5">
@@ -444,9 +489,9 @@ export default function App() {
                   </h3>
                 </div>
                 <div className="mt-3 text-xs font-semibold text-emerald-700 inline-flex items-center gap-1">
-                  Read Guide <ArrowRight className="w-3 h-3" />
+                  Read {guide.category} Guide <ArrowRight className="w-3 h-3" />
                 </div>
-              </button>
+              </a>
             ))}
           </div>
         </section>
@@ -456,6 +501,7 @@ export default function App() {
 
   return (
     <div className="min-h-screen flex flex-col bg-[#F8FAFC] text-[#0F172A]">
+      <SeoHeadManager route={route} />
       <Navbar currentRoute={route} onNavigate={navigate} />
       <main className="flex-1">{renderMainContent()}</main>
       <Footer onNavigate={navigate} />

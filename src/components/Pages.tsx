@@ -2,10 +2,7 @@ import React, { useState } from 'react';
 import {
   ArrowRight,
   ArrowLeft,
-  ShieldCheck,
   CheckCircle2,
-  BookOpen,
-  Mail,
 } from 'lucide-react';
 import { AppRoute, CategorySlug, GuideDefinition } from '../types/sellerkit';
 import { TOOLS_CATALOG, CATEGORY_META, getToolBySlug } from '../data/toolsCatalog';
@@ -26,15 +23,35 @@ export function ToolsDirectoryPage({ onNavigate }: { onNavigate: (route: AppRout
   return (
     <div className="max-w-6xl mx-auto px-4 sm:px-6 py-10 space-y-12">
       <div className="space-y-2">
-        <div className="text-xs font-semibold text-emerald-700">
+        <nav aria-label="Breadcrumb" className="text-xs text-slate-500">
+          <ol className="flex items-center gap-2">
+            <li>
+              <a
+                href="/"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate({ view: 'home' });
+                }}
+                className="hover:text-slate-900 font-medium"
+              >
+                SellerKit Home
+              </a>
+            </li>
+            <li aria-hidden="true">/</li>
+            <li aria-current="page" className="text-slate-900 font-semibold">
+              All 30 Seller Tools
+            </li>
+          </ol>
+        </nav>
+        <div className="text-xs font-semibold text-emerald-700 pt-1">
           Complete Directory · 30 Client-Side Utilities
         </div>
         <h1 className="text-3xl font-bold text-slate-900 tracking-tight">
           All 30 E-Commerce Seller Tools & Calculators
         </h1>
         <p className="text-slate-600 text-sm sm:text-base max-w-3xl">
-          Every calculator, label cropper, barcode sheet generator, and CSV builder runs 100%
-          locally in your browser with zero file uploads.
+          Every calculator, 4×6 thermal label cropper, 30-up FNSKU barcode sheet generator, and
+          Shopify variant CSV builder runs 100% locally in your browser with zero file uploads.
         </p>
       </div>
 
@@ -50,22 +67,28 @@ export function ToolsDirectoryPage({ onNavigate }: { onNavigate: (route: AppRout
                 </h2>
                 <p className="text-xs sm:text-sm text-slate-600 mt-0.5">{meta.description}</p>
               </div>
-              <button
-                type="button"
-                onClick={() => onNavigate({ view: 'categories', categorySlug: catSlug })}
-                className="text-xs font-semibold text-emerald-700 hover:text-emerald-800 inline-flex items-center gap-1 cursor-pointer shrink-0"
+              <a
+                href={`/categories/${catSlug}`}
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate({ view: 'categories', categorySlug: catSlug });
+                }}
+                className="text-xs font-semibold text-emerald-700 hover:text-emerald-800 inline-flex items-center gap-1 shrink-0"
               >
-                Open Category Hub <ArrowRight className="w-3.5 h-3.5" />
-              </button>
+                Explore {meta.name} Hub <ArrowRight className="w-3.5 h-3.5" />
+              </a>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
               {tools.map((tool) => (
-                <button
+                <a
                   key={tool.slug}
-                  type="button"
-                  onClick={() => onNavigate({ view: 'tool', slug: tool.slug })}
-                  className="text-left bg-white border border-slate-200 hover:border-emerald-500/70 rounded-xl p-5 transition-all flex flex-col justify-between group cursor-pointer"
+                  href={`/tools/${tool.slug}`}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate({ view: 'tool', slug: tool.slug });
+                  }}
+                  className="text-left bg-white border border-slate-200 hover:border-emerald-500/70 rounded-xl p-5 transition-all flex flex-col justify-between group"
                 >
                   <div>
                     <div className="flex items-center justify-between mb-3">
@@ -84,10 +107,10 @@ export function ToolsDirectoryPage({ onNavigate }: { onNavigate: (route: AppRout
                   <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
                     <span className="text-slate-500">{tool.platforms.slice(0, 2).join(' · ')}</span>
                     <span className="font-semibold text-emerald-700 inline-flex items-center gap-1">
-                      Use Tool <ArrowRight className="w-3 h-3" />
+                      Open {tool.name.split(' ')[0]} Tool <ArrowRight className="w-3 h-3" />
                     </span>
                   </div>
-                </button>
+                </a>
               ))}
             </div>
           </section>
@@ -120,40 +143,79 @@ export function CategoriesHubPage({
   return (
     <div className="max-w-6xl mx-auto px-4 sm:px-6 py-10 space-y-8">
       <div className="space-y-3">
+        <nav aria-label="Breadcrumb" className="text-xs text-slate-500">
+          <ol className="flex items-center gap-2">
+            <li>
+              <a
+                href="/"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate({ view: 'home' });
+                }}
+                className="hover:text-slate-900 font-medium"
+              >
+                SellerKit Home
+              </a>
+            </li>
+            <li aria-hidden="true">/</li>
+            <li>
+              <a
+                href="/tools"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate({ view: 'tools' });
+                }}
+                className="hover:text-slate-900 font-medium"
+              >
+                All Tools
+              </a>
+            </li>
+            <li aria-hidden="true">/</li>
+            <li aria-current="page" className="text-slate-900 font-semibold">
+              {meta.name}
+            </li>
+          </ol>
+        </nav>
         <div className="text-xs font-semibold text-emerald-700">SellerKit Category Hubs</div>
         <h1 className="text-3xl font-bold text-slate-900 tracking-tight">{meta.name} Tools</h1>
         <p className="text-slate-600 text-sm sm:text-base max-w-3xl">{meta.description}</p>
       </div>
 
-      {/* Category Switcher Tabs */}
+      {/* Category Switcher Links */}
       <div className="flex flex-wrap items-center gap-2 p-1.5 bg-slate-200/70 rounded-xl w-fit">
         {categories.map((catSlug) => {
           const cMeta = CATEGORY_META[catSlug];
           const count = TOOLS_CATALOG.filter((t) => t.categorySlug === catSlug).length;
           return (
-            <button
+            <a
               key={catSlug}
-              type="button"
-              onClick={() => onNavigate({ view: 'categories', categorySlug: catSlug })}
-              className={`px-4 py-2 text-xs font-semibold rounded-lg transition-colors cursor-pointer ${
+              href={`/categories/${catSlug}`}
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate({ view: 'categories', categorySlug: catSlug });
+              }}
+              className={`px-4 py-2 text-xs font-semibold rounded-lg transition-colors ${
                 selected === catSlug
                   ? 'bg-slate-900 text-white'
                   : 'text-slate-700 hover:text-slate-900'
               }`}
             >
               {cMeta.name} ({count})
-            </button>
+            </a>
           );
         })}
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
         {tools.map((tool) => (
-          <button
+          <a
             key={tool.slug}
-            type="button"
-            onClick={() => onNavigate({ view: 'tool', slug: tool.slug })}
-            className="text-left bg-white border border-slate-200 hover:border-emerald-500 rounded-xl p-5 transition-colors flex flex-col justify-between group cursor-pointer"
+            href={`/tools/${tool.slug}`}
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate({ view: 'tool', slug: tool.slug });
+            }}
+            className="text-left bg-white border border-slate-200 hover:border-emerald-500 rounded-xl p-5 transition-colors flex flex-col justify-between group"
           >
             <div>
               <div className="flex items-center justify-between mb-3">
@@ -172,10 +234,10 @@ export function CategoriesHubPage({
             <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
               <span className="text-slate-500">{tool.platforms.slice(0, 2).join(' · ')}</span>
               <span className="font-semibold text-emerald-700 inline-flex items-center gap-1">
-                Launch <ArrowRight className="w-3 h-3" />
+                Open {tool.name.split(' ')[0]} Tool <ArrowRight className="w-3 h-3" />
               </span>
             </div>
-          </button>
+          </a>
         ))}
       </div>
     </div>
@@ -189,7 +251,27 @@ export function GuidesHubPage({ onNavigate }: { onNavigate: (route: AppRoute) =>
   return (
     <div className="max-w-6xl mx-auto px-4 sm:px-6 py-10 space-y-8">
       <div className="space-y-2">
-        <div className="text-xs font-semibold text-emerald-700">
+        <nav aria-label="Breadcrumb" className="text-xs text-slate-500">
+          <ol className="flex items-center gap-2">
+            <li>
+              <a
+                href="/"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate({ view: 'home' });
+                }}
+                className="hover:text-slate-900 font-medium"
+              >
+                SellerKit Home
+              </a>
+            </li>
+            <li aria-hidden="true">/</li>
+            <li aria-current="page" className="text-slate-900 font-semibold">
+              Seller Reference Guides
+            </li>
+          </ol>
+        </nav>
+        <div className="text-xs font-semibold text-emerald-700 pt-1">
           E-Commerce Operations & Unit Economics Reference
         </div>
         <h1 className="text-3xl font-bold text-slate-900 tracking-tight">
@@ -203,11 +285,14 @@ export function GuidesHubPage({ onNavigate }: { onNavigate: (route: AppRoute) =>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {GUIDES_CATALOG.map((g) => (
-          <button
+          <a
             key={g.slug}
-            type="button"
-            onClick={() => onNavigate({ view: 'guide', slug: g.slug })}
-            className="text-left bg-white border border-slate-200 hover:border-emerald-500 rounded-xl p-6 transition-colors flex flex-col justify-between group cursor-pointer"
+            href={`/guides/${g.slug}`}
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate({ view: 'guide', slug: g.slug });
+            }}
+            className="text-left bg-white border border-slate-200 hover:border-emerald-500 rounded-xl p-6 transition-colors flex flex-col justify-between group"
           >
             <div className="space-y-3">
               <div className="flex items-center gap-2 text-xs text-slate-500">
@@ -221,10 +306,10 @@ export function GuidesHubPage({ onNavigate }: { onNavigate: (route: AppRoute) =>
               <p className="text-sm text-slate-600 leading-relaxed">{g.subtitle}</p>
             </div>
             <div className="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-emerald-700">
-              <span>Read Technical Guide & Tables</span>
+              <span>Read {g.category} Formula Guide</span>
               <ArrowRight className="w-4 h-4" />
             </div>
-          </button>
+          </a>
         ))}
       </div>
     </div>
@@ -252,15 +337,41 @@ export function GuideDetailView({
     <div className="max-w-4xl mx-auto px-4 sm:px-6 py-10 space-y-8">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: faqSchema }} />
 
-      <button
-        type="button"
-        onClick={() => onNavigate({ view: 'guides' })}
-        className="text-xs font-semibold text-slate-600 hover:text-slate-900 inline-flex items-center gap-1 cursor-pointer"
-      >
-        <ArrowLeft className="w-3.5 h-3.5" /> Back to All Seller Guides
-      </button>
+      <nav aria-label="Breadcrumb" className="text-xs text-slate-500">
+        <ol className="flex flex-wrap items-center gap-2">
+          <li>
+            <a
+              href="/"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate({ view: 'home' });
+              }}
+              className="hover:text-slate-900 font-medium"
+            >
+              SellerKit Home
+            </a>
+          </li>
+          <li aria-hidden="true">/</li>
+          <li>
+            <a
+              href="/guides"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate({ view: 'guides' });
+              }}
+              className="hover:text-slate-900 font-medium inline-flex items-center gap-1"
+            >
+              Seller Reference Guides
+            </a>
+          </li>
+          <li aria-hidden="true">/</li>
+          <li aria-current="page" className="text-slate-900 font-semibold">
+            {guide.title}
+          </li>
+        </ol>
+      </nav>
 
-      <div className="bg-white border border-slate-200 rounded-xl p-6 sm:p-8 space-y-6">
+      <article className="bg-white border border-slate-200 rounded-xl p-6 sm:p-8 space-y-6">
         <div className="space-y-2 border-b border-slate-200 pb-6">
           <div className="text-xs text-slate-500">
             <span className="font-semibold text-emerald-700">{guide.category}</span> ·{' '}
@@ -343,21 +454,39 @@ export function GuideDetailView({
           ))}
         </div>
 
+        {/* Guide FAQs */}
+        {guide.faqs.length > 0 && (
+          <div className="pt-4 border-t border-slate-200 space-y-4">
+            <h2 className="text-lg font-bold text-slate-900">Frequently Asked Questions</h2>
+            <div className="grid grid-cols-1 gap-4">
+              {guide.faqs.map((faq, idx) => (
+                <div key={idx} className="p-4 bg-slate-50 border border-slate-200 rounded-lg">
+                  <h3 className="text-sm font-bold text-slate-900 mb-1">{faq.question}</h3>
+                  <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">{faq.answer}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
         {/* Interactive Calculators Linked */}
         <div className="pt-6 border-t border-slate-200 space-y-3">
-          <h3 className="text-base font-bold text-slate-900">
+          <h2 className="text-base font-bold text-slate-900">
             Launch Interactive Calculators for This Guide
-          </h3>
+          </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             {guide.relatedToolSlugs.map((slug) => {
               const t = getToolBySlug(slug);
               if (!t) return null;
               return (
-                <button
+                <a
                   key={t.slug}
-                  type="button"
-                  onClick={() => onNavigate({ view: 'tool', slug: t.slug })}
-                  className="text-left p-3.5 border border-slate-200 hover:border-emerald-500 rounded-lg flex items-center justify-between group cursor-pointer"
+                  href={`/tools/${t.slug}`}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate({ view: 'tool', slug: t.slug });
+                  }}
+                  className="text-left p-3.5 border border-slate-200 hover:border-emerald-500 rounded-lg flex items-center justify-between group"
                 >
                   <div>
                     <div className="text-sm font-bold text-slate-900 group-hover:text-emerald-700">
@@ -366,12 +495,12 @@ export function GuideDetailView({
                     <div className="text-xs text-slate-500">{t.category}</div>
                   </div>
                   <ArrowRight className="w-4 h-4 text-emerald-600 shrink-0" />
-                </button>
+                </a>
               );
             })}
           </div>
         </div>
-      </div>
+      </article>
     </div>
   );
 }
@@ -384,47 +513,61 @@ export function AboutPage({ onNavigate }: { onNavigate: (route: AppRoute) => voi
     <div className="max-w-4xl mx-auto px-4 sm:px-6 py-10">
       <div className="bg-white border border-slate-200 rounded-xl p-6 sm:p-8 space-y-6">
         <div className="text-xs font-semibold text-emerald-700">
-          About SellerKit · E-Commerce Operations Suite
+          About SellerKit (SellersKit) · E-Commerce Operations Suite
         </div>
         <h1 className="text-3xl font-bold text-slate-900 tracking-tight">
           Built for E-Commerce Sellers Who Value Speed, Precision & Data Privacy
         </h1>
         <p className="text-slate-700 text-sm sm:text-base leading-relaxed">
-          SellerKit is an all-in-one suite of 30 specialized client-side tools created for
-          founders, marketplace operators, and logistics teams selling across Amazon FBA, Shopify,
-          Etsy, eBay, TikTok Shop, and WooCommerce.
+          SellerKit (accessible at <span className="font-mono">sellerskit.vercel.app</span>) is a
+          purpose-built web suite of 30 client-side tools created for marketplace operators,
+          founders, and fulfillment teams selling across Amazon FBA, Shopify, Etsy, eBay, TikTok
+          Shop, and WooCommerce.
         </p>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
           <div className="p-4 bg-slate-50 border border-slate-200 rounded-lg">
-            <div className="text-sm font-bold text-slate-900">100% Local Execution</div>
+            <h2 className="text-sm font-bold text-slate-900">100% Local Execution</h2>
             <p className="text-xs text-slate-600 mt-1 leading-relaxed">
               Your shipping label PDFs, customer addresses, SKU matrices, and store P&L figures
-              never leave your browser tab.
+              are processed inside your browser memory with zero external uploads.
             </p>
           </div>
           <div className="p-4 bg-slate-50 border border-slate-200 rounded-lg">
-            <div className="text-sm font-bold text-slate-900">Instant Zero-Latency Math</div>
+            <h2 className="text-sm font-bold text-slate-900">Instant Zero-Latency Math</h2>
             <p className="text-xs text-slate-600 mt-1 leading-relaxed">
-              Every input recalculates margins, ROAS, DIM weight, and inventory thresholds in real
-              time without page reloads or paywalls.
+              Every input recalculates margins, Break-Even ROAS, DIM weight, and inventory
+              thresholds in real time using tabular numerals without account walls.
             </p>
           </div>
           <div className="p-4 bg-slate-50 border border-slate-200 rounded-lg">
-            <div className="text-sm font-bold text-slate-900">Real File Exports</div>
+            <h2 className="text-sm font-bold text-slate-900">Standards-Compliant Exports</h2>
             <p className="text-xs text-slate-600 mt-1 leading-relaxed">
-              Download print-ready 4x6" thermal PDFs, 30-up FNSKU barcode sheets, EXIF-scrubbed
-              ZIP archives, and Shopify variant CSVs.
+              Download print-ready 4×6" thermal PDFs, 30-up Code-128 FNSKU barcode sheets,
+              EXIF-scrubbed ZIP archives, and Shopify variant CSVs.
             </p>
           </div>
         </div>
-        <div className="pt-4">
-          <button
-            type="button"
-            onClick={() => onNavigate({ view: 'tools' })}
-            className="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold rounded-lg cursor-pointer"
+        <div className="pt-4 flex flex-wrap items-center gap-3">
+          <a
+            href="/tools"
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate({ view: 'tools' });
+            }}
+            className="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold rounded-lg"
           >
             Explore All 30 Seller Tools
-          </button>
+          </a>
+          <a
+            href="/guides"
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate({ view: 'guides' });
+            }}
+            className="px-5 py-2.5 border border-slate-300 hover:bg-slate-50 text-slate-800 text-sm font-semibold rounded-lg"
+          >
+            Read Technical Reference Guides
+          </a>
         </div>
       </div>
     </div>
@@ -440,32 +583,36 @@ export function PrivacyPolicyPage() {
           Privacy Policy — 100% Client-Side Processing Guarantee
         </h1>
         <p>
-          At <strong>SellerKit</strong>, protecting merchant confidentiality, customer shipping
-          PII, supplier pricing, and financial store metrics is our foundational engineering rule.
+          At <strong>SellerKit</strong> (<span className="font-mono">sellerskit.vercel.app</span>),
+          protecting merchant confidentiality, customer shipping PII, supplier pricing, and
+          financial store metrics is our foundational architecture.
         </p>
         <h2 className="text-lg font-bold text-slate-900 pt-2">
           1. Zero Server Uploads for Files, PDFs, Images & Financial Inputs
         </h2>
         <p>
-          All 30 tools on SellerKit—including the 4x6 Thermal Shipping Label Cropper, Avery 5160
+          All 30 tools on SellerKit—including the 4×6 Thermal Shipping Label Cropper, Avery 5160
           Address Label Generator, Invoice/Packing Slip PDF Generator, Bulk Product Image EXIF
           Stripper, Variant CSV Generator, and Monthly Store P&L Builder—execute strictly inside
-          your web browser using local JavaScript, HTML5 Canvas, pdf-lib, jsPDF, and JSZip. Your
-          files and numbers are <strong>never uploaded to our servers</strong>.
+          your web browser using local JavaScript, HTML5 Canvas, pdf-lib, jsPDF, JsBarcode, and
+          JSZip. Your files and financial numbers are <strong>never uploaded to our servers</strong>.
         </p>
         <h2 className="text-lg font-bold text-slate-900 pt-2">
-          2. Cookies, Analytics & Advertising Disclosures
+          2. Cookies, Analytics & Google AdSense Disclosures
         </h2>
         <p>
-          We may use standard non-identifying web analytics and third-party advertising partners
-          (such as Google AdSense) that use cookies or web beacons to serve relevant advertisements
-          and measure site traffic. Users may opt out of personalized advertising by visiting
-          Google Ads Settings.
+          We may utilize standard web analytics and third-party advertising networks (including
+          Google AdSense) that use cookies, web beacons, or similar technologies to serve relevant
+          advertisements and measure aggregate page traffic. Google’s use of advertising cookies
+          enables it and its partners to serve ads to users based on their visit to this site
+          and/or other sites on the Internet. Users may opt out of personalized advertising by
+          visiting Google Ads Settings (<span className="font-mono">adssettings.google.com</span>).
         </p>
-        <h2 className="text-lg font-bold text-slate-900 pt-2">3. Local Browser Storage</h2>
+        <h2 className="text-lg font-bold text-slate-900 pt-2">3. Local Ephemeral Memory</h2>
         <p>
           When you close or refresh your browser tab, temporary file buffers created via
-          <code> URL.createObjectURL()</code> are released from your device memory automatically.
+          <code> URL.createObjectURL()</code> are released from your local device memory
+          automatically.
         </p>
       </div>
     </div>
@@ -481,15 +628,16 @@ export function TermsPage() {
           SellerKit Terms of Service
         </h1>
         <p>
-          By accessing and using SellerKit, you agree to these Terms of Service. SellerKit provides
-          client-side calculation utilities, document formatters, and educational reference guides
-          on an "as-is" and "as-available" basis.
+          By accessing and using SellerKit (<span className="font-mono">sellerskit.vercel.app</span>),
+          you agree to these Terms of Service. SellerKit provides client-side calculation
+          utilities, document formatters, and educational reference guides on an "as-is" and
+          "as-available" basis without warranties of any kind.
         </p>
         <h2 className="text-lg font-bold text-slate-900 pt-2">
           1. Merchant Verification Responsibility
         </h2>
         <p>
-          Before submitting bulk CSV imports, printing large production runs of barcode labels, or
+          Before submitting bulk CSV imports, printing production runs of barcode labels, or
           committing advertising budgets, sellers are responsible for verifying generated files,
           barcodes, and unit-economics assumptions against their active marketplace or carrier
           account.
@@ -517,13 +665,13 @@ export function DisclaimerPage() {
         <p>
           Marketplace referral fee schedules (Amazon, Etsy, eBay, TikTok Shop, Shopify), carrier
           dimensional weight divisors (UPS, FedEx, USPS, DHL), and foreign exchange rates change
-          periodically and may vary by seller tier, category, or negotiated contract.
+          periodically and may vary by seller tier, product category, or negotiated contract.
         </p>
         <p>
-          All preset values in SellerKit are provided as convenient starting estimates and may be
+          All preset values in SellerKit are provided as convenient starting estimates and can be
           customized directly in every tool workspace. SellerKit does not provide certified public
-          accounting (CPA), tax, or legal advice, and is not affiliated with or endorsed by Amazon,
-          Shopify, Etsy, eBay, TikTok, or Avery.
+          accounting (CPA), tax, or legal advice, and is an independent utility suite not
+          affiliated with or endorsed by Amazon, Shopify, Etsy, eBay, TikTok, or Avery.
         </p>
       </div>
     </div>
@@ -558,7 +706,7 @@ export function ContactPage() {
           </h1>
           <p className="text-sm text-slate-600 mt-1">
             Have a question, marketplace fee update, or new client-side seller tool request? Send
-            us a message below or email <span className="font-mono">support@sellerkit.io</span>.
+            us a message using the form below.
           </p>
         </div>
 
@@ -569,8 +717,8 @@ export function ContactPage() {
               Message Received — Thank You, {name}!
             </div>
             <p className="text-sm text-slate-700">
-              We have logged your <strong>{topic}</strong> inquiry and will respond to{' '}
-              <span className="font-mono font-semibold">{email}</span> within 1 business day.
+              Your <strong>{topic}</strong> feedback for{' '}
+              <span className="font-mono font-semibold">{email}</span> has been recorded.
             </p>
             <button
               type="button"
@@ -613,7 +761,7 @@ export function ContactPage() {
                   type="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="alex@brandstore.com"
+                  placeholder="alex@example.com"
                   className="w-full px-3.5 py-2.5 border border-slate-300 rounded-lg text-sm"
                 />
               </div>

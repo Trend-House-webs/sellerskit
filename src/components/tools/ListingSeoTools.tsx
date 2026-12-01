@@ -189,7 +189,7 @@ export function SeoMetaPixelCharCheckerTool() {
     'Shop the temperature-regulating 100% Australian Merino Wool Travel Hoodie. Naturally odor-resistant, packable, and backed by free 30-day exchanges.'
   );
   const [price, setPrice] = useState('89.00');
-  const [rating, setRating] = useState('4.9');
+  const [brandName, setBrandName] = useState('SellerKit Goods');
 
   const measurePixels = (text: string, font: string) => {
     if (typeof document === 'undefined') return text.length * 9;
@@ -208,12 +208,15 @@ export function SeoMetaPixelCharCheckerTool() {
       <div className="lg:col-span-6 bg-white border border-slate-200 rounded-xl p-6 space-y-4">
         <div>
           <div className="flex justify-between text-xs font-medium mb-1 tabular-nums">
-            <label className="text-slate-700 font-semibold">SEO Meta Title</label>
+            <label htmlFor="seo-title-input" className="text-slate-700 font-semibold">
+              SEO Meta Title
+            </label>
             <span className={titlePx > 580 ? 'text-rose-600 font-bold' : 'text-emerald-700'}>
               {titlePx} / 580 px · {metaTitle.length} / 60 chars
             </span>
           </div>
           <input
+            id="seo-title-input"
             type="text"
             value={metaTitle}
             onChange={(e) => setMetaTitle(e.target.value)}
@@ -223,12 +226,15 @@ export function SeoMetaPixelCharCheckerTool() {
 
         <div>
           <div className="flex justify-between text-xs font-medium mb-1 tabular-nums">
-            <label className="text-slate-700 font-semibold">SEO Meta Description</label>
+            <label htmlFor="seo-desc-input" className="text-slate-700 font-semibold">
+              SEO Meta Description
+            </label>
             <span className={descPx > 920 ? 'text-rose-600 font-bold' : 'text-emerald-700'}>
               {descPx} / 920 px · {metaDesc.length} / 155 chars
             </span>
           </div>
           <textarea
+            id="seo-desc-input"
             rows={3}
             value={metaDesc}
             onChange={(e) => setMetaDesc(e.target.value)}
@@ -238,8 +244,11 @@ export function SeoMetaPixelCharCheckerTool() {
 
         <div className="grid grid-cols-3 gap-3">
           <div>
-            <label className="block text-xs font-medium text-slate-600 mb-1">URL Slug</label>
+            <label htmlFor="seo-slug-input" className="block text-xs font-medium text-slate-600 mb-1">
+              URL Slug
+            </label>
             <input
+              id="seo-slug-input"
               type="text"
               value={slug}
               onChange={(e) => setSlug(e.target.value)}
@@ -247,8 +256,11 @@ export function SeoMetaPixelCharCheckerTool() {
             />
           </div>
           <div>
-            <label className="block text-xs font-medium text-slate-600 mb-1">Schema Price</label>
+            <label htmlFor="seo-price-input" className="block text-xs font-medium text-slate-600 mb-1">
+              Product Price ($)
+            </label>
             <input
+              id="seo-price-input"
               type="text"
               value={price}
               onChange={(e) => setPrice(e.target.value)}
@@ -256,12 +268,15 @@ export function SeoMetaPixelCharCheckerTool() {
             />
           </div>
           <div>
-            <label className="block text-xs font-medium text-slate-600 mb-1">Rating</label>
+            <label htmlFor="seo-brand-input" className="block text-xs font-medium text-slate-600 mb-1">
+              Brand Entity
+            </label>
             <input
+              id="seo-brand-input"
               type="text"
-              value={rating}
-              onChange={(e) => setRating(e.target.value)}
-              className="w-full px-3 py-2 border border-slate-300 rounded-lg text-xs tabular-nums"
+              value={brandName}
+              onChange={(e) => setBrandName(e.target.value)}
+              className="w-full px-3 py-2 border border-slate-300 rounded-lg text-xs"
             />
           </div>
         </div>
@@ -269,7 +284,7 @@ export function SeoMetaPixelCharCheckerTool() {
 
       <div className="lg:col-span-6 bg-white border border-slate-200 rounded-xl p-6 space-y-4">
         <div className="text-xs font-semibold text-slate-500">
-          Live Google Product Rich Snippet SERP Preview
+          Live Google Product Search Result Preview (580px Title / 920px Description)
         </div>
         <div className="p-5 bg-white border border-slate-200 rounded-xl space-y-1.5">
           <div className="text-xs text-slate-600 truncate">
@@ -280,12 +295,11 @@ export function SeoMetaPixelCharCheckerTool() {
           </div>
           <div className="text-xs text-slate-700 leading-relaxed">{metaDesc}</div>
           <div className="text-xs text-slate-600 pt-1 flex items-center gap-2 tabular-nums">
-            <span className="text-amber-500 font-bold">★★★★★</span>
-            <span>Rating: {rating} · 142 reviews</span>
-            <span>·</span>
             <span className="font-semibold text-slate-900">${price}</span>
             <span>·</span>
             <span className="text-emerald-700 font-medium">In stock</span>
+            <span>·</span>
+            <span>Brand: {brandName}</span>
           </div>
         </div>
       </div>

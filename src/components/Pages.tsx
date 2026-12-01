@@ -1,18 +1,30 @@
-import React, { useState } from 'react';
+import React, { useState, useMemo } from 'react';
 import {
   ArrowRight,
   ArrowLeft,
   CheckCircle2,
+  Search,
+  X,
 } from 'lucide-react';
-import { AppRoute, CategorySlug, GuideDefinition } from '../types/sellerkit';
-import { TOOLS_CATALOG, CATEGORY_META, getToolBySlug } from '../data/toolsCatalog';
+import { AppRoute, CategorySlug, GuideDefinition, ToolCategory } from '../types/sellerkit';
+import { TOOLS_CATALOG, CATEGORY_META, getToolBySlug, getToolCtaLabel } from '../data/toolsCatalog';
 import { GUIDES_CATALOG } from '../data/guidesData';
 import { ToolIcon } from './ToolIcon';
+
+const GUIDE_CTA_MAP: Record<string, string> = {
+  'break-even-roas-formula': 'Read Break-Even ROAS Guide →',
+  'dimensional-weight-dim-guide': 'Read DIM Weight Divisors Guide →',
+  'safety-stock-and-eoq-guide': 'Read Safety Stock & EOQ Guide →',
+  'marketplace-fees-comparison': 'Read 2026 Marketplace Fees Guide →',
+};
 
 // ---------------------------------------------------------------------------
 // All 30 Tools Directory (/tools)
 // ---------------------------------------------------------------------------
 export function ToolsDirectoryPage({ onNavigate }: { onNavigate: (route: AppRoute) => void }) {
+  const [query, setQuery] = useState('');
+  const [activeCat, setActiveCat] = useState<'All' | ToolCategory>('All');
+
   const categories: CategorySlug[] = [
     'profit-pricing',
     'shipping-labels',
@@ -20,9 +32,24 @@ export function ToolsDirectoryPage({ onNavigate }: { onNavigate: (route: AppRout
     'listing-seo',
   ];
 
+  const filteredBySearch = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    return TOOLS_CATALOG.filter((tool) => {
+      if (activeCat !== 'All' && tool.category !== activeCat) return false;
+      if (!q) return true;
+      return (
+        tool.name.toLowerCase().includes(q) ||
+        tool.shortDescription.toLowerCase().includes(q) ||
+        tool.category.toLowerCase().includes(q) ||
+        tool.platforms.some((p) => p.toLowerCase().includes(q)) ||
+        tool.tags.some((t) => t.toLowerCase().includes(q))
+      );
+    });
+  }, [query, activeCat]);
+
   return (
-    <div className="max-w-6xl mx-auto px-4 sm:px-6 py-10 space-y-12">
-      <div className="space-y-2">
+    <div className="max-w-6xl mx-auto px-4 sm:px-6 py-10 space-y-10">
+      <div className="space-y-3">
         <nav aria-label="Breadcrumb" className="text-xs text-slate-500">
           <ol className="flex items-center gap-2">
             <li>
@@ -34,88 +61,159 @@ export function ToolsDirectoryPage({ onNavigate }: { onNavigate: (route: AppRout
                 }}
                 className="hover:text-slate-900 font-medium"
               >
-                SellerKit Home
+                SellersKit Home
               </a>
             </li>
             <li aria-hidden="true">/</li>
             <li aria-current="page" className="text-slate-900 font-semibold">
-              All 30 Seller Tools
+              Tools Directory
             </li>
           </ol>
         </nav>
-        <div className="text-xs font-semibold text-emerald-700 pt-1">
+        <div className="text-xs font-semibold uppercase tracking-wider text-emerald-700 pt-1">
           Complete Directory · 30 Client-Side Utilities
         </div>
         <h1 className="text-3xl font-bold text-slate-900 tracking-tight">
-          All 30 E-Commerce Seller Tools & Calculators
+          All 30 E-Commerce Seller Tools &amp; Calculators
         </h1>
         <p className="text-slate-600 text-sm sm:text-base max-w-3xl">
           Every calculator, 4×6 thermal label cropper, 30-up FNSKU barcode sheet generator, and
           Shopify variant CSV builder runs 100% locally in your browser with zero file uploads.
         </p>
+
+        {/* Instant Directory Search + Category Filter Bar */}
+        <div className="pt-2 flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div className="relative flex-1 max-w-md flex items-center bg-white border border-slate-300 rounded-xl focus-within:ring-2 focus-within:ring-emerald-500">
+            <Search className="w-4 h-4 text-slate-400 ml-3.5 shrink-0" />
+            <input
+              type="search"
+              aria-label="Search all 30 seller tools in directory"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="Filter 30 tools by name, platform, or keyword..."
+              className="w-full px-3 py-2.5 text-xs sm:text-sm text-slate-900 placeholder:text-slate-400 bg-transparent focus:outline-none"
+            />
+            {query && (
+              <button
+                type="button"
+                onClick={() => setQuery('')}
+                className="p-2 text-slate-400 hover:text-slate-700 cursor-pointer"
+                aria-label="Clear directory filter"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            )}
+          </div>
+
+          <div className="flex flex-wrap items-center gap-1.5 p-1 bg-slate-200/75 rounded-xl w-fit">
+            {(
+              [
+                'All',
+                'Profit & Pricing',
+                'Shipping & Labels',
+                'Catalog & CSV',
+                'Listing & SEO',
+              ] as const
+            ).map((cat) => (
+              <button
+                key={cat}
+                type="button"
+                onClick={() => setActiveCat(cat)}
+                className={`px-3 py-1.5 text-xs font-semibold rounded-lg transition-colors cursor-pointer ${
+                  activeCat === cat
+                    ? 'bg-slate-900 text-white'
+                    : 'text-slate-700 hover:text-slate-900'
+                }`}
+              >
+                {cat}
+              </button>
+            ))}
+          </div>
+        </div>
       </div>
 
-      {categories.map((catSlug) => {
-        const meta = CATEGORY_META[catSlug];
-        const tools = TOOLS_CATALOG.filter((t) => t.categorySlug === catSlug);
-        return (
-          <section key={catSlug} className="space-y-4">
-            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-slate-200 pb-3">
-              <div>
-                <h2 className="text-xl font-bold text-slate-900">
-                  {meta.name} ({tools.length})
-                </h2>
-                <p className="text-xs sm:text-sm text-slate-600 mt-0.5">{meta.description}</p>
-              </div>
-              <a
-                href={`/categories/${catSlug}`}
-                onClick={(e) => {
-                  e.preventDefault();
-                  onNavigate({ view: 'categories', categorySlug: catSlug });
-                }}
-                className="text-xs font-semibold text-emerald-700 hover:text-emerald-800 inline-flex items-center gap-1 shrink-0"
-              >
-                Explore {meta.name} Hub <ArrowRight className="w-3.5 h-3.5" />
-              </a>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-              {tools.map((tool) => (
+      {filteredBySearch.length === 0 ? (
+        <div className="bg-white border border-slate-200 rounded-xl p-10 text-center space-y-3">
+          <div className="text-base font-bold text-slate-900">
+            No tools matched "{query}"
+          </div>
+          <button
+            type="button"
+            onClick={() => {
+              setQuery('');
+              setActiveCat('All');
+            }}
+            className="px-4 py-2 bg-slate-900 text-white text-xs font-semibold rounded-lg cursor-pointer"
+          >
+            Reset Directory Filters
+          </button>
+        </div>
+      ) : (
+        categories.map((catSlug) => {
+          const meta = CATEGORY_META[catSlug];
+          const tools = filteredBySearch.filter((t) => t.categorySlug === catSlug);
+          if (tools.length === 0) return null;
+          return (
+            <section key={catSlug} className="space-y-4">
+              <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-slate-200 pb-3">
+                <div>
+                  <h2 className="text-xl font-bold text-slate-900">
+                    {meta.name} ({tools.length})
+                  </h2>
+                  <p className="text-xs sm:text-sm text-slate-600 mt-0.5">{meta.description}</p>
+                </div>
                 <a
-                  key={tool.slug}
-                  href={`/tools/${tool.slug}`}
+                  href={`/categories/${catSlug}`}
                   onClick={(e) => {
                     e.preventDefault();
-                    onNavigate({ view: 'tool', slug: tool.slug });
+                    onNavigate({ view: 'categories', categorySlug: catSlug });
                   }}
-                  className="text-left bg-white border border-slate-200 hover:border-emerald-500/70 rounded-xl p-5 transition-all flex flex-col justify-between group"
+                  className="text-xs font-semibold text-emerald-700 hover:text-emerald-800 inline-flex items-center gap-1 shrink-0"
                 >
-                  <div>
-                    <div className="flex items-center justify-between mb-3">
-                      <div className="w-10 h-10 rounded-lg bg-emerald-50 text-emerald-700 flex items-center justify-center">
-                        <ToolIcon name={tool.iconName} className="w-5 h-5" />
-                      </div>
-                      <span className="text-xs font-mono text-slate-400">#{tool.number}</span>
-                    </div>
-                    <h3 className="text-base font-bold text-slate-900 group-hover:text-emerald-700 transition-colors">
-                      {tool.name}
-                    </h3>
-                    <p className="text-xs text-slate-600 mt-1.5 leading-relaxed">
-                      {tool.shortDescription}
-                    </p>
-                  </div>
-                  <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
-                    <span className="text-slate-500">{tool.platforms.slice(0, 2).join(' · ')}</span>
-                    <span className="font-semibold text-emerald-700 inline-flex items-center gap-1">
-                      Open {tool.name.split(' ')[0]} Tool <ArrowRight className="w-3 h-3" />
-                    </span>
-                  </div>
+                  Explore {meta.name} Hub <ArrowRight className="w-3.5 h-3.5" />
                 </a>
-              ))}
-            </div>
-          </section>
-        );
-      })}
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                {tools.map((tool) => (
+                  <a
+                    key={tool.slug}
+                    href={`/tools/${tool.slug}`}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onNavigate({ view: 'tool', slug: tool.slug });
+                    }}
+                    className="text-left bg-white border border-slate-200 hover:border-emerald-500/70 rounded-xl p-5 transition-all flex flex-col justify-between group"
+                  >
+                    <div>
+                      <div className="flex items-center justify-between mb-3">
+                        <div className="w-10 h-10 rounded-lg bg-emerald-50 text-emerald-700 flex items-center justify-center">
+                          <ToolIcon name={tool.iconName} className="w-5 h-5" />
+                        </div>
+                        <span className="text-xs font-mono text-slate-400">#{tool.number}</span>
+                      </div>
+                      <h3 className="text-base font-bold text-slate-900 group-hover:text-emerald-700 transition-colors">
+                        {tool.name}
+                      </h3>
+                      <p className="text-xs text-slate-600 mt-1.5 leading-relaxed">
+                        {tool.shortDescription}
+                      </p>
+                    </div>
+                    <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between gap-2 text-xs">
+                      <span className="font-semibold text-emerald-700 inline-flex items-center gap-1">
+                        {getToolCtaLabel(tool.slug, tool.name)} <ArrowRight className="w-3 h-3" />
+                      </span>
+                      <span className="px-2 py-0.5 text-[11px] font-medium text-slate-500 bg-slate-50 border border-slate-200 rounded">
+                        Browser-only
+                      </span>
+                    </div>
+                  </a>
+                ))}
+              </div>
+            </section>
+          );
+        })
+      )}
     </div>
   );
 }
@@ -154,7 +252,7 @@ export function CategoriesHubPage({
                 }}
                 className="hover:text-slate-900 font-medium"
               >
-                SellerKit Home
+                SellersKit Home
               </a>
             </li>
             <li aria-hidden="true">/</li>
@@ -167,7 +265,7 @@ export function CategoriesHubPage({
                 }}
                 className="hover:text-slate-900 font-medium"
               >
-                All Tools
+                Tools Directory
               </a>
             </li>
             <li aria-hidden="true">/</li>
@@ -176,7 +274,7 @@ export function CategoriesHubPage({
             </li>
           </ol>
         </nav>
-        <div className="text-xs font-semibold text-emerald-700">SellerKit Category Hubs</div>
+        <div className="text-xs font-semibold text-emerald-700">SellersKit Category Hubs</div>
         <h1 className="text-3xl font-bold text-slate-900 tracking-tight">{meta.name} Tools</h1>
         <p className="text-slate-600 text-sm sm:text-base max-w-3xl">{meta.description}</p>
       </div>
@@ -231,10 +329,12 @@ export function CategoriesHubPage({
                 {tool.shortDescription}
               </p>
             </div>
-            <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
-              <span className="text-slate-500">{tool.platforms.slice(0, 2).join(' · ')}</span>
+            <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between gap-2 text-xs">
               <span className="font-semibold text-emerald-700 inline-flex items-center gap-1">
-                Open {tool.name.split(' ')[0]} Tool <ArrowRight className="w-3 h-3" />
+                {getToolCtaLabel(tool.slug, tool.name)} <ArrowRight className="w-3 h-3" />
+              </span>
+              <span className="px-2 py-0.5 text-[11px] font-medium text-slate-500 bg-slate-50 border border-slate-200 rounded">
+                Browser-only
               </span>
             </div>
           </a>
@@ -262,7 +362,7 @@ export function GuidesHubPage({ onNavigate }: { onNavigate: (route: AppRoute) =>
                 }}
                 className="hover:text-slate-900 font-medium"
               >
-                SellerKit Home
+                SellersKit Home
               </a>
             </li>
             <li aria-hidden="true">/</li>
@@ -272,10 +372,10 @@ export function GuidesHubPage({ onNavigate }: { onNavigate: (route: AppRoute) =>
           </ol>
         </nav>
         <div className="text-xs font-semibold text-emerald-700 pt-1">
-          E-Commerce Operations & Unit Economics Reference
+          E-Commerce Operations &amp; Unit Economics Reference
         </div>
         <h1 className="text-3xl font-bold text-slate-900 tracking-tight">
-          Seller Formulas, Carrier Divisors & Marketplace Fee Guides
+          Practical Guides &amp; Seller Tutorials
         </h1>
         <p className="text-slate-600 text-sm sm:text-base max-w-3xl">
           Answer-first technical guides with exact mathematical formulas, carrier volumetric
@@ -306,8 +406,7 @@ export function GuidesHubPage({ onNavigate }: { onNavigate: (route: AppRoute) =>
               <p className="text-sm text-slate-600 leading-relaxed">{g.subtitle}</p>
             </div>
             <div className="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-emerald-700">
-              <span>Read {g.category} Formula Guide</span>
-              <ArrowRight className="w-4 h-4" />
+              <span>{GUIDE_CTA_MAP[g.slug] || `Read ${g.title} →`}</span>
             </div>
           </a>
         ))}
@@ -323,19 +422,8 @@ export function GuideDetailView({
   guide: GuideDefinition;
   onNavigate: (route: AppRoute) => void;
 }) {
-  const faqSchema = JSON.stringify({
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: guide.faqs.map((f) => ({
-      '@type': 'Question',
-      name: f.question,
-      acceptedAnswer: { '@type': 'Answer', text: f.answer },
-    })),
-  });
-
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-6 py-10 space-y-8">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: faqSchema }} />
 
       <nav aria-label="Breadcrumb" className="text-xs text-slate-500">
         <ol className="flex flex-wrap items-center gap-2">
@@ -348,7 +436,7 @@ export function GuideDetailView({
               }}
               className="hover:text-slate-900 font-medium"
             >
-              SellerKit Home
+              SellersKit Home
             </a>
           </li>
           <li aria-hidden="true">/</li>
@@ -513,13 +601,13 @@ export function AboutPage({ onNavigate }: { onNavigate: (route: AppRoute) => voi
     <div className="max-w-4xl mx-auto px-4 sm:px-6 py-10">
       <div className="bg-white border border-slate-200 rounded-xl p-6 sm:p-8 space-y-6">
         <div className="text-xs font-semibold text-emerald-700">
-          About SellerKit (SellersKit) · E-Commerce Operations Suite
+          About SellersKit · E-Commerce Operations Suite
         </div>
         <h1 className="text-3xl font-bold text-slate-900 tracking-tight">
-          Built for E-Commerce Sellers Who Value Speed, Precision & Data Privacy
+          Built for E-Commerce Sellers Who Value Speed, Precision &amp; Data Privacy
         </h1>
         <p className="text-slate-700 text-sm sm:text-base leading-relaxed">
-          SellerKit (accessible at <span className="font-mono">sellerskit.vercel.app</span>) is a
+          SellersKit (accessible at <span className="font-mono">sellerskit.vercel.app</span>) is a
           purpose-built web suite of 30 client-side tools created for marketplace operators,
           founders, and fulfillment teams selling across Amazon FBA, Shopify, Etsy, eBay, TikTok
           Shop, and WooCommerce.
@@ -528,7 +616,7 @@ export function AboutPage({ onNavigate }: { onNavigate: (route: AppRoute) => voi
           <div className="p-4 bg-slate-50 border border-slate-200 rounded-lg">
             <h2 className="text-sm font-bold text-slate-900">100% Local Execution</h2>
             <p className="text-xs text-slate-600 mt-1 leading-relaxed">
-              Your shipping label PDFs, customer addresses, SKU matrices, and store P&L figures
+              Your shipping label PDFs, customer addresses, SKU matrices, and store P&amp;L figures
               are processed inside your browser memory with zero external uploads.
             </p>
           </div>
@@ -583,22 +671,22 @@ export function PrivacyPolicyPage() {
           Privacy Policy — 100% Client-Side Processing Guarantee
         </h1>
         <p>
-          At <strong>SellerKit</strong> (<span className="font-mono">sellerskit.vercel.app</span>),
+          At <strong>SellersKit</strong> (<span className="font-mono">sellerskit.vercel.app</span>),
           protecting merchant confidentiality, customer shipping PII, supplier pricing, and
           financial store metrics is our foundational architecture.
         </p>
         <h2 className="text-lg font-bold text-slate-900 pt-2">
-          1. Zero Server Uploads for Files, PDFs, Images & Financial Inputs
+          1. Zero Server Uploads for Files, PDFs, Images &amp; Financial Inputs
         </h2>
         <p>
-          All 30 tools on SellerKit—including the 4×6 Thermal Shipping Label Cropper, Avery 5160
+          All 30 tools on SellersKit—including the 4×6 Thermal Shipping Label Cropper, Avery 5160
           Address Label Generator, Invoice/Packing Slip PDF Generator, Bulk Product Image EXIF
-          Stripper, Variant CSV Generator, and Monthly Store P&L Builder—execute strictly inside
+          Stripper, Variant CSV Generator, and Monthly Store P&amp;L Builder—execute strictly inside
           your web browser using local JavaScript, HTML5 Canvas, pdf-lib, jsPDF, JsBarcode, and
           JSZip. Your files and financial numbers are <strong>never uploaded to our servers</strong>.
         </p>
         <h2 className="text-lg font-bold text-slate-900 pt-2">
-          2. Cookies, Analytics & Google AdSense Disclosures
+          2. Cookies, Analytics &amp; Google AdSense Disclosures
         </h2>
         <p>
           We may utilize standard web analytics and third-party advertising networks (including
@@ -625,11 +713,11 @@ export function TermsPage() {
       <div className="bg-white border border-slate-200 rounded-xl p-6 sm:p-8 space-y-5 text-sm text-slate-700 leading-relaxed">
         <div className="text-xs font-semibold text-emerald-700">Terms of Use</div>
         <h1 className="text-2xl sm:text-3xl font-bold text-slate-900">
-          SellerKit Terms of Service
+          SellersKit Terms of Service
         </h1>
         <p>
-          By accessing and using SellerKit (<span className="font-mono">sellerskit.vercel.app</span>),
-          you agree to these Terms of Service. SellerKit provides client-side calculation
+          By accessing and using SellersKit (<span className="font-mono">sellerskit.vercel.app</span>),
+          you agree to these Terms of Service. SellersKit provides client-side calculation
           utilities, document formatters, and educational reference guides on an "as-is" and
           "as-available" basis without warranties of any kind.
         </p>
@@ -647,7 +735,7 @@ export function TermsPage() {
         </h2>
         <p>
           You are granted a free, non-exclusive license to use all PDFs, CSVs, ZIP archives, policy
-          texts, and promo codes generated by SellerKit in your commercial e-commerce operations.
+          texts, and promo codes generated by SellersKit in your commercial e-commerce operations.
         </p>
       </div>
     </div>
@@ -658,9 +746,9 @@ export function DisclaimerPage() {
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-6 py-10">
       <div className="bg-white border border-slate-200 rounded-xl p-6 sm:p-8 space-y-5 text-sm text-slate-700 leading-relaxed">
-        <div className="text-xs font-semibold text-amber-700">Regulatory & Rate Disclaimer</div>
+        <div className="text-xs font-semibold text-amber-700">Regulatory &amp; Rate Disclaimer</div>
         <h1 className="text-2xl sm:text-3xl font-bold text-slate-900">
-          Marketplace Fee, Carrier Rate & Tax Disclaimer
+          Marketplace Fee, Carrier Rate &amp; Tax Disclaimer
         </h1>
         <p>
           Marketplace referral fee schedules (Amazon, Etsy, eBay, TikTok Shop, Shopify), carrier
@@ -668,8 +756,8 @@ export function DisclaimerPage() {
           periodically and may vary by seller tier, product category, or negotiated contract.
         </p>
         <p>
-          All preset values in SellerKit are provided as convenient starting estimates and can be
-          customized directly in every tool workspace. SellerKit does not provide certified public
+          All preset values in SellersKit are provided as convenient starting estimates and can be
+          customized directly in every tool workspace. SellersKit does not provide certified public
           accounting (CPA), tax, or legal advice, and is an independent utility suite not
           affiliated with or endorsed by Amazon, Shopify, Etsy, eBay, TikTok, or Avery.
         </p>
@@ -700,9 +788,9 @@ export function ContactPage() {
     <div className="max-w-3xl mx-auto px-4 sm:px-6 py-10">
       <div className="bg-white border border-slate-200 rounded-xl p-6 sm:p-8 space-y-6">
         <div>
-          <div className="text-xs font-semibold text-emerald-700">Support & Seller Feedback</div>
+          <div className="text-xs font-semibold text-emerald-700">Support &amp; Seller Feedback</div>
           <h1 className="text-2xl sm:text-3xl font-bold text-slate-900 mt-1">
-            Contact the SellerKit Team
+            Contact the SellersKit Team
           </h1>
           <p className="text-sm text-slate-600 mt-1">
             Have a question, marketplace fee update, or new client-side seller tool request? Send
@@ -804,6 +892,109 @@ export function ContactPage() {
           </form>
         )}
       </div>
+    </div>
+  );
+}
+
+// ---------------------------------------------------------------------------
+// Clean 404 / Not Found View for Unknown or Invalid Routes
+// ---------------------------------------------------------------------------
+export function NotFoundPage({
+  requestedPath,
+  onNavigate,
+}: {
+  requestedPath: string;
+  onNavigate: (route: AppRoute) => void;
+}) {
+  const featuredTools = TOOLS_CATALOG.slice(0, 6);
+
+  return (
+    <div className="max-w-4xl mx-auto px-4 sm:px-6 py-12 space-y-8">
+      <div className="bg-white border border-slate-200 rounded-xl p-6 sm:p-10 text-center space-y-5">
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-amber-50 border border-amber-200 text-amber-800 text-xs font-mono font-semibold">
+          HTTP 404 · Route Not Found
+        </div>
+        <h1 className="text-2xl sm:text-4xl font-bold text-slate-900 tracking-tight">
+          Page or Seller Tool Not Found
+        </h1>
+        <p className="text-slate-600 text-sm sm:text-base max-w-xl mx-auto leading-relaxed">
+          We couldn’t find a tool, category, or guide matching{' '}
+          <code className="px-1.5 py-0.5 bg-slate-100 border border-slate-200 rounded font-mono text-xs text-slate-800">
+            {requestedPath}
+          </code>
+          . Use the links below to return to the SellersKit dashboard or launch any of our 30
+          client-side e-commerce tools.
+        </p>
+
+        <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+          <a
+            href="/"
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate({ view: 'home' });
+            }}
+            className="px-5 py-2.5 bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold rounded-lg inline-flex items-center gap-2"
+          >
+            <ArrowLeft className="w-4 h-4" />
+            Return to SellersKit Home
+          </a>
+          <a
+            href="/tools"
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate({ view: 'tools' });
+            }}
+            className="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold rounded-lg inline-flex items-center gap-2"
+          >
+            Browse All 30 Seller Tools
+            <ArrowRight className="w-4 h-4" />
+          </a>
+          <a
+            href="/guides"
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate({ view: 'guides' });
+            }}
+            className="px-4 py-2.5 border border-slate-300 hover:bg-slate-50 text-slate-800 text-sm font-semibold rounded-lg"
+          >
+            Read Formula Guides
+          </a>
+        </div>
+      </div>
+
+      <section className="space-y-4">
+        <h2 className="text-lg font-bold text-slate-900">
+          Popular Client-Side E-Commerce Seller Tools
+        </h2>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          {featuredTools.map((tool) => (
+            <a
+              key={tool.slug}
+              href={`/tools/${tool.slug}`}
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate({ view: 'tool', slug: tool.slug });
+              }}
+              className="text-left bg-white border border-slate-200 hover:border-emerald-500 rounded-xl p-4 transition-colors flex flex-col justify-between group"
+            >
+              <div>
+                <div className="text-xs text-slate-500 mb-1 tabular-nums">
+                  {tool.category} · <span className="font-mono">#{tool.number}</span>
+                </div>
+                <h3 className="text-sm font-bold text-slate-900 group-hover:text-emerald-700">
+                  {tool.name}
+                </h3>
+                <p className="text-xs text-slate-600 mt-1 line-clamp-2">
+                  {tool.shortDescription}
+                </p>
+              </div>
+              <div className="mt-3 text-xs font-semibold text-emerald-700 inline-flex items-center gap-1">
+                Launch {tool.name} <ArrowRight className="w-3 h-3" />
+              </div>
+            </a>
+          ))}
+        </div>
+      </section>
     </div>
   );
 }

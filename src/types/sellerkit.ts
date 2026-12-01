@@ -76,4 +76,5 @@ export type AppRoute =
   | { view: 'privacy-policy' }
   | { view: 'terms' }
   | { view: 'disclaimer' }
-  | { view: 'contact' };
+  | { view: 'contact' }
+  | { view: 'not-found'; requestedPath: string };

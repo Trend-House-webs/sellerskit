@@ -1701,3 +1701,68 @@ export function getToolBySlug(slug: string): ToolDefinition | undefined {
 export function getToolsByCategorySlug(catSlug: CategorySlug): ToolDefinition[] {
   return TOOLS_CATALOG.filter((t) => t.categorySlug === catSlug);
 }
+
+const TOOL_SHORT_LABELS: Record<string, string> = {
+  'thermal-label-cropper': '4×6 Label Cropper',
+  'marketplace-profit-calculator': 'Marketplace Profit Calculator',
+  'variant-csv-generator': 'Variant CSV Generator',
+  'fnsku-barcode-30-up-sheet': 'FNSKU 30-Up Sheet Maker',
+  'bundle-pack-pricing-calculator': 'Bundle Pricing Calculator',
+  'listing-title-bullet-checker': 'Title & Bullet Limit Checker',
+  'bulk-image-renamer-exif-stripper': 'Image & EXIF Stripper',
+  'return-refund-loss-calculator': 'Return Loss Calculator',
+  'break-even-roas-calculator': 'Break-Even ROAS Calculator',
+  'invoice-packing-slip-generator': 'Packing Slip PDF Generator',
+  'avery-5160-address-label-sheet': 'Avery 5160 Label Generator',
+  'wholesale-tiered-discount-calculator': 'Wholesale Tier Calculator',
+  'cart-abandonment-recovery-estimator': 'Cart Recovery Estimator',
+  'cod-remittance-loss-calculator': 'COD Remittance Calculator',
+  'multi-currency-psychological-rounder': 'Currency Price Rounder',
+  'marketplace-fee-comparison': 'Fee Comparison Calculator',
+  'safety-stock-reorder-point': 'Safety Stock Calculator',
+  'eoq-calculator': 'EOQ Inventory Calculator',
+  'sku-barcode-prefix-generator': 'SKU & Barcode Generator',
+  'seo-meta-pixel-char-checker': 'SERP Pixel Width Checker',
+  'banned-words-checker': 'Banned Words Checker',
+  'shipping-box-dim-calculator': 'DIM Weight Calculator',
+  'pallet-carton-fit-estimator': 'Pallet Ti×Hi Estimator',
+  'sale-discount-strikethrough-calculator': 'Sale Discount Calculator',
+  'customer-ltv-repeat-calculator': 'Customer LTV Calculator',
+  'order-tracking-link-generator': 'Tracking Link Generator',
+  'refund-exchange-policy-generator': 'Refund Policy Generator',
+  'dropshipping-pod-margin-calculator': 'POD Margin Calculator',
+  'promo-coupon-bulk-generator': 'Bulk Coupon Generator',
+  'monthly-store-pnl-builder': 'Monthly Store P&L Builder',
+};
+
+export function getToolCtaLabel(slug: string, fallbackName?: string): string {
+  const shortLabel = TOOL_SHORT_LABELS[slug] || fallbackName || 'Seller Tool';
+  return `Open ${shortLabel}`;
+}
+
+export const POPULAR_TOOL_SLUGS: string[] = [
+  'thermal-label-cropper',
+  'marketplace-profit-calculator',
+  'variant-csv-generator',
+  'fnsku-barcode-30-up-sheet',
+  'break-even-roas-calculator',
+  'bulk-image-renamer-exif-stripper',
+  'shipping-box-dim-calculator',
+  'marketplace-fee-comparison',
+];
+
+export const HOMEPAGE_PREVIEW_SLUGS: string[] = [
+  'thermal-label-cropper',
+  'marketplace-profit-calculator',
+  'variant-csv-generator',
+  'fnsku-barcode-30-up-sheet',
+  'break-even-roas-calculator',
+  'bulk-image-renamer-exif-stripper',
+  'shipping-box-dim-calculator',
+  'marketplace-fee-comparison',
+  'safety-stock-reorder-point',
+  'listing-title-bullet-checker',
+  'seo-meta-pixel-char-checker',
+  'monthly-store-pnl-builder',
+];
+

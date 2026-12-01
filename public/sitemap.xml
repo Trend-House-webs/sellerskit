@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <!-- Core Hub & Trust Pages -->
   <url>
     <loc>https://sellerskit.vercel.app/</loc>
     <lastmod>2026-12-01</lastmod>
@@ -25,8 +24,6 @@
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
-
-  <!-- Category Hubs (4) -->
   <url>
     <loc>https://sellerskit.vercel.app/categories/profit-pricing</loc>
     <lastmod>2026-12-01</lastmod>
@@ -51,8 +48,6 @@
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
-
-  <!-- Technical Reference Guides (4) -->
   <url>
     <loc>https://sellerskit.vercel.app/guides/break-even-roas-formula</loc>
     <lastmod>2026-12-01</lastmod>
@@ -77,8 +72,6 @@
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
-
-  <!-- All 30 Client-Side Seller Tools -->
   <url>
     <loc>https://sellerskit.vercel.app/tools/thermal-label-cropper</loc>
     <lastmod>2026-12-01</lastmod>
@@ -173,7 +166,7 @@
     <loc>https://sellerskit.vercel.app/tools/marketplace-fee-comparison</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://sellerskit.vercel.app/tools/safety-stock-reorder-point</loc>
@@ -209,7 +202,7 @@
     <loc>https://sellerskit.vercel.app/tools/shipping-box-dim-calculator</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://sellerskit.vercel.app/tools/pallet-carton-fit-estimator</loc>
@@ -257,10 +250,8 @@
     <loc>https://sellerskit.vercel.app/tools/monthly-store-pnl-builder</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
+    <priority>0.8</priority>
   </url>
-
-  <!-- Trust, Legal & AdSense Compliance Pages (5) -->
   <url>
     <loc>https://sellerskit.vercel.app/about</loc>
     <lastmod>2026-12-01</lastmod>

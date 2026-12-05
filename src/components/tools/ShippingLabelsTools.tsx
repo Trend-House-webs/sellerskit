@@ -360,15 +360,15 @@ export function FnskuBarcode30UpTool() {
 // 10. Invoice / Packing Slip HTML-to-PDF Generator
 // ---------------------------------------------------------------------------
 export function InvoicePackingSlipTool() {
-  const [sellerName, setSellerName] = useState('SellerKit Direct Studio');
+  const [sellerName, setSellerName] = useState('SellersKit Direct Studio');
   const [sellerAddress, setSellerAddress] = useState('742 Commerce Blvd Ste 200, Austin, TX 78701');
   const [buyerName, setBuyerName] = useState('Jordan Vance');
   const [buyerAddress, setBuyerAddress] = useState('1480 Market Street Apt 402, San Francisco, CA 94102');
   const [orderNumber, setOrderNumber] = useState('SK-10492');
-  const [orderDate, setOrderDate] = useState('2026-12-01');
+  const [orderDate, setOrderDate] = useState('2026-12-04');
   const [taxRatePct, setTaxRatePct] = useState(8.25);
   const [discountDollars, setDiscountDollars] = useState(5.0);
-  const [notes, setNotes] = useState('Thank you for your order! Questions? Email support@sellerkit.io');
+  const [notes, setNotes] = useState('Thank you for your order! Questions? Email support@sellerskit.online');
   const [items, setItems] = useState([
     { title: 'Merino Wool Travel Crewneck - Navy / L', sku: 'MRN-CRW-NVY-L', qty: 2, unitPrice: 48.0 },
     { title: 'Cedar Garment Care Brush', sku: 'CDR-BRS-01', qty: 1, unitPrice: 16.5 },

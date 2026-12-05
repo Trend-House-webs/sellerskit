@@ -1,68 +1,69 @@
 # SellersKit
 
-> SellersKit (https://sellerskit.vercel.app/) is a free, 100% client-side e-commerce seller utility suite providing 30 browser-native tools across Profit & Pricing, Shipping & Labels, Catalog & CSV, and Listing & SEO for Amazon FBA, Shopify, Etsy, eBay, TikTok Shop, and WooCommerce sellers. All calculations, PDF label cropping, barcode sheet generation, image EXIF stripping, and CSV exports run locally inside the user's browser with zero server uploads.
+> SellersKit (https://sellerskit.online/) is a free, 100% client-side e-commerce seller utility suite built and maintained by Trend-House-webs (https://github.com/Trend-House-webs/sellerskit, contact: support@sellerskit.online). It provides 30 browser-native tools across Profit & Pricing, Shipping & Labels, Catalog & CSV, and Listing & SEO for Amazon FBA, Shopify, Etsy, eBay, TikTok Shop, and WooCommerce sellers. All calculations, PDF label cropping, barcode sheet generation, image EXIF stripping, and CSV exports run locally inside the user's browser with zero server uploads.
 
 ## Core Navigation & Directories
-- [SellersKit Home](https://sellerskit.vercel.app/): Curated seller operations dashboard with instant search across all 30 tools.
-- [All 30 Seller Tools Directory](https://sellerskit.vercel.app/tools): Complete searchable directory of all 30 client-side e-commerce tools.
-- [Tool Categories Hub](https://sellerskit.vercel.app/categories): Overview of the 4 workflow categories.
-- [Seller Reference Guides](https://sellerskit.vercel.app/guides): Technical formulas, carrier dimensional weight divisors, and marketplace fee comparison tables.
+- [SellersKit Home](https://sellerskit.online/): Curated seller operations dashboard with instant search across all 30 tools.
+- [All 30 Seller Tools Directory](https://sellerskit.online/tools): Complete searchable directory of all 30 client-side e-commerce tools.
+- [Tool Categories Hub](https://sellerskit.online/categories): Overview of the 4 workflow categories.
+- [Seller Reference Guides](https://sellerskit.online/guides): Technical formulas, carrier dimensional weight divisors, and marketplace fee comparison tables.
 
 ## Category Hubs (4)
-- [Profit & Pricing Tools (13 Tools)](https://sellerskit.vercel.app/categories/profit-pricing): Marketplace fee calculators, Break-Even ROAS, return loss, COD remittance, and monthly P&L.
-- [Shipping & Labels Tools (7 Tools)](https://sellerskit.vercel.app/categories/shipping-labels): 4x6 thermal PDF label cropper, 30-up FNSKU barcode sheets, Avery 5160, DIM weight, and pallet Ti×Hi.
-- [Catalog & CSV Tools (6 Tools)](https://sellerskit.vercel.app/categories/catalog-csv): Shopify/WooCommerce variant CSV builder, bulk image EXIF stripper (ZIP), Safety Stock, EOQ, and SKU/UPC generators.
-- [Listing & SEO Tools (4 Tools)](https://sellerskit.vercel.app/categories/listing-seo): Marketplace title/bullet byte limits, Google SERP pixel checker, banned trigger words, and return policy generator.
+- [Profit & Pricing Tools (13 Tools)](https://sellerskit.online/categories/profit-pricing): Marketplace fee calculators, Break-Even ROAS, return loss, COD remittance, and monthly P&L.
+- [Shipping & Labels Tools (7 Tools)](https://sellerskit.online/categories/shipping-labels): 4x6 thermal PDF label cropper, 30-up FNSKU barcode sheets, Avery 5160, DIM weight, and pallet Ti×Hi.
+- [Catalog & CSV Tools (6 Tools)](https://sellerskit.online/categories/catalog-csv): Shopify/WooCommerce variant CSV builder, bulk image EXIF stripper (ZIP), Safety Stock, EOQ, and SKU/UPC generators.
+- [Listing & SEO Tools (4 Tools)](https://sellerskit.online/categories/listing-seo): Marketplace title/bullet byte limits, Google SERP pixel checker, banned trigger words, and return policy generator.
 
 ## All 30 Client-Side E-Commerce Seller Tools
 
 ### Profit & Pricing (13 Tools)
-1. [Etsy / eBay / TikTok Shop Profit Calculator](https://sellerskit.vercel.app/tools/marketplace-profit-calculator): Calculate net profit, margin %, ROI %, and fee breakdowns across marketplaces.
-2. [Product Bundle & Pack Pricing Calculator](https://sellerskit.vercel.app/tools/bundle-pack-pricing-calculator): Compare Single Unit vs 2-Pack, 3-Pack, and Custom Multipack unit economics.
-3. [E-Commerce Return & Refund Loss Calculator](https://sellerskit.vercel.app/tools/return-refund-loss-calculator): Quantify net profit erosion from customer returns, non-refundable shipping, and restocking loss.
-4. [Break-Even ROAS & Ad Spend Calculator](https://sellerskit.vercel.app/tools/break-even-roas-calculator): Compute Contribution Margin, Break-Even ROAS, Target ROAS, Break-Even ACOS %, and Max CPC.
-5. [Wholesale & Tiered Quantity Discount Margin Calculator](https://sellerskit.vercel.app/tools/wholesale-tiered-discount-calculator): Model B2B volume pricing tiers while protecting minimum unit margin thresholds.
-6. [Cart Abandonment Revenue Recovery Estimator](https://sellerskit.vercel.app/tools/cart-abandonment-recovery-estimator): Project monthly and annual incremental net profit recovered via automated email/SMS flows.
-7. [COD (Cash on Delivery) Remittance & RTO Loss Calculator](https://sellerskit.vercel.app/tools/cod-remittance-loss-calculator): Calculate net profitability on COD orders after courier collection fees and Return-to-Origin (RTO) freight losses.
-8. [Multi-Currency Charm & Psychological Price Rounder](https://sellerskit.vercel.app/tools/multi-currency-psychological-rounder): Convert base prices across currencies and apply charm rounding (.99, .95, .00) with margin impact checks.
-9. [Marketplace Fee Comparison Calculator](https://sellerskit.vercel.app/tools/marketplace-fee-comparison): Side-by-side referral fee, payment fee, net payout, and margin comparison across Amazon, Etsy, eBay, TikTok Shop, and Shopify.
-10. [Sale Price & Strike-Through Discount % Calculator](https://sellerskit.vercel.app/tools/sale-discount-strikethrough-calculator): Bidirectionally calculate Compare-At Price, Sale Price, Discount %, Dollar Savings, and required volume lift.
-11. [Customer Lifetime Value (LTV) & Repeat Purchase Calculator](https://sellerskit.vercel.app/tools/customer-ltv-repeat-calculator): Calculate Gross Revenue LTV, Net Contribution Profit LTV, and 3:1 LTV:CAC acquisition ceilings.
-12. [Dropshipping & Print-on-Demand (POD) Margin Calculator](https://sellerskit.vercel.app/tools/dropshipping-pod-margin-calculator): Model net profit after base blank cost, print charges, shipping, platform fees, and ad CPA.
-13. [Monthly Store P&L (Profit & Loss) Summary Builder](https://sellerskit.vercel.app/tools/monthly-store-pnl-builder): Build a structured e-commerce Profit & Loss statement (Net Sales, Gross Profit, OPEX, Net Income) and export to CSV.
+1. [Etsy / eBay / TikTok Shop Profit Calculator](https://sellerskit.online/tools/marketplace-profit-calculator): Calculate net profit, margin %, ROI %, and fee breakdowns across marketplaces.
+2. [Product Bundle & Pack Pricing Calculator](https://sellerskit.online/tools/bundle-pack-pricing-calculator): Compare Single Unit vs 2-Pack, 3-Pack, and Custom Multipack unit economics.
+3. [E-Commerce Return & Refund Loss Calculator](https://sellerskit.online/tools/return-refund-loss-calculator): Quantify net profit erosion from customer returns, non-refundable shipping, and restocking loss.
+4. [Break-Even ROAS & Ad Spend Calculator](https://sellerskit.online/tools/break-even-roas-calculator): Compute Contribution Margin, Break-Even ROAS, Target ROAS, Break-Even ACOS %, and Max CPC.
+5. [Wholesale & Tiered Quantity Discount Margin Calculator](https://sellerskit.online/tools/wholesale-tiered-discount-calculator): Model B2B volume pricing tiers while protecting minimum unit margin thresholds.
+6. [Cart Abandonment Revenue Recovery Estimator](https://sellerskit.online/tools/cart-abandonment-recovery-estimator): Project monthly and annual incremental net profit recovered via automated email/SMS flows.
+7. [COD (Cash on Delivery) Remittance & RTO Loss Calculator](https://sellerskit.online/tools/cod-remittance-loss-calculator): Calculate net profitability on COD orders after courier collection fees and Return-to-Origin (RTO) freight losses.
+8. [Multi-Currency Charm & Psychological Price Rounder](https://sellerskit.online/tools/multi-currency-psychological-rounder): Convert base prices across currencies and apply charm rounding (.99, .95, .00) with margin impact checks.
+9. [Marketplace Fee Comparison Calculator](https://sellerskit.online/tools/marketplace-fee-comparison): Side-by-side referral fee, payment fee, net payout, and margin comparison across Amazon, Etsy, eBay, TikTok Shop, and Shopify.
+10. [Sale Price & Strike-Through Discount % Calculator](https://sellerskit.online/tools/sale-discount-strikethrough-calculator): Bidirectionally calculate Compare-At Price, Sale Price, Discount %, Dollar Savings, and required volume lift.
+11. [Customer Lifetime Value (LTV) & Repeat Purchase Calculator](https://sellerskit.online/tools/customer-ltv-repeat-calculator): Calculate Gross Revenue LTV, Net Contribution Profit LTV, and 3:1 LTV:CAC acquisition ceilings.
+12. [Dropshipping & Print-on-Demand (POD) Margin Calculator](https://sellerskit.online/tools/dropshipping-pod-margin-calculator): Model net profit after base blank cost, print charges, shipping, platform fees, and ad CPA.
+13. [Monthly Store P&L (Profit & Loss) Summary Builder](https://sellerskit.online/tools/monthly-store-pnl-builder): Build a structured e-commerce Profit & Loss statement (Net Sales, Gross Profit, OPEX, Net Income) and export to CSV.
 
 ### Shipping & Labels (7 Tools)
-14. [4x6 Thermal Shipping Label Cropper](https://sellerskit.vercel.app/tools/thermal-label-cropper): Crop 8.5x11" carrier PDF sheets into print-ready 4x6" thermal shipping labels locally in the browser.
-15. [Amazon FNSKU / Barcode 30-Up Label Sheet Generator](https://sellerskit.vercel.app/tools/fnsku-barcode-30-up-sheet): Render scannable Code-128 FNSKU barcodes with item titles on a 3x10 (30-up) Avery 5160 PDF sheet.
-16. [Simple Order Invoice & Packing Slip PDF Generator](https://sellerskit.vercel.app/tools/invoice-packing-slip-generator): Generate clean order invoices and warehouse packing slips with line-item totals and PDF download.
-17. [Avery 5160 Bulk Return & Shipping Address Label Sheet Maker](https://sellerskit.vercel.app/tools/avery-5160-address-label-sheet): Format bulk customer or return addresses into a print-ready 30-up Avery 5160 PDF sheet.
-18. [Shipping Box Dimensional Weight (DIM) Calculator](https://sellerskit.vercel.app/tools/shipping-box-dim-calculator): Calculate carrier Dimensional Weight (UPS/FedEx 139, USPS 166, DHL 5000) and compare against actual scale weight.
-19. [Pallet & Master Carton Loading Fit Estimator (Ti x Hi)](https://sellerskit.vercel.app/tools/pallet-carton-fit-estimator): Compute cartons per layer (Ti), layers high (Hi), total pallet units, CBM volume, and gross pallet weight.
-20. [Universal Carrier Order Tracking Link & Message Generator](https://sellerskit.vercel.app/tools/order-tracking-link-generator): Generate direct tracking URLs and customer notification messages for USPS, UPS, FedEx, DHL, and Royal Mail.
+14. [4x6 Thermal Shipping Label Cropper](https://sellerskit.online/tools/thermal-label-cropper): Crop 8.5x11" carrier PDF sheets into print-ready 4x6" thermal shipping labels locally in the browser.
+15. [Amazon FNSKU / Barcode 30-Up Label Sheet Generator](https://sellerskit.online/tools/fnsku-barcode-30-up-sheet): Render scannable Code-128 FNSKU barcodes with item titles on a 3x10 (30-up) Avery 5160 PDF sheet.
+16. [Simple Order Invoice & Packing Slip PDF Generator](https://sellerskit.online/tools/invoice-packing-slip-generator): Generate clean order invoices and warehouse packing slips with line-item totals and PDF download.
+17. [Avery 5160 Bulk Return & Shipping Address Label Sheet Maker](https://sellerskit.online/tools/avery-5160-address-label-sheet): Format bulk customer or return addresses into a print-ready 30-up Avery 5160 PDF sheet.
+18. [Shipping Box Dimensional Weight (DIM) Calculator](https://sellerskit.online/tools/shipping-box-dim-calculator): Calculate carrier Dimensional Weight (UPS/FedEx 139, USPS 166, DHL 5000) and compare against actual scale weight.
+19. [Pallet & Master Carton Loading Fit Estimator (Ti x Hi)](https://sellerskit.online/tools/pallet-carton-fit-estimator): Compute cartons per layer (Ti), layers high (Hi), total pallet units, CBM volume, and gross pallet weight.
+20. [Universal Carrier Order Tracking Link & Message Generator](https://sellerskit.online/tools/order-tracking-link-generator): Generate direct tracking URLs and customer notification messages for USPS, UPS, FedEx, DHL, and Royal Mail.
 
 ### Catalog & CSV (6 Tools)
-21. [Shopify / WooCommerce Variant CSV Generator](https://sellerskit.vercel.app/tools/variant-csv-generator): Generate Cartesian product option combinations (Size, Color, Material) with auto-SKUs and export a ready-to-import CSV.
-22. [Bulk Product Image Renamer & EXIF Stripper (ZIP)](https://sellerskit.vercel.app/tools/bulk-image-renamer-exif-stripper): Rename product photos with SEO/SKU patterns, strip camera EXIF/GPS metadata on an HTML5 canvas, and export a ZIP archive.
-23. [Safety Stock & Reorder Point Calculator](https://sellerskit.vercel.app/tools/safety-stock-reorder-point): Calculate buffer Safety Stock, Reorder Point (ROP), and remaining Days of Cover.
-24. [Economic Order Quantity (EOQ) Inventory Calculator](https://sellerskit.vercel.app/tools/eoq-calculator): Compute optimal PO batch size (Wilson EOQ formula), annual orders, and total holding + setup costs.
-25. [SKU Generator & UPC-A / EAN-13 Check Digit Calculator](https://sellerskit.vercel.app/tools/sku-barcode-prefix-generator): Build structured SKU matrices and compute GS1 Modulo-10 check digits for 12-digit UPC-A and 13-digit EAN-13 barcodes.
-26. [Bulk Promo & Discount Coupon Code CSV Generator](https://sellerskit.vercel.app/tools/promo-coupon-bulk-generator): Generate thousands of unique, non-ambiguous alphanumeric promo codes and export a Shopify/WooCommerce CSV.
+21. [Shopify / WooCommerce Variant CSV Generator](https://sellerskit.online/tools/variant-csv-generator): Generate Cartesian product option combinations (Size, Color, Material) with auto-SKUs and export a ready-to-import CSV.
+22. [Bulk Product Image Renamer & EXIF Stripper (ZIP)](https://sellerskit.online/tools/bulk-image-renamer-exif-stripper): Rename product photos with SEO/SKU patterns, strip camera EXIF/GPS metadata on an HTML5 canvas, and export a ZIP archive.
+23. [Safety Stock & Reorder Point Calculator](https://sellerskit.online/tools/safety-stock-reorder-point): Calculate buffer Safety Stock, Reorder Point (ROP), and remaining Days of Cover.
+24. [Economic Order Quantity (EOQ) Inventory Calculator](https://sellerskit.online/tools/eoq-calculator): Compute optimal PO batch size (Wilson EOQ formula), annual orders, and total holding + setup costs.
+25. [SKU Generator & UPC-A / EAN-13 Check Digit Calculator](https://sellerskit.online/tools/sku-barcode-prefix-generator): Build structured SKU matrices and compute GS1 Modulo-10 check digits for 12-digit UPC-A and 13-digit EAN-13 barcodes.
+26. [Bulk Promo & Discount Coupon Code CSV Generator](https://sellerskit.online/tools/promo-coupon-bulk-generator): Generate thousands of unique, non-ambiguous alphanumeric promo codes and export a Shopify/WooCommerce CSV.
 
 ### Listing & SEO (4 Tools)
-27. [Marketplace Listing Title & Bullet Character Limit Checker](https://sellerskit.vercel.app/tools/listing-title-bullet-checker): Audit product titles, 5 feature bullets, and backend search terms against Amazon, Etsy, eBay, and TikTok Shop character/byte limits.
-28. [SEO Meta Title & Description Pixel/Char Checker for Products](https://sellerskit.vercel.app/tools/seo-meta-pixel-char-checker): Measure exact HTML5 Canvas pixel width and character length for product SEO titles and meta descriptions with live Google SERP preview.
-29. [Amazon & Marketplace Banned / Restricted Trigger Words Checker](https://sellerskit.vercel.app/tools/banned-words-checker): Scan product copy for high-risk medical, pesticide/FIFRA, promotional, and trademark trigger phrases.
-30. [E-Commerce Return, Refund & Exchange Policy Generator](https://sellerskit.vercel.app/tools/refund-exchange-policy-generator): Generate customized, store-ready Return & Refund Policy text and HTML for Shopify, WooCommerce, and DTC storefronts.
+27. [Marketplace Listing Title & Bullet Character Limit Checker](https://sellerskit.online/tools/listing-title-bullet-checker): Audit product titles, 5 feature bullets, and backend search terms against Amazon, Etsy, eBay, and TikTok Shop character/byte limits.
+28. [SEO Meta Title & Description Pixel/Char Checker for Products](https://sellerskit.online/tools/seo-meta-pixel-char-checker): Measure exact HTML5 Canvas pixel width and character length for product SEO titles and meta descriptions with live Google SERP preview.
+29. [Amazon & Marketplace Banned / Restricted Trigger Words Checker](https://sellerskit.online/tools/banned-words-checker): Scan product copy for high-risk medical, pesticide/FIFRA, promotional, and trademark trigger phrases.
+30. [E-Commerce Return, Refund & Exchange Policy Generator](https://sellerskit.online/tools/refund-exchange-policy-generator): Generate customized, store-ready Return & Refund Policy text and HTML for Shopify, WooCommerce, and DTC storefronts.
 
 ## Practical Guides & Seller Tutorials
-- [Break-Even ROAS & Max CPC Formula Guide](https://sellerskit.vercel.app/guides/break-even-roas-formula)
-- [Dimensional Weight (DIM) Formula & Carrier Divisors Guide (139 vs 166 vs 5000)](https://sellerskit.vercel.app/guides/dimensional-weight-dim-guide)
-- [Safety Stock, Reorder Point (ROP) & Economic Order Quantity (EOQ) Guide](https://sellerskit.vercel.app/guides/safety-stock-and-eoq-guide)
-- [2026 Marketplace Fees Comparison: Amazon vs Etsy vs eBay vs TikTok Shop vs Shopify](https://sellerskit.vercel.app/guides/marketplace-fees-comparison)
+- [Break-Even ROAS & Max CPC Formula Guide](https://sellerskit.online/guides/break-even-roas-formula)
+- [Dimensional Weight (DIM) Formula & Carrier Divisors Guide (139 vs 166 vs 5000)](https://sellerskit.online/guides/dimensional-weight-dim-guide)
+- [Safety Stock, Reorder Point (ROP) & Economic Order Quantity (EOQ) Guide](https://sellerskit.online/guides/safety-stock-and-eoq-guide)
+- [2026 Marketplace Fees Comparison: Amazon vs Etsy vs eBay vs TikTok Shop vs Shopify](https://sellerskit.online/guides/marketplace-fees-comparison)
 
 ## Trust, Privacy & Policy Pages
-- [About SellersKit](https://sellerskit.vercel.app/about)
-- [Privacy Policy (100% Client-Side Processing)](https://sellerskit.vercel.app/privacy-policy)
-- [Terms of Service](https://sellerskit.vercel.app/terms)
-- [Marketplace Fee & Carrier Rate Disclaimer](https://sellerskit.vercel.app/disclaimer)
-- [Contact & Seller Feedback](https://sellerskit.vercel.app/contact)
+- [About SellersKit](https://sellerskit.online/about)
+- [Privacy Policy (100% Client-Side Processing)](https://sellerskit.online/privacy-policy)
+- [Terms of Service](https://sellerskit.online/terms)
+- [Marketplace Fee & Carrier Rate Disclaimer](https://sellerskit.online/disclaimer)
+- [Contact & Seller Feedback (support@sellerskit.online)](https://sellerskit.online/contact)
+- [Public GitHub Repository](https://github.com/Trend-House-webs/sellerskit)

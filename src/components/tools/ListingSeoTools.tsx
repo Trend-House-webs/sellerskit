@@ -397,8 +397,8 @@ export function BannedWordsCheckerTool() {
 // 27. Refund / Exchange Policy Text Generator
 // ---------------------------------------------------------------------------
 export function RefundExchangePolicyTool() {
-  const [storeName, setStoreName] = useState('SellerKit Goods Co.');
-  const [supportEmail, setSupportEmail] = useState('returns@sellerkit.io');
+  const [storeName, setStoreName] = useState('SellersKit Goods Co.');
+  const [supportEmail, setSupportEmail] = useState('support@sellerskit.online');
   const [returnWindowDays, setReturnWindowDays] = useState(30);
   const [returnShippingPayer, setReturnShippingPayer] = useState<'customer' | 'free'>('free');
   const [restockingFeePct, setRestockingFeePct] = useState(0);

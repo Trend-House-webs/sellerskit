@@ -7,7 +7,9 @@ import {
   getGuideSummaryBySlug,
 } from '../data/catalogSummaries';
 
-export const PRIMARY_ORIGIN = 'https://sellerskit.vercel.app';
+export const PRIMARY_ORIGIN = 'https://sellerskit.online';
+export const SUPPORT_EMAIL = 'support@sellerskit.online';
+export const GITHUB_REPO_URL = 'https://github.com/Trend-House-webs/sellerskit';
 
 export function routeToCanonicalPath(route: AppRoute): string {
   switch (route.view) {
@@ -58,13 +60,29 @@ export function SeoHeadManager({ route }: { route: AppRoute }) {
         '@type': 'Organization',
         '@id': `${PRIMARY_ORIGIN}/#organization`,
         name: 'SellersKit',
-        url: `${PRIMARY_ORIGIN}/`,
+        url: PRIMARY_ORIGIN,
         logo: {
           '@type': 'ImageObject',
           url: `${PRIMARY_ORIGIN}/logo.svg`,
           width: 64,
           height: 64,
         },
+        description:
+          '100% client-side e-commerce seller calculators, thermal label croppers, barcode sheet generators, and catalog CSV tools.',
+        email: SUPPORT_EMAIL,
+        contactPoint: [
+          {
+            '@type': 'ContactPoint',
+            email: SUPPORT_EMAIL,
+            contactType: 'customer support',
+            url: `${PRIMARY_ORIGIN}/contact`,
+            availableLanguage: ['English'],
+          },
+        ],
+        sameAs: [
+          GITHUB_REPO_URL,
+          'https://github.com/Trend-House-webs',
+        ],
       },
       {
         '@type': 'WebSite',
@@ -281,6 +299,7 @@ export function SeoHeadManager({ route }: { route: AppRoute }) {
             headline: guideSummary.title,
             description: guideSummary.subtitle,
             url: canonicalUrl,
+            dateModified: '2026-12-04',
             author: { '@id': `${PRIMARY_ORIGIN}/#organization` },
             publisher: { '@id': `${PRIMARY_ORIGIN}/#organization` },
           },
@@ -308,10 +327,19 @@ export function SeoHeadManager({ route }: { route: AppRoute }) {
         });
       }
     } else if (route.view === 'about') {
-      title = 'About SellersKit — 100% Client-Side E-Commerce Seller Tools';
+      title = 'About SellersKit — Who Builds It, 100% Client-Side Privacy & Formula Maintenance';
       description =
-        'Learn how SellersKit executes PDF thermal label cropping, FNSKU barcode generation, EXIF stripping, and e-commerce unit-economics calculations locally in your browser.';
-      writeHeadAndSchema(baseGraph);
+        'Learn who builds and maintains SellersKit (sellerskit.online), why all 30 e-commerce seller tools execute 100% locally in your browser for privacy, and how calculation formulas and guides are audited.';
+      writeHeadAndSchema([
+        ...baseGraph,
+        {
+          '@type': 'AboutPage',
+          name: title,
+          url: canonicalUrl,
+          description,
+          mainEntity: { '@id': `${PRIMARY_ORIGIN}/#organization` },
+        },
+      ]);
     } else if (route.view === 'privacy-policy') {
       title = 'Privacy Policy — 100% Client-Side Browser Processing & Cookie Disclosures | SellersKit';
       description =
@@ -327,10 +355,19 @@ export function SeoHeadManager({ route }: { route: AppRoute }) {
         'Estimation and accuracy disclosures for marketplace fee schedules, carrier dimensional weight divisors, and unit-economics calculations on SellersKit.';
       writeHeadAndSchema(baseGraph);
     } else if (route.view === 'contact') {
-      title = 'Contact & Seller Feedback | SellersKit';
+      title = 'Contact SellersKit Support (support@sellerskit.online) & GitHub Repository';
       description =
-        'Submit a new e-commerce calculator request, report a marketplace fee update, or contact the SellersKit team.';
-      writeHeadAndSchema(baseGraph);
+        'Contact the SellersKit engineering team at support@sellerskit.online, submit a tool or marketplace fee update via our feedback form, or view the public GitHub repository.';
+      writeHeadAndSchema([
+        ...baseGraph,
+        {
+          '@type': 'ContactPage',
+          name: title,
+          url: canonicalUrl,
+          description,
+          mainEntity: { '@id': `${PRIMARY_ORIGIN}/#organization` },
+        },
+      ]);
     } else if (route.view === 'not-found') {
       title = '404 — Page or Seller Tool Not Found | SellersKit';
       description =

@@ -4,7 +4,7 @@ import { TOOLS_CATALOG, CATEGORY_META } from '../src/data/toolsCatalog';
 import { GUIDES_CATALOG } from '../src/data/guidesData';
 import { PRIMARY_ORIGIN } from '../src/components/SeoHeadManager';
 
-const LAST_MOD = '2026-12-01';
+const LAST_MOD = '2026-12-04';
 
 interface SitemapEntry {
   loc: string;

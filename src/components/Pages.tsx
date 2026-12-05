@@ -395,10 +395,14 @@ export function GuidesHubPage({ onNavigate }: { onNavigate: (route: AppRoute) =>
             className="text-left bg-white border border-slate-200 hover:border-emerald-500 rounded-xl p-6 transition-colors flex flex-col justify-between group"
           >
             <div className="space-y-3">
-              <div className="flex items-center gap-2 text-xs text-slate-500">
+              <div className="flex flex-wrap items-center gap-2 text-xs text-slate-600">
                 <span className="font-semibold text-emerald-700">{g.category}</span>
                 <span>·</span>
                 <span>{g.readTime}</span>
+                <span>·</span>
+                <span className="font-mono text-[11px] text-slate-700">
+                  Last Updated: Dec 4, 2026
+                </span>
               </div>
               <h2 className="text-xl font-bold text-slate-900 group-hover:text-emerald-700 transition-colors">
                 {g.title}
@@ -463,9 +467,14 @@ export function GuideDetailView({
 
       <article className="bg-white border border-slate-200 rounded-xl p-6 sm:p-8 space-y-6">
         <div className="space-y-2 border-b border-slate-200 pb-6">
-          <div className="text-xs text-slate-500">
-            <span className="font-semibold text-emerald-700">{guide.category}</span> ·{' '}
+          <div className="flex flex-wrap items-center gap-2 text-xs text-slate-600">
+            <span className="font-semibold text-emerald-700">{guide.category}</span>
+            <span>·</span>
             <span>{guide.readTime}</span>
+            <span>·</span>
+            <span className="px-2 py-0.5 bg-slate-100 border border-slate-200 rounded font-mono text-[11px] text-slate-800">
+              Last Updated: December 4, 2026
+            </span>
           </div>
           <h1 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
             {guide.title}
@@ -600,44 +609,234 @@ export function GuideDetailView({
 // ---------------------------------------------------------------------------
 export function AboutPage({ onNavigate }: { onNavigate: (route: AppRoute) => void }) {
   return (
-    <div className="max-w-4xl mx-auto px-4 sm:px-6 py-10">
-      <div className="bg-white border border-slate-200 rounded-xl p-6 sm:p-8 space-y-6">
-        <div className="text-xs font-semibold text-emerald-700">
-          About SellersKit · E-Commerce Operations Suite
+    <div className="max-w-4xl mx-auto px-4 sm:px-6 py-10 space-y-6">
+      <nav aria-label="Breadcrumb" className="text-xs text-slate-600">
+        <ol className="flex items-center gap-2">
+          <li>
+            <a
+              href="/"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate({ view: 'home' });
+              }}
+              className="hover:text-slate-900 font-medium"
+            >
+              SellersKit Home
+            </a>
+          </li>
+          <li aria-hidden="true">/</li>
+          <li aria-current="page" className="text-slate-900 font-semibold">
+            About SellersKit
+          </li>
+        </ol>
+      </nav>
+
+      <div className="bg-white border border-slate-200 rounded-xl p-6 sm:p-8 space-y-8">
+        <div className="space-y-3 border-b border-slate-200 pb-6">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <span className="text-xs font-semibold text-emerald-700">
+              About SellersKit · Platform Ownership, Architecture &amp; Formula Governance
+            </span>
+            <span className="px-2.5 py-1 bg-slate-100 border border-slate-200 rounded-md font-mono text-xs text-slate-800">
+              Last Updated: December 4, 2026
+            </span>
+          </div>
+          <h1 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
+            Built for E-Commerce Sellers Who Value Speed, Precision &amp; Data Privacy
+          </h1>
+          <p className="text-slate-700 text-sm sm:text-base leading-relaxed">
+            <strong>SellersKit</strong> (accessible at{' '}
+            <a
+              href="https://sellerskit.online"
+              className="font-mono text-emerald-800 underline hover:text-emerald-950"
+            >
+              https://sellerskit.online
+            </a>
+            ) is an independent, browser-native suite of 30 client-side tools built for marketplace
+            operators, brand founders, and fulfillment teams selling across Amazon FBA, Shopify,
+            Etsy, eBay, TikTok Shop, and WooCommerce.
+          </p>
         </div>
-        <h1 className="text-3xl font-bold text-slate-900 tracking-tight">
-          Built for E-Commerce Sellers Who Value Speed, Precision &amp; Data Privacy
-        </h1>
-        <p className="text-slate-700 text-sm sm:text-base leading-relaxed">
-          SellersKit (accessible at <span className="font-mono">sellerskit.vercel.app</span>) is a
-          purpose-built web suite of 30 client-side tools created for marketplace operators,
-          founders, and fulfillment teams selling across Amazon FBA, Shopify, Etsy, eBay, TikTok
-          Shop, and WooCommerce.
-        </p>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
-          <div className="p-4 bg-slate-50 border border-slate-200 rounded-lg">
-            <h2 className="text-sm font-bold text-slate-900">100% Local Execution</h2>
-            <p className="text-xs text-slate-600 mt-1 leading-relaxed">
-              Your shipping label PDFs, customer addresses, SKU matrices, and store P&amp;L figures
-              are processed inside your browser memory with zero external uploads.
-            </p>
+
+        {/* 1. Who Builds and Maintains SellersKit */}
+        <section className="space-y-3">
+          <h2 className="text-lg font-bold text-slate-900">
+            1. Who Builds and Maintains SellersKit
+          </h2>
+          <p className="text-sm text-slate-700 leading-relaxed">
+            SellersKit is engineered and maintained by the <strong>Trend-House-webs</strong> web
+            engineering team. We built SellersKit after observing that routine e-commerce operations
+            —such as cropping 8.5×11&quot; carrier PDFs into 4×6&quot; thermal labels, rendering
+            30-up Code-128 FNSKU sheets, or modeling Break-Even ROAS—often required uploading
+            sensitive business documents to opaque third-party servers or subscribing to bloated
+            recurring software suites.
+          </p>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
+            <div className="p-4 bg-slate-50 border border-slate-200 rounded-lg space-y-1.5">
+              <div className="text-xs font-bold text-slate-900">
+                Open-Source Code Transparency
+              </div>
+              <p className="text-xs text-slate-700 leading-relaxed">
+                Our application code, calculation formulas, and client-side PDF/CSV exporters are
+                publicly inspectable in our official GitHub repository:
+              </p>
+              <a
+                href="https://github.com/Trend-House-webs/sellerskit"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-emerald-800 hover:text-emerald-950 underline pt-1"
+              >
+                github.com/Trend-House-webs/sellerskit <ArrowRight className="w-3.5 h-3.5" />
+              </a>
+            </div>
+            <div className="p-4 bg-slate-50 border border-slate-200 rounded-lg space-y-1.5">
+              <div className="text-xs font-bold text-slate-900">
+                Direct Engineering &amp; Support Contact
+              </div>
+              <p className="text-xs text-slate-700 leading-relaxed">
+                Sellers, logistics managers, and auditors can reach our team directly for fee
+                schedule updates, bug reports, or tool requests:
+              </p>
+              <a
+                href="mailto:support@sellerskit.online"
+                className="inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-emerald-800 hover:text-emerald-950 underline pt-1"
+              >
+                support@sellerskit.online <ArrowRight className="w-3.5 h-3.5" />
+              </a>
+            </div>
           </div>
-          <div className="p-4 bg-slate-50 border border-slate-200 rounded-lg">
-            <h2 className="text-sm font-bold text-slate-900">Instant Zero-Latency Math</h2>
-            <p className="text-xs text-slate-600 mt-1 leading-relaxed">
-              Every input recalculates margins, Break-Even ROAS, DIM weight, and inventory
-              thresholds in real time using tabular numerals without account walls.
-            </p>
+        </section>
+
+        {/* 2. Why SellersKit Uses 100% Client-Side Browser Execution */}
+        <section className="space-y-3">
+          <h2 className="text-lg font-bold text-slate-900">
+            2. Why SellersKit Uses 100% Client-Side Browser Execution for Seller Privacy
+          </h2>
+          <p className="text-sm text-slate-700 leading-relaxed">
+            E-commerce merchants handle highly sensitive operational data every day: shipping labels
+            contain customer names and residential addresses (Personally Identifiable Information),
+            product images contain camera EXIF metadata, and profit/P&amp;L calculators require
+            confidential supplier Cost of Goods Sold (COGS) and ad spend data.
+          </p>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-1">
+            <div className="p-4 bg-slate-50 border border-slate-200 rounded-lg">
+              <h3 className="text-sm font-bold text-slate-900">Zero Server Uploads</h3>
+              <p className="text-xs text-slate-700 mt-1 leading-relaxed">
+                PDF label cropping, Avery 5160 address formatting, and image EXIF stripping execute
+                locally in your browser memory via Web APIs, HTML5 Canvas, <code>pdf-lib</code>,{' '}
+                <code>jsPDF</code>, and <code>JSZip</code>.
+              </p>
+            </div>
+            <div className="p-4 bg-slate-50 border border-slate-200 rounded-lg">
+              <h3 className="text-sm font-bold text-slate-900">Confidential Unit Economics</h3>
+              <p className="text-xs text-slate-700 mt-1 leading-relaxed">
+                Your supplier pricing, SKU matrices, and monthly store P&amp;L inputs are computed
+                in local JavaScript state and are never transmitted to or stored in a remote
+                database.
+              </p>
+            </div>
+            <div className="p-4 bg-slate-50 border border-slate-200 rounded-lg">
+              <h3 className="text-sm font-bold text-slate-900">Verifiable Network Isolation</h3>
+              <p className="text-xs text-slate-700 mt-1 leading-relaxed">
+                You can open your browser’s Developer Tools (<code>Network</code> tab) while
+                cropping a PDF or exporting a CSV to verify that zero external file upload requests
+                occur.
+              </p>
+            </div>
           </div>
-          <div className="p-4 bg-slate-50 border border-slate-200 rounded-lg">
-            <h2 className="text-sm font-bold text-slate-900">Standards-Compliant Exports</h2>
-            <p className="text-xs text-slate-600 mt-1 leading-relaxed">
-              Download print-ready 4×6" thermal PDFs, 30-up Code-128 FNSKU barcode sheets,
-              EXIF-scrubbed ZIP archives, and Shopify variant CSVs.
-            </p>
+        </section>
+
+        {/* 3. How Calculation Formulas & Reference Guides Are Maintained */}
+        <section className="space-y-3">
+          <h2 className="text-lg font-bold text-slate-900">
+            3. How Calculation Formulas &amp; Reference Guides Are Maintained
+          </h2>
+          <p className="text-sm text-slate-700 leading-relaxed">
+            Every calculator in SellersKit displays its exact mathematical formula and a worked
+            numeric example directly below the interactive workspace so sellers never have to rely
+            on a &quot;black box.&quot; Because marketplace referral fees and carrier dimensional
+            divisors can vary by product category or negotiated contract, every preset in SellersKit
+            includes unlocked input fields so you can override any percentage, per-order fee, or
+            divisor at any time.
+          </p>
+
+          <div className="overflow-x-auto border border-slate-200 rounded-lg">
+            <table className="w-full text-left border-collapse text-xs sm:text-sm tabular-nums">
+              <thead>
+                <tr className="bg-slate-50 border-b border-slate-200 font-semibold text-slate-800">
+                  <th className="py-2.5 px-3">Operational Domain</th>
+                  <th className="py-2.5 px-3">Mathematical Standard &amp; Baseline Used</th>
+                  <th className="py-2.5 px-3">Last Verified</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-100 text-slate-700">
+                <tr>
+                  <td className="py-2.5 px-3 font-semibold text-slate-900">
+                    Marketplace Referral &amp; Payment Fees
+                  </td>
+                  <td className="py-2.5 px-3">
+                    Published baseline schedules for Amazon (15%), Etsy (6.5% + payment + $0.20),
+                    eBay (13.25% + $0.30), TikTok Shop (6% + $0.30), and Shopify (2.9% + $0.30) with
+                    custom override inputs.
+                  </td>
+                  <td className="py-2.5 px-3 font-mono text-xs text-slate-800">
+                    December 4, 2026
+                  </td>
+                </tr>
+                <tr>
+                  <td className="py-2.5 px-3 font-semibold text-slate-900">
+                    Break-Even ROAS &amp; Contribution Margin
+                  </td>
+                  <td className="py-2.5 px-3">
+                    <code>Break-Even ROAS = Selling Price / Pre-Ad Unit Contribution Margin</code>;
+                    <code>Break-Even ACOS % = Pre-Ad Margin %</code>.
+                  </td>
+                  <td className="py-2.5 px-3 font-mono text-xs text-slate-800">
+                    December 4, 2026
+                  </td>
+                </tr>
+                <tr>
+                  <td className="py-2.5 px-3 font-semibold text-slate-900">
+                    Carrier Dimensional Weight (DIM)
+                  </td>
+                  <td className="py-2.5 px-3">
+                    Volumetric divisors: UPS/FedEx Domestic (<code>139 in³/lb</code>), USPS (
+                    <code>166 in³/lb</code>), and DHL Express Metric (<code>5,000 cm³/kg</code>).
+                  </td>
+                  <td className="py-2.5 px-3 font-mono text-xs text-slate-800">
+                    December 4, 2026
+                  </td>
+                </tr>
+                <tr>
+                  <td className="py-2.5 px-3 font-semibold text-slate-900">
+                    Inventory Safety Stock, ROP &amp; EOQ
+                  </td>
+                  <td className="py-2.5 px-3">
+                    Max-lead-time demand buffer formula for Safety Stock &amp; Reorder Point;
+                    Wilson EOQ formula <code>sqrt((2 × D × S) / H)</code>.
+                  </td>
+                  <td className="py-2.5 px-3 font-mono text-xs text-slate-800">
+                    December 4, 2026
+                  </td>
+                </tr>
+                <tr>
+                  <td className="py-2.5 px-3 font-semibold text-slate-900">
+                    GS1 Barcode &amp; Thermal Label Geometry
+                  </td>
+                  <td className="py-2.5 px-3">
+                    4×6&quot; thermal output at <code>288 × 432 pt</code> (72 DPI PDF box), Avery
+                    5160 30-up sheet layout, Code-128 FNSKU, and GS1 Modulo-10 check digits.
+                  </td>
+                  <td className="py-2.5 px-3 font-mono text-xs text-slate-800">
+                    December 4, 2026
+                  </td>
+                </tr>
+              </tbody>
+            </table>
           </div>
-        </div>
-        <div className="pt-4 flex flex-wrap items-center gap-3">
+        </section>
+
+        <div className="pt-2 flex flex-wrap items-center gap-3">
           <a
             href="/tools"
             onClick={(e) => {
@@ -658,6 +857,16 @@ export function AboutPage({ onNavigate }: { onNavigate: (route: AppRoute) => voi
           >
             Read Technical Reference Guides
           </a>
+          <a
+            href="/contact"
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate({ view: 'contact' });
+            }}
+            className="px-5 py-2.5 border border-slate-300 hover:bg-slate-50 text-slate-800 text-sm font-semibold rounded-lg"
+          >
+            Contact Support
+          </a>
         </div>
       </div>
     </div>
@@ -668,13 +877,20 @@ export function PrivacyPolicyPage() {
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-6 py-10">
       <div className="bg-white border border-slate-200 rounded-xl p-6 sm:p-8 space-y-5 text-sm text-slate-700 leading-relaxed">
-        <div className="text-xs font-semibold text-emerald-700">Last Updated: December 2026</div>
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <span className="text-xs font-semibold text-emerald-700">
+            Privacy &amp; Client-Side Data Protection Policy
+          </span>
+          <span className="px-2.5 py-1 bg-slate-100 border border-slate-200 rounded-md font-mono text-xs text-slate-800">
+            Last Updated: December 4, 2026
+          </span>
+        </div>
         <h1 className="text-2xl sm:text-3xl font-bold text-slate-900">
           Privacy Policy — 100% Client-Side Processing Guarantee
         </h1>
         <p>
-          At <strong>SellersKit</strong> (<span className="font-mono">sellerskit.vercel.app</span>),
-          protecting merchant confidentiality, customer shipping PII, supplier pricing, and
+          At <strong>SellersKit</strong> (<span className="font-mono">https://sellerskit.online</span>
+          ), protecting merchant confidentiality, customer shipping PII, supplier pricing, and
           financial store metrics is our foundational architecture.
         </p>
         <h2 className="text-lg font-bold text-slate-900 pt-2">
@@ -704,6 +920,18 @@ export function PrivacyPolicyPage() {
           <code> URL.createObjectURL()</code> are released from your local device memory
           automatically.
         </p>
+        <h2 className="text-lg font-bold text-slate-900 pt-2">4. Privacy &amp; Data Contact</h2>
+        <p>
+          If you have any questions about this Privacy Policy or our client-side architecture,
+          contact us at{' '}
+          <a
+            href="mailto:support@sellerskit.online"
+            className="font-mono font-semibold text-emerald-800 underline hover:text-emerald-950"
+          >
+            support@sellerskit.online
+          </a>
+          .
+        </p>
       </div>
     </div>
   );
@@ -713,15 +941,21 @@ export function TermsPage() {
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-6 py-10">
       <div className="bg-white border border-slate-200 rounded-xl p-6 sm:p-8 space-y-5 text-sm text-slate-700 leading-relaxed">
-        <div className="text-xs font-semibold text-emerald-700">Terms of Use</div>
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <span className="text-xs font-semibold text-emerald-700">Terms of Use</span>
+          <span className="px-2.5 py-1 bg-slate-100 border border-slate-200 rounded-md font-mono text-xs text-slate-800">
+            Last Updated: December 4, 2026
+          </span>
+        </div>
         <h1 className="text-2xl sm:text-3xl font-bold text-slate-900">
           SellersKit Terms of Service
         </h1>
         <p>
-          By accessing and using SellersKit (<span className="font-mono">sellerskit.vercel.app</span>),
-          you agree to these Terms of Service. SellersKit provides client-side calculation
-          utilities, document formatters, and educational reference guides on an "as-is" and
-          "as-available" basis without warranties of any kind.
+          By accessing and using SellersKit (
+          <span className="font-mono">https://sellerskit.online</span>), you agree to these Terms of
+          Service. SellersKit provides client-side calculation utilities, document formatters, and
+          educational reference guides on an &quot;as-is&quot; and &quot;as-available&quot; basis
+          without warranties of any kind.
         </p>
         <h2 className="text-lg font-bold text-slate-900 pt-2">
           1. Merchant Verification Responsibility
@@ -739,6 +973,17 @@ export function TermsPage() {
           You are granted a free, non-exclusive license to use all PDFs, CSVs, ZIP archives, policy
           texts, and promo codes generated by SellersKit in your commercial e-commerce operations.
         </p>
+        <h2 className="text-lg font-bold text-slate-900 pt-2">3. Support &amp; Inquiries</h2>
+        <p>
+          Questions regarding these Terms of Service may be directed to{' '}
+          <a
+            href="mailto:support@sellerskit.online"
+            className="font-mono font-semibold text-emerald-800 underline hover:text-emerald-950"
+          >
+            support@sellerskit.online
+          </a>
+          .
+        </p>
       </div>
     </div>
   );
@@ -748,7 +993,14 @@ export function DisclaimerPage() {
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-6 py-10">
       <div className="bg-white border border-slate-200 rounded-xl p-6 sm:p-8 space-y-5 text-sm text-slate-700 leading-relaxed">
-        <div className="text-xs font-semibold text-amber-700">Regulatory &amp; Rate Disclaimer</div>
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <span className="text-xs font-semibold text-amber-800">
+            Regulatory &amp; Rate Disclaimer
+          </span>
+          <span className="px-2.5 py-1 bg-slate-100 border border-slate-200 rounded-md font-mono text-xs text-slate-800">
+            Last Updated: December 4, 2026
+          </span>
+        </div>
         <h1 className="text-2xl sm:text-3xl font-bold text-slate-900">
           Marketplace Fee, Carrier Rate &amp; Tax Disclaimer
         </h1>
@@ -758,10 +1010,11 @@ export function DisclaimerPage() {
           periodically and may vary by seller tier, product category, or negotiated contract.
         </p>
         <p>
-          All preset values in SellersKit are provided as convenient starting estimates and can be
-          customized directly in every tool workspace. SellersKit does not provide certified public
-          accounting (CPA), tax, or legal advice, and is an independent utility suite not
-          affiliated with or endorsed by Amazon, Shopify, Etsy, eBay, TikTok, or Avery.
+          All preset values in SellersKit (<span className="font-mono">https://sellerskit.online</span>
+          ) are provided as convenient starting estimates and can be customized directly in every
+          tool workspace. SellersKit does not provide certified public accounting (CPA), tax, or
+          legal advice, and is an independent utility suite not affiliated with or endorsed by
+          Amazon, Shopify, Etsy, eBay, TikTok, or Avery.
         </p>
       </div>
     </div>
@@ -786,43 +1039,107 @@ export function ContactPage() {
     setSubmitted(true);
   };
 
+  const mailtoHref = `mailto:support@sellerskit.online?subject=${encodeURIComponent(
+    `[SellersKit ${topic}] from ${name || 'Seller'}`
+  )}&body=${encodeURIComponent(
+    `Name: ${name}\nEmail: ${email}\nTopic: ${topic}\n\nMessage:\n${message}`
+  )}`;
+
   return (
-    <div className="max-w-3xl mx-auto px-4 sm:px-6 py-10">
+    <div className="max-w-4xl mx-auto px-4 sm:px-6 py-10 space-y-6">
       <div className="bg-white border border-slate-200 rounded-xl p-6 sm:p-8 space-y-6">
-        <div>
-          <div className="text-xs font-semibold text-emerald-700">Support &amp; Seller Feedback</div>
-          <h1 className="text-2xl sm:text-3xl font-bold text-slate-900 mt-1">
+        <div className="space-y-2 border-b border-slate-200 pb-6">
+          <div className="text-xs font-semibold text-emerald-700">
+            Support, Formula Verification &amp; Seller Feedback
+          </div>
+          <h1 className="text-2xl sm:text-3xl font-bold text-slate-900">
             Contact the SellersKit Team
           </h1>
-          <p className="text-sm text-slate-600 mt-1">
-            Have a question, marketplace fee update, or new client-side seller tool request? Send
-            us a message using the form below.
+          <p className="text-sm text-slate-700 leading-relaxed">
+            Have a question, marketplace fee schedule update, bug report, or new client-side seller
+            tool request? Reach us directly via our official support email, our public GitHub
+            repository, or the feedback form below.
           </p>
         </div>
 
-        {submitted ? (
-          <div className="p-6 bg-emerald-50 border border-emerald-200 rounded-xl space-y-3">
-            <div className="flex items-center gap-2 text-emerald-800 font-bold text-base">
-              <CheckCircle2 className="w-5 h-5 text-emerald-600" />
-              Message Received — Thank You, {name}!
-            </div>
-            <p className="text-sm text-slate-700">
-              Your <strong>{topic}</strong> feedback for{' '}
-              <span className="font-mono font-semibold">{email}</span> has been recorded.
-            </p>
-            <button
-              type="button"
-              onClick={() => {
-                setSubmitted(false);
-                setMessage('');
-              }}
-              className="px-4 py-2 bg-slate-900 text-white text-xs font-semibold rounded-lg cursor-pointer"
+        {/* Direct Contact Channels & Response SLA */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div className="p-4 bg-slate-50 border border-slate-200 rounded-xl space-y-1.5">
+            <div className="text-xs font-bold text-slate-900">Official Support Email</div>
+            <a
+              href="mailto:support@sellerskit.online"
+              className="block font-mono text-xs sm:text-sm font-semibold text-emerald-800 hover:text-emerald-950 underline break-all"
             >
-              Send Another Message
-            </button>
+              support@sellerskit.online
+            </a>
+            <p className="text-xs text-slate-600">
+              Direct inbox for support, privacy questions, and marketplace fee updates.
+            </p>
+          </div>
+
+          <div className="p-4 bg-slate-50 border border-slate-200 rounded-xl space-y-1.5">
+            <div className="text-xs font-bold text-slate-900">Expected Response Time</div>
+            <div className="text-xs sm:text-sm font-semibold text-slate-900">
+              1–2 Business Days (24–48 hrs)
+            </div>
+            <p className="text-xs text-slate-600">
+              Reviewed Monday through Friday by the SellersKit maintenance team.
+            </p>
+          </div>
+
+          <div className="p-4 bg-slate-50 border border-slate-200 rounded-xl space-y-1.5">
+            <div className="text-xs font-bold text-slate-900">Public GitHub Repository</div>
+            <a
+              href="https://github.com/Trend-House-webs/sellerskit"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="block font-mono text-xs font-semibold text-emerald-800 hover:text-emerald-950 underline break-all"
+            >
+              github.com/Trend-House-webs/sellerskit
+            </a>
+            <p className="text-xs text-slate-600">
+              Inspect client-side source code, open an issue, or review formula commits.
+            </p>
+          </div>
+        </div>
+
+        {submitted ? (
+          <div className="p-6 bg-emerald-50 border border-emerald-200 rounded-xl space-y-4">
+            <div className="flex items-center gap-2 text-emerald-900 font-bold text-base">
+              <CheckCircle2 className="w-5 h-5 text-emerald-700 shrink-0" />
+              Message Prepared &amp; Logged — Thank You, {name}!
+            </div>
+            <p className="text-sm text-slate-800 leading-relaxed">
+              Your <strong>{topic}</strong> inquiry from{' '}
+              <span className="font-mono font-semibold">{email}</span> is ready. Because SellersKit
+              operates 100% client-side with zero backend form tracking, you can also click below
+              to send this exact message directly to{' '}
+              <span className="font-mono font-semibold">support@sellerskit.online</span> via your
+              default email client. Our team typically responds within 1–2 business days.
+            </p>
+            <div className="flex flex-wrap items-center gap-3">
+              <a
+                href={mailtoHref}
+                className="px-4 py-2.5 bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold rounded-lg inline-flex items-center gap-1.5"
+              >
+                Send via Email Client (support@sellerskit.online)
+                <ArrowRight className="w-3.5 h-3.5" />
+              </a>
+              <button
+                type="button"
+                onClick={() => {
+                  setSubmitted(false);
+                  setMessage('');
+                }}
+                className="px-4 py-2.5 bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold rounded-lg cursor-pointer"
+              >
+                Write Another Message
+              </button>
+            </div>
           </div>
         ) : (
-          <form onSubmit={handleSubmit} className="space-y-4">
+          <form onSubmit={handleSubmit} className="space-y-4 pt-2">
+            <h2 className="text-base font-bold text-slate-900">Send a Message or Tool Request</h2>
             {error && (
               <div className="p-3 bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold rounded-lg">
                 {error}
@@ -869,6 +1186,9 @@ export function ContactPage() {
                 <option value="Tool Feature Request">Tool Feature Request</option>
                 <option value="Marketplace Fee Update">Marketplace Fee Update</option>
                 <option value="Thermal / Barcode Label Help">Thermal / Barcode Label Help</option>
+                <option value="Formula Verification / Bug Report">
+                  Formula Verification / Bug Report
+                </option>
                 <option value="General Feedback">General Feedback</option>
               </select>
             </div>
@@ -881,16 +1201,27 @@ export function ContactPage() {
                 rows={4}
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
-                placeholder="Tell us about your e-commerce workflow or tool request..."
+                placeholder="Tell us about your e-commerce workflow, fee update, or tool request..."
                 className="w-full p-3.5 border border-slate-300 rounded-lg text-sm"
               />
             </div>
-            <button
-              type="submit"
-              className="px-6 py-2.5 bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-semibold rounded-lg transition-colors cursor-pointer"
-            >
-              Send Feedback
-            </button>
+            <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
+              <button
+                type="submit"
+                className="px-6 py-2.5 bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-semibold rounded-lg transition-colors cursor-pointer"
+              >
+                Send Feedback
+              </button>
+              <span className="text-xs text-slate-600">
+                Or email directly:{' '}
+                <a
+                  href="mailto:support@sellerskit.online"
+                  className="font-mono font-semibold text-emerald-800 underline hover:text-emerald-950"
+                >
+                  support@sellerskit.online
+                </a>
+              </span>
+            </div>
           </form>
         )}
       </div>

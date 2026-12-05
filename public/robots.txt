@@ -1,4 +1,4 @@
-# robots.txt for https://sellerskit.vercel.app/
+# robots.txt for https://sellerskit.online/
 # Configured for Technical SEO, Google AdSense, AEO (Answer Engines), and GEO (Generative AI Search)
 
 # 1. Google AdSense & Ads Quality Crawlers (NEVER block)
@@ -51,4 +51,4 @@ User-agent: *
 Allow: /
 Disallow: /api/
 
-Sitemap: https://sellerskit.vercel.app/sitemap.xml
+Sitemap: https://sellerskit.online/sitemap.xml

@@ -8,7 +8,7 @@ import {
 } from '../data/catalogSummaries';
 
 export const PRIMARY_ORIGIN = 'https://sellerskit.online';
-export const SUPPORT_EMAIL = 'support@sellerskit.online';
+export const SUPPORT_EMAIL = 'contact@sellerskit.online';
 export const GITHUB_REPO_URL = 'https://github.com/Trend-House-webs/sellerskit';
 
 export function routeToCanonicalPath(route: AppRoute): string {
@@ -355,9 +355,9 @@ export function SeoHeadManager({ route }: { route: AppRoute }) {
         'Estimation and accuracy disclosures for marketplace fee schedules, carrier dimensional weight divisors, and unit-economics calculations on SellersKit.';
       writeHeadAndSchema(baseGraph);
     } else if (route.view === 'contact') {
-      title = 'Contact SellersKit Support (support@sellerskit.online) & GitHub Repository';
+      title = 'Contact SellersKit Support (contact@sellerskit.online) & GitHub Repository';
       description =
-        'Contact the SellersKit engineering team at support@sellerskit.online, submit a tool or marketplace fee update via our feedback form, or view the public GitHub repository.';
+        'Contact the SellersKit engineering team at contact@sellerskit.online, submit a tool or marketplace fee update via our feedback form, or view the public GitHub repository.';
       writeHeadAndSchema([
         ...baseGraph,
         {

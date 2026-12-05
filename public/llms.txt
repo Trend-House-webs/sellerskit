@@ -1,6 +1,6 @@
 # SellersKit
 
-> SellersKit (https://sellerskit.online/) is a free, 100% client-side e-commerce seller utility suite built and maintained by Trend-House-webs (https://github.com/Trend-House-webs/sellerskit, contact: support@sellerskit.online). It provides 30 browser-native tools across Profit & Pricing, Shipping & Labels, Catalog & CSV, and Listing & SEO for Amazon FBA, Shopify, Etsy, eBay, TikTok Shop, and WooCommerce sellers. All calculations, PDF label cropping, barcode sheet generation, image EXIF stripping, and CSV exports run locally inside the user's browser with zero server uploads.
+> SellersKit (https://sellerskit.online/) is a free, 100% client-side e-commerce seller utility suite built and maintained by Trend-House-webs (https://github.com/Trend-House-webs/sellerskit, contact: contact@sellerskit.online). It provides 30 browser-native tools across Profit & Pricing, Shipping & Labels, Catalog & CSV, and Listing & SEO for Amazon FBA, Shopify, Etsy, eBay, TikTok Shop, and WooCommerce sellers. All calculations, PDF label cropping, barcode sheet generation, image EXIF stripping, and CSV exports run locally inside the user's browser with zero server uploads.
 
 ## Core Navigation & Directories
 - [SellersKit Home](https://sellerskit.online/): Curated seller operations dashboard with instant search across all 30 tools.
@@ -65,5 +65,5 @@
 - [Privacy Policy (100% Client-Side Processing)](https://sellerskit.online/privacy-policy)
 - [Terms of Service](https://sellerskit.online/terms)
 - [Marketplace Fee & Carrier Rate Disclaimer](https://sellerskit.online/disclaimer)
-- [Contact & Seller Feedback (support@sellerskit.online)](https://sellerskit.online/contact)
+- [Contact & Seller Feedback (contact@sellerskit.online)](https://sellerskit.online/contact)
 - [Public GitHub Repository](https://github.com/Trend-House-webs/sellerskit)

@@ -243,10 +243,10 @@ export function Footer({ onNavigate }: { onNavigate: (route: AppRoute) => void }
               </li>
               <li className="pt-1">
                 <a
-                  href="mailto:support@sellerskit.online"
+                  href="mailto:contact@sellerskit.online"
                   className="font-mono text-emerald-800 hover:text-emerald-950 font-semibold"
                 >
-                  support@sellerskit.online
+                  contact@sellerskit.online
                 </a>
               </li>
             </ul>
@@ -288,11 +288,11 @@ export function Footer({ onNavigate }: { onNavigate: (route: AppRoute) => void }
               |
             </span>
             <a
-              href="mailto:support@sellerskit.online"
-              aria-label="Email SellersKit Support at support@sellerskit.online"
+              href="mailto:contact@sellerskit.online"
+              aria-label="Email SellersKit Support at contact@sellerskit.online"
               className="inline-flex items-center gap-1.5 font-semibold text-slate-800 hover:text-slate-950"
             >
-              <span>support@sellerskit.online</span>
+              <span>contact@sellerskit.online</span>
             </a>
           </div>
         </div>

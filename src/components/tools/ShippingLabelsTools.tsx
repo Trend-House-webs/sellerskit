@@ -368,7 +368,7 @@ export function InvoicePackingSlipTool() {
   const [orderDate, setOrderDate] = useState('2026-12-04');
   const [taxRatePct, setTaxRatePct] = useState(8.25);
   const [discountDollars, setDiscountDollars] = useState(5.0);
-  const [notes, setNotes] = useState('Thank you for your order! Questions? Email support@sellerskit.online');
+  const [notes, setNotes] = useState('Thank you for your order! Questions? Email contact@sellerskit.online');
   const [items, setItems] = useState([
     { title: 'Merino Wool Travel Crewneck - Navy / L', sku: 'MRN-CRW-NVY-L', qty: 2, unitPrice: 48.0 },
     { title: 'Cedar Garment Care Brush', sku: 'CDR-BRS-01', qty: 1, unitPrice: 16.5 },

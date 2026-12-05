@@ -650,7 +650,7 @@ export function AboutPage({ onNavigate }: { onNavigate: (route: AppRoute) => voi
               href="https://sellerskit.online"
               className="font-mono text-emerald-800 underline hover:text-emerald-950"
             >
-              https://sellerskit.online
+              sellerskit.online
             </a>
             ) is an independent, browser-native suite of 30 client-side tools built for marketplace
             operators, brand founders, and fulfillment teams selling across Amazon FBA, Shopify,
@@ -698,10 +698,10 @@ export function AboutPage({ onNavigate }: { onNavigate: (route: AppRoute) => voi
                 schedule updates, bug reports, or tool requests:
               </p>
               <a
-                href="mailto:support@sellerskit.online"
+                href="mailto:contact@sellerskit.online"
                 className="inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-emerald-800 hover:text-emerald-950 underline pt-1"
               >
-                support@sellerskit.online <ArrowRight className="w-3.5 h-3.5" />
+                contact@sellerskit.online <ArrowRight className="w-3.5 h-3.5" />
               </a>
             </div>
           </div>
@@ -889,8 +889,8 @@ export function PrivacyPolicyPage() {
           Privacy Policy — 100% Client-Side Processing Guarantee
         </h1>
         <p>
-          At <strong>SellersKit</strong> (<span className="font-mono">https://sellerskit.online</span>
-          ), protecting merchant confidentiality, customer shipping PII, supplier pricing, and
+          At <strong>SellersKit</strong> (<span className="font-mono">sellerskit.online</span>),
+          protecting merchant confidentiality, customer shipping PII, supplier pricing, and
           financial store metrics is our foundational architecture.
         </p>
         <h2 className="text-lg font-bold text-slate-900 pt-2">
@@ -925,10 +925,10 @@ export function PrivacyPolicyPage() {
           If you have any questions about this Privacy Policy or our client-side architecture,
           contact us at{' '}
           <a
-            href="mailto:support@sellerskit.online"
+            href="mailto:contact@sellerskit.online"
             className="font-mono font-semibold text-emerald-800 underline hover:text-emerald-950"
           >
-            support@sellerskit.online
+            contact@sellerskit.online
           </a>
           .
         </p>
@@ -951,11 +951,10 @@ export function TermsPage() {
           SellersKit Terms of Service
         </h1>
         <p>
-          By accessing and using SellersKit (
-          <span className="font-mono">https://sellerskit.online</span>), you agree to these Terms of
-          Service. SellersKit provides client-side calculation utilities, document formatters, and
-          educational reference guides on an &quot;as-is&quot; and &quot;as-available&quot; basis
-          without warranties of any kind.
+          By accessing and using SellersKit (<span className="font-mono">sellerskit.online</span>),
+          you agree to these Terms of Service. SellersKit provides client-side calculation
+          utilities, document formatters, and educational reference guides on an &quot;as-is&quot;
+          and &quot;as-available&quot; basis without warranties of any kind.
         </p>
         <h2 className="text-lg font-bold text-slate-900 pt-2">
           1. Merchant Verification Responsibility
@@ -977,10 +976,10 @@ export function TermsPage() {
         <p>
           Questions regarding these Terms of Service may be directed to{' '}
           <a
-            href="mailto:support@sellerskit.online"
+            href="mailto:contact@sellerskit.online"
             className="font-mono font-semibold text-emerald-800 underline hover:text-emerald-950"
           >
-            support@sellerskit.online
+            contact@sellerskit.online
           </a>
           .
         </p>
@@ -1010,11 +1009,18 @@ export function DisclaimerPage() {
           periodically and may vary by seller tier, product category, or negotiated contract.
         </p>
         <p>
-          All preset values in SellersKit (<span className="font-mono">https://sellerskit.online</span>
-          ) are provided as convenient starting estimates and can be customized directly in every
-          tool workspace. SellersKit does not provide certified public accounting (CPA), tax, or
-          legal advice, and is an independent utility suite not affiliated with or endorsed by
-          Amazon, Shopify, Etsy, eBay, TikTok, or Avery.
+          All preset values in SellersKit (<span className="font-mono">sellerskit.online</span>) are
+          provided as convenient starting estimates and can be customized directly in every tool
+          workspace. SellersKit does not provide certified public accounting (CPA), tax, or legal
+          advice, and is an independent utility suite not affiliated with or endorsed by Amazon,
+          Shopify, Etsy, eBay, TikTok, or Avery. For rate or formula inquiries, contact{' '}
+          <a
+            href="mailto:contact@sellerskit.online"
+            className="font-mono font-semibold text-emerald-800 underline hover:text-emerald-950"
+          >
+            contact@sellerskit.online
+          </a>
+          .
         </p>
       </div>
     </div>
@@ -1024,26 +1030,79 @@ export function DisclaimerPage() {
 export function ContactPage() {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
-  const [topic, setTopic] = useState('Tool Feature Request');
+  const [subject, setSubject] = useState('Tool Feature Request');
   const [message, setMessage] = useState('');
-  const [submitted, setSubmitted] = useState(false);
-  const [error, setError] = useState('');
+  const [honey, setHoney] = useState('');
+  const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
+  const [errorMessage, setErrorMessage] = useState('');
+  const [submittedInfo, setSubmittedInfo] = useState<{
+    name: string;
+    email: string;
+    subject: string;
+  } | null>(null);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!name.trim() || !email.trim() || !message.trim()) {
-      setError('Please complete your name, email address, and message before submitting.');
+      setStatus('error');
+      setErrorMessage('Please complete your name, email address, and message before submitting.');
       return;
     }
-    setError('');
-    setSubmitted(true);
-  };
 
-  const mailtoHref = `mailto:support@sellerskit.online?subject=${encodeURIComponent(
-    `[SellersKit ${topic}] from ${name || 'Seller'}`
-  )}&body=${encodeURIComponent(
-    `Name: ${name}\nEmail: ${email}\nTopic: ${topic}\n\nMessage:\n${message}`
-  )}`;
+    // If honeypot is filled, silently drop
+    if (honey) {
+      return;
+    }
+
+    setStatus('submitting');
+    setErrorMessage('');
+
+    try {
+      const response = await fetch('https://formsubmit.co/ajax/contact@sellerskit.online', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          name: name.trim(),
+          email: email.trim(),
+          subject,
+          message: message.trim(),
+          _subject: 'New SellersKit Contact Form Message',
+          _template: 'table',
+          _honey: honey,
+        }),
+      });
+
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok || data.success === 'false' || data.success === false) {
+        throw new Error(
+          data.message ||
+            'Unable to send message right now. Please try again or email contact@sellerskit.online directly.'
+        );
+      }
+
+      setSubmittedInfo({
+        name: name.trim(),
+        email: email.trim(),
+        subject,
+      });
+      setName('');
+      setEmail('');
+      setSubject('Tool Feature Request');
+      setMessage('');
+      setHoney('');
+      setStatus('success');
+    } catch (err) {
+      setStatus('error');
+      setErrorMessage(
+        err instanceof Error
+          ? err.message
+          : 'Network error while submitting form. You can also email us directly at contact@sellerskit.online.'
+      );
+    }
+  };
 
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-6 py-10 space-y-6">
@@ -1058,19 +1117,19 @@ export function ContactPage() {
           <p className="text-sm text-slate-700 leading-relaxed">
             Have a question, marketplace fee schedule update, bug report, or new client-side seller
             tool request? Reach us directly via our official support email, our public GitHub
-            repository, or the feedback form below.
+            repository, or the contact form below.
           </p>
         </div>
 
         {/* Direct Contact Channels & Response SLA */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           <div className="p-4 bg-slate-50 border border-slate-200 rounded-xl space-y-1.5">
-            <div className="text-xs font-bold text-slate-900">Official Support Email</div>
+            <div className="text-xs font-bold text-slate-900">Official Contact Email</div>
             <a
-              href="mailto:support@sellerskit.online"
+              href="mailto:contact@sellerskit.online"
               className="block font-mono text-xs sm:text-sm font-semibold text-emerald-800 hover:text-emerald-950 underline break-all"
             >
-              support@sellerskit.online
+              contact@sellerskit.online
             </a>
             <p className="text-xs text-slate-600">
               Direct inbox for support, privacy questions, and marketplace fee updates.
@@ -1103,48 +1162,78 @@ export function ContactPage() {
           </div>
         </div>
 
-        {submitted ? (
+        {status === 'success' && submittedInfo ? (
           <div className="p-6 bg-emerald-50 border border-emerald-200 rounded-xl space-y-4">
             <div className="flex items-center gap-2 text-emerald-900 font-bold text-base">
               <CheckCircle2 className="w-5 h-5 text-emerald-700 shrink-0" />
-              Message Prepared &amp; Logged — Thank You, {name}!
+              Message Sent Successfully — Thank You, {submittedInfo.name}!
             </div>
             <p className="text-sm text-slate-800 leading-relaxed">
-              Your <strong>{topic}</strong> inquiry from{' '}
-              <span className="font-mono font-semibold">{email}</span> is ready. Because SellersKit
-              operates 100% client-side with zero backend form tracking, you can also click below
-              to send this exact message directly to{' '}
-              <span className="font-mono font-semibold">support@sellerskit.online</span> via your
-              default email client. Our team typically responds within 1–2 business days.
+              Your <strong>{submittedInfo.subject}</strong> message from{' '}
+              <span className="font-mono font-semibold">{submittedInfo.email}</span> has been
+              delivered to <span className="font-mono font-semibold">contact@sellerskit.online</span>
+              . Our team typically responds within 1–2 business days.
             </p>
             <div className="flex flex-wrap items-center gap-3">
-              <a
-                href={mailtoHref}
-                className="px-4 py-2.5 bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold rounded-lg inline-flex items-center gap-1.5"
-              >
-                Send via Email Client (support@sellerskit.online)
-                <ArrowRight className="w-3.5 h-3.5" />
-              </a>
               <button
                 type="button"
                 onClick={() => {
-                  setSubmitted(false);
-                  setMessage('');
+                  setStatus('idle');
+                  setSubmittedInfo(null);
                 }}
                 className="px-4 py-2.5 bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold rounded-lg cursor-pointer"
               >
-                Write Another Message
+                Send Another Message
               </button>
+              <a
+                href="mailto:contact@sellerskit.online"
+                className="text-xs font-mono font-semibold text-emerald-800 underline hover:text-emerald-950"
+              >
+                contact@sellerskit.online
+              </a>
             </div>
           </div>
         ) : (
-          <form onSubmit={handleSubmit} className="space-y-4 pt-2">
+          <form
+            action="https://formsubmit.co/ajax/contact@sellerskit.online"
+            method="POST"
+            onSubmit={handleSubmit}
+            className="space-y-4 pt-2"
+          >
             <h2 className="text-base font-bold text-slate-900">Send a Message or Tool Request</h2>
-            {error && (
-              <div className="p-3 bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold rounded-lg">
-                {error}
+
+            {/* FormSubmit Hidden Configuration Fields */}
+            <input type="hidden" name="_subject" value="New SellersKit Contact Form Message" />
+            <input type="hidden" name="_template" value="table" />
+            <input
+              type="text"
+              name="_honey"
+              value={honey}
+              onChange={(e) => setHoney(e.target.value)}
+              className="hidden"
+              tabIndex={-1}
+              autoComplete="off"
+              aria-hidden="true"
+            />
+
+            {status === 'error' && errorMessage && (
+              <div
+                role="alert"
+                className="p-3.5 bg-rose-50 border border-rose-200 text-rose-800 text-xs font-semibold rounded-lg space-y-1"
+              >
+                <div>{errorMessage}</div>
+                <div>
+                  Fallback direct email:{' '}
+                  <a
+                    href="mailto:contact@sellerskit.online"
+                    className="font-mono underline hover:text-rose-950"
+                  >
+                    contact@sellerskit.online
+                  </a>
+                </div>
               </div>
             )}
+
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label htmlFor="c-name" className="block text-xs font-semibold text-slate-700 mb-1">
@@ -1152,11 +1241,14 @@ export function ContactPage() {
                 </label>
                 <input
                   id="c-name"
+                  name="name"
                   type="text"
+                  required
+                  disabled={status === 'submitting'}
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="Alex Mercer"
-                  className="w-full px-3.5 py-2.5 border border-slate-300 rounded-lg text-sm"
+                  className="w-full px-3.5 py-2.5 border border-slate-300 rounded-lg text-sm disabled:opacity-60"
                 />
               </div>
               <div>
@@ -1165,23 +1257,28 @@ export function ContactPage() {
                 </label>
                 <input
                   id="c-email"
+                  name="email"
                   type="email"
+                  required
+                  disabled={status === 'submitting'}
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="alex@example.com"
-                  className="w-full px-3.5 py-2.5 border border-slate-300 rounded-lg text-sm"
+                  className="w-full px-3.5 py-2.5 border border-slate-300 rounded-lg text-sm disabled:opacity-60"
                 />
               </div>
             </div>
             <div>
-              <label htmlFor="c-topic" className="block text-xs font-semibold text-slate-700 mb-1">
-                Inquiry Topic
+              <label htmlFor="c-subject" className="block text-xs font-semibold text-slate-700 mb-1">
+                Inquiry Subject
               </label>
               <select
-                id="c-topic"
-                value={topic}
-                onChange={(e) => setTopic(e.target.value)}
-                className="w-full px-3.5 py-2.5 border border-slate-300 rounded-lg text-sm bg-white"
+                id="c-subject"
+                name="subject"
+                disabled={status === 'submitting'}
+                value={subject}
+                onChange={(e) => setSubject(e.target.value)}
+                className="w-full px-3.5 py-2.5 border border-slate-300 rounded-lg text-sm bg-white disabled:opacity-60"
               >
                 <option value="Tool Feature Request">Tool Feature Request</option>
                 <option value="Marketplace Fee Update">Marketplace Fee Update</option>
@@ -1198,27 +1295,31 @@ export function ContactPage() {
               </label>
               <textarea
                 id="c-msg"
+                name="message"
                 rows={4}
+                required
+                disabled={status === 'submitting'}
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
                 placeholder="Tell us about your e-commerce workflow, fee update, or tool request..."
-                className="w-full p-3.5 border border-slate-300 rounded-lg text-sm"
+                className="w-full p-3.5 border border-slate-300 rounded-lg text-sm disabled:opacity-60"
               />
             </div>
             <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
               <button
                 type="submit"
-                className="px-6 py-2.5 bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-semibold rounded-lg transition-colors cursor-pointer"
+                disabled={status === 'submitting'}
+                className="px-6 py-2.5 bg-emerald-700 hover:bg-emerald-800 disabled:bg-emerald-700/70 text-white text-sm font-semibold rounded-lg transition-colors cursor-pointer disabled:cursor-wait"
               >
-                Send Feedback
+                {status === 'submitting' ? 'Submitting...' : 'Send Message'}
               </button>
-              <span className="text-xs text-slate-600">
+              <span className="text-xs text-slate-700">
                 Or email directly:{' '}
                 <a
-                  href="mailto:support@sellerskit.online"
+                  href="mailto:contact@sellerskit.online"
                   className="font-mono font-semibold text-emerald-800 underline hover:text-emerald-950"
                 >
-                  support@sellerskit.online
+                  contact@sellerskit.online
                 </a>
               </span>
             </div>

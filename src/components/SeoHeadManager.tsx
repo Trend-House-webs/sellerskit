@@ -50,9 +50,9 @@ export function SeoHeadManager({ route }: { route: AppRoute }) {
         : `${PRIMARY_ORIGIN}${path === '/' ? '/' : path}`;
 
     let title =
-      'SellersKit — 30 Free E-Commerce Seller Tools & Client-Side Profit Calculators';
+      'SellersKit — 30 Free E-Commerce Seller Tools & Calculators';
     let description =
-      '30 fast, 100% client-side e-commerce seller tools for Amazon FBA, Shopify, Etsy, eBay, TikTok Shop, and WooCommerce. Calculate net profit after marketplace & shipping fees, Break-Even ROAS, reorder point & safety stock, DIM weight divisors, 4x6 thermal labels, and bulk variant CSVs.';
+      '30 free client-side e-commerce tools for Amazon, Shopify, Etsy, eBay & TikTok Shop. Calculate ROAS, profit, DIM weight, crop 4x6 labels & generate CSVs.';
     let robotsDirective = 'index, follow, max-image-preview:large, max-snippet:-1';
 
     const baseGraph: Record<string, unknown>[] = [

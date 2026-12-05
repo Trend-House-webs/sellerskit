@@ -9,7 +9,7 @@ import {
 
 export const PRIMARY_ORIGIN = 'https://sellerskit.online';
 export const SUPPORT_EMAIL = 'contact@sellerskit.online';
-export const GITHUB_REPO_URL = 'https://github.com/Trend-House-webs/sellerskit';
+export const CREATOR_LINKEDIN_URL = 'https://www.linkedin.com/in/abdullah-tunio-dev';
 
 export function routeToCanonicalPath(route: AppRoute): string {
   switch (route.view) {
@@ -70,6 +70,11 @@ export function SeoHeadManager({ route }: { route: AppRoute }) {
         description:
           '100% client-side e-commerce seller calculators, thermal label croppers, barcode sheet generators, and catalog CSV tools.',
         email: SUPPORT_EMAIL,
+        founder: {
+          '@type': 'Person',
+          name: 'Abdullah Tunio',
+          url: CREATOR_LINKEDIN_URL,
+        },
         contactPoint: [
           {
             '@type': 'ContactPoint',
@@ -79,16 +84,18 @@ export function SeoHeadManager({ route }: { route: AppRoute }) {
             availableLanguage: ['English'],
           },
         ],
-        sameAs: [
-          GITHUB_REPO_URL,
-          'https://github.com/Trend-House-webs',
-        ],
+        sameAs: [CREATOR_LINKEDIN_URL],
       },
       {
         '@type': 'WebSite',
         '@id': `${PRIMARY_ORIGIN}/#website`,
-        url: `${PRIMARY_ORIGIN}/`,
+        url: PRIMARY_ORIGIN,
         name: 'SellersKit',
+        author: {
+          '@type': 'Person',
+          name: 'Abdullah Tunio',
+          url: CREATOR_LINKEDIN_URL,
+        },
         publisher: { '@id': `${PRIMARY_ORIGIN}/#organization` },
       },
     ];
@@ -355,9 +362,9 @@ export function SeoHeadManager({ route }: { route: AppRoute }) {
         'Estimation and accuracy disclosures for marketplace fee schedules, carrier dimensional weight divisors, and unit-economics calculations on SellersKit.';
       writeHeadAndSchema(baseGraph);
     } else if (route.view === 'contact') {
-      title = 'Contact SellersKit Support (contact@sellerskit.online) & GitHub Repository';
+      title = 'Contact SellersKit Support (contact@sellerskit.online) & Seller Feedback';
       description =
-        'Contact the SellersKit engineering team at contact@sellerskit.online, submit a tool or marketplace fee update via our feedback form, or view the public GitHub repository.';
+        'Contact SellersKit at contact@sellerskit.online, submit a tool request or marketplace fee update via our feedback form, or connect with creator Abdullah Tunio.';
       writeHeadAndSchema([
         ...baseGraph,
         {

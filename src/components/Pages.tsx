@@ -664,38 +664,39 @@ export function AboutPage({ onNavigate }: { onNavigate: (route: AppRoute) => voi
             1. Who Builds and Maintains SellersKit
           </h2>
           <p className="text-sm text-slate-700 leading-relaxed">
-            SellersKit is engineered and maintained by the <strong>Trend-House-webs</strong> web
-            engineering team. We built SellersKit after observing that routine e-commerce operations
-            —such as cropping 8.5×11&quot; carrier PDFs into 4×6&quot; thermal labels, rendering
-            30-up Code-128 FNSKU sheets, or modeling Break-Even ROAS—often required uploading
-            sensitive business documents to opaque third-party servers or subscribing to bloated
-            recurring software suites.
+            SellersKit is designed, engineered, and maintained by{' '}
+            <strong>Abdullah Tunio</strong> (Web Designer &amp; Developer specializing in React,
+            TypeScript, and SEO-friendly web applications). SellersKit was built to give e-commerce
+            sellers fast, private, 100% client-side tools—including 4×6&quot; thermal label
+            cropping, 30-up Code-128 FNSKU barcode sheets, Break-Even ROAS modeling, and profit
+            &amp; CSV utilities—without uploading sensitive business files to external servers or
+            paying for bloated subscriptions.
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
             <div className="p-4 bg-slate-50 border border-slate-200 rounded-lg space-y-1.5">
               <div className="text-xs font-bold text-slate-900">
-                Open-Source Code Transparency
+                Connect with the Creator
               </div>
               <p className="text-xs text-slate-700 leading-relaxed">
-                Our application code, calculation formulas, and client-side PDF/CSV exporters are
-                publicly inspectable in our official GitHub repository:
+                Follow product updates, discuss web engineering, or connect directly with Abdullah
+                Tunio on LinkedIn:
               </p>
               <a
-                href="https://github.com/Trend-House-webs/sellerskit"
+                href="https://www.linkedin.com/in/abdullah-tunio-dev"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-emerald-800 hover:text-emerald-950 underline pt-1"
               >
-                github.com/Trend-House-webs/sellerskit <ArrowRight className="w-3.5 h-3.5" />
+                linkedin.com/in/abdullah-tunio-dev <ArrowRight className="w-3.5 h-3.5" />
               </a>
             </div>
             <div className="p-4 bg-slate-50 border border-slate-200 rounded-lg space-y-1.5">
               <div className="text-xs font-bold text-slate-900">
-                Direct Engineering &amp; Support Contact
+                Direct Support Contact
               </div>
               <p className="text-xs text-slate-700 leading-relaxed">
-                Sellers, logistics managers, and auditors can reach our team directly for fee
-                schedule updates, bug reports, or tool requests:
+                Sellers, logistics managers, and auditors can reach out directly for fee schedule
+                updates, bug reports, or new tool requests:
               </p>
               <a
                 href="mailto:contact@sellerskit.online"
@@ -1112,12 +1113,12 @@ export function ContactPage() {
             Support, Formula Verification &amp; Seller Feedback
           </div>
           <h1 className="text-2xl sm:text-3xl font-bold text-slate-900">
-            Contact the SellersKit Team
+            Contact SellersKit
           </h1>
           <p className="text-sm text-slate-700 leading-relaxed">
             Have a question, marketplace fee schedule update, bug report, or new client-side seller
-            tool request? Reach us directly via our official support email, our public GitHub
-            repository, or the contact form below.
+            tool request? Reach out directly via our official contact email, connect with creator
+            Abdullah Tunio on LinkedIn, or use the contact form below.
           </p>
         </div>
 
@@ -1142,22 +1143,22 @@ export function ContactPage() {
               1–2 Business Days (24–48 hrs)
             </div>
             <p className="text-xs text-slate-600">
-              Reviewed Monday through Friday by the SellersKit maintenance team.
+              Reviewed Monday through Friday for all seller inquiries and tool feedback.
             </p>
           </div>
 
           <div className="p-4 bg-slate-50 border border-slate-200 rounded-xl space-y-1.5">
-            <div className="text-xs font-bold text-slate-900">Public GitHub Repository</div>
+            <div className="text-xs font-bold text-slate-900">Connect with the Creator</div>
             <a
-              href="https://github.com/Trend-House-webs/sellerskit"
+              href="https://www.linkedin.com/in/abdullah-tunio-dev"
               target="_blank"
               rel="noopener noreferrer"
               className="block font-mono text-xs font-semibold text-emerald-800 hover:text-emerald-950 underline break-all"
             >
-              github.com/Trend-House-webs/sellerskit
+              linkedin.com/in/abdullah-tunio-dev
             </a>
             <p className="text-xs text-slate-600">
-              Inspect client-side source code, open an issue, or review formula commits.
+              Connect with Abdullah Tunio (Web Designer &amp; Developer) on LinkedIn.
             </p>
           </div>
         </div>

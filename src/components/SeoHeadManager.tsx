@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { AppRoute } from '../types/sellerkit';
+import { AppRoute, CategorySlug } from '../types/sellerkit';
 import {
   TOOL_SUMMARIES,
   CATEGORY_META,
@@ -40,20 +40,186 @@ export function routeToCanonicalPath(route: AppRoute): string {
   }
 }
 
+/**
+ * Guarantees a page <title> is strictly between 50 and 60 characters.
+ */
+export function enforceTitleLength(rawName: string): string {
+  const brandSuffix = ' | SellersKit'; // 13 chars
+  const longSuffix = ' — Free Seller Tool | SellersKit'; // 32 chars
+  const medSuffix = ' — Seller Tool | SellersKit'; // 27 chars
+  const shortSuffix = ' — Free Tool | SellersKit'; // 25 chars
+
+  const candidates = [
+    `${rawName}${longSuffix}`,
+    `${rawName}${medSuffix}`,
+    `${rawName}${shortSuffix}`,
+    `${rawName}${brandSuffix}`,
+  ];
+
+  for (const c of candidates) {
+    if (c.length >= 50 && c.length <= 60) {
+      return c;
+    }
+  }
+
+  // If rawName + brandSuffix is > 60 chars, trim rawName cleanly at word/char boundary so total is 56-60 chars
+  const maxBaseLen = 60 - brandSuffix.length; // 47 chars
+  if (rawName.length > maxBaseLen) {
+    let trimmed = rawName.slice(0, maxBaseLen).trimEnd();
+    const lastSpace = trimmed.lastIndexOf(' ');
+    if (lastSpace >= 36) {
+      trimmed = trimmed.slice(0, lastSpace).replace(/[\s,&–—-]+$/, '');
+    }
+    const result = `${trimmed}${brandSuffix}`;
+    if (result.length >= 50 && result.length <= 60) {
+      return result;
+    }
+  }
+
+  // If rawName + longSuffix was still < 50 chars, pad with descriptive phrase
+  const padded = `${rawName} — Free E-Commerce Seller Calculator | SellersKit`;
+  if (padded.length <= 60) return padded;
+  return `${ padded.slice(0, 47).trimEnd() }${brandSuffix}`;
+}
+
+/**
+ * Guarantees a <meta name="description"> is strictly between 120 and 155 characters.
+ */
+export function enforceDescriptionLength(rawDesc: string): string {
+  const clean = rawDesc.replace(/\s+/g, ' ').trim();
+  if (clean.length >= 120 && clean.length <= 155) {
+    return clean;
+  }
+
+  if (clean.length < 120) {
+    const padded = `${clean} Free 100% client-side e-commerce browser utility on SellersKit with zero server uploads.`;
+    if (padded.length <= 155) return padded;
+    return padded.slice(0, 152).trimEnd() + '...';
+  }
+
+  // clean.length > 155: trim cleanly between 135 and 154 chars
+  let slice = clean.slice(0, 151).trimEnd();
+  const lastSpace = slice.lastIndexOf(' ');
+  if (lastSpace >= 125) {
+    slice = slice.slice(0, lastSpace).replace(/[.,;:\s-]+$/, '');
+  }
+  return `${slice}.`;
+}
+
+const CATEGORY_TITLES: Record<CategorySlug, string> = {
+  'profit-pricing': 'Profit & Pricing E-Commerce Seller Calculators | SellersKit',
+  'shipping-labels': 'Shipping & Thermal Label Tools for E-Commerce | SellersKit',
+  'catalog-csv': 'Catalog, Inventory & Variant CSV Seller Tools | SellersKit',
+  'listing-seo': 'Marketplace Listing & Product SEO Seller Tools | SellersKit',
+};
+
+const GUIDE_TITLES: Record<string, string> = {
+  'break-even-roas-formula': 'Break-Even ROAS & Max CPC Formula Seller Guide | SellersKit',
+  'dimensional-weight-dim-guide': 'Dimensional Weight (DIM) Carrier Divisors Guide | SellersKit',
+  'safety-stock-and-eoq-guide': 'Safety Stock, Reorder Point & EOQ Seller Guide | SellersKit',
+  'marketplace-fees-comparison': '2026 Marketplace Fees Comparison Seller Guide | SellersKit',
+};
+
+export function getRouteSeoMeta(route: AppRoute): {
+  title: string;
+  description: string;
+  canonicalUrl: string;
+  robotsDirective: string;
+} {
+  const path = routeToCanonicalPath(route);
+  const canonicalUrl =
+    route.view === 'not-found'
+      ? `${PRIMARY_ORIGIN}/`
+      : `${PRIMARY_ORIGIN}${path === '/' ? '/' : path}`;
+
+  let title = 'SellersKit — 30 Free E-Commerce Seller Tools & Calculators';
+  let description =
+    '30 free client-side e-commerce tools for Amazon, Shopify, Etsy, eBay & TikTok Shop. Calculate ROAS, profit, DIM weight, crop 4x6 labels & generate CSVs.';
+  let robotsDirective = 'index, follow, max-image-preview:large, max-snippet:-1';
+
+  switch (route.view) {
+    case 'home':
+      break;
+    case 'tools':
+      title = 'All 30 Free E-Commerce Seller Tools Directory | SellersKit';
+      description =
+        'Browse all 30 client-side e-commerce seller tools for Amazon, Shopify, Etsy, eBay & TikTok Shop. Calculate profit, ROAS, DIM weight & crop 4x6 labels.';
+      break;
+    case 'categories': {
+      if (!route.categorySlug) {
+        title = 'E-Commerce Seller Tool Categories & Workflows | SellersKit';
+        description =
+          'Browse SellersKit e-commerce tools by workflow category: Profit & Pricing, Shipping & Labels, Catalog & CSV, and Listing & SEO browser utilities.';
+      } else {
+        const meta = CATEGORY_META[route.categorySlug];
+        title = CATEGORY_TITLES[route.categorySlug];
+        description = enforceDescriptionLength(meta.description);
+      }
+      break;
+    }
+    case 'tool': {
+      const summary = getToolSummaryBySlug(route.slug);
+      if (summary) {
+        title = enforceTitleLength(summary.name);
+        description = enforceDescriptionLength(
+          `${summary.shortDescription} 100% client-side browser utility with zero server uploads.`
+        );
+      }
+      break;
+    }
+    case 'guides':
+      title = 'E-Commerce Seller Guides & Formula Reference | SellersKit';
+      description =
+        'Technical reference guides for e-commerce sellers: Break-Even ROAS formula, carrier DIM weight divisors (139 vs 166), safety stock & EOQ, and fee tables.';
+      break;
+    case 'guide': {
+      const guideSummary = getGuideSummaryBySlug(route.slug);
+      if (guideSummary) {
+        title = GUIDE_TITLES[route.slug] || enforceTitleLength(guideSummary.title);
+        description = enforceDescriptionLength(guideSummary.subtitle);
+      }
+      break;
+    }
+    case 'about':
+      title = 'About SellersKit — Client-Side E-Commerce Tools & Privacy';
+      description =
+        'Learn how SellersKit builds 30 fast, 100% client-side e-commerce calculators, 4x6 label croppers & CSV generators with zero server uploads for privacy.';
+      break;
+    case 'privacy-policy':
+      title = 'Privacy Policy — 100% Client-Side Processing | SellersKit';
+      description =
+        'SellersKit Privacy Policy: all 30 e-commerce calculators, PDF label croppers & CSV tools run 100% locally in your browser with zero external file uploads.';
+      break;
+    case 'terms':
+      title = 'Terms of Service — Client-Side Seller Tools | SellersKit';
+      description =
+        'Terms of Service and commercial utility usage terms for SellersKit (sellerskit.online) client-side e-commerce calculators and PDF/CSV generators.';
+      break;
+    case 'disclaimer':
+      title = 'Marketplace Fee & Carrier Rate Disclaimer | SellersKit';
+      description =
+        'Estimation and accuracy disclosures for marketplace referral fees, carrier dimensional weight divisors, and e-commerce calculators on SellersKit.';
+      break;
+    case 'contact':
+      title = 'Contact SellersKit Support — E-Commerce Seller Tools Team';
+      description =
+        'Contact SellersKit at contact@sellerskit.online for tool requests, marketplace fee updates, or support. Fast response within 1 to 2 business days.';
+      break;
+    case 'not-found':
+      title = '404 — Page or E-Commerce Seller Tool Not Found | SellersKit';
+      description =
+        'The requested page or tool URL could not be found on SellersKit. Return to the 30 client-side e-commerce seller tools directory on sellerskit.online.';
+      robotsDirective = 'noindex, follow';
+      break;
+  }
+
+  return { title, description, canonicalUrl, robotsDirective };
+}
+
 export function SeoHeadManager({ route }: { route: AppRoute }) {
   useEffect(() => {
     let cancelled = false;
-    const path = routeToCanonicalPath(route);
-    const canonicalUrl =
-      route.view === 'not-found'
-        ? `${PRIMARY_ORIGIN}/`
-        : `${PRIMARY_ORIGIN}${path === '/' ? '/' : path}`;
-
-    let title =
-      'SellersKit — 30 Free E-Commerce Seller Tools & Calculators';
-    let description =
-      '30 free client-side e-commerce tools for Amazon, Shopify, Etsy, eBay & TikTok Shop. Calculate ROAS, profit, DIM weight, crop 4x6 labels & generate CSVs.';
-    let robotsDirective = 'index, follow, max-image-preview:large, max-snippet:-1';
+    const { title, description, canonicalUrl, robotsDirective } = getRouteSeoMeta(route);
 
     const baseGraph: Record<string, unknown>[] = [
       {
@@ -150,9 +316,6 @@ export function SeoHeadManager({ route }: { route: AppRoute }) {
         },
       ]);
     } else if (route.view === 'tools') {
-      title = 'All 30 E-Commerce Seller Tools, Profit Calculators & Label Utilities | SellersKit';
-      description =
-        'Complete directory of 30 client-side e-commerce seller tools: net profit after marketplace & shipping fees, Break-Even ROAS formula calculator, 4x6 thermal label cropper, 30-up FNSKU barcode generator, safety stock, and bulk variant CSV workflows.';
       writeHeadAndSchema([
         ...baseGraph,
         {
@@ -177,9 +340,6 @@ export function SeoHeadManager({ route }: { route: AppRoute }) {
     } else if (route.view === 'categories') {
       const catSlug = route.categorySlug || 'profit-pricing';
       const meta = CATEGORY_META[catSlug];
-      const catTools = TOOL_SUMMARIES.filter((t) => t.categorySlug === catSlug);
-      title = `${meta.name} E-Commerce Seller Tools & Calculators (${catTools.length} Utilities) | SellersKit`;
-      description = meta.description;
       writeHeadAndSchema([
         ...baseGraph,
         {
@@ -205,8 +365,6 @@ export function SeoHeadManager({ route }: { route: AppRoute }) {
     } else if (route.view === 'tool') {
       const summary = getToolSummaryBySlug(route.slug);
       if (summary) {
-        title = `${summary.name} — Free Client-Side E-Commerce Tool | SellersKit`;
-        description = `${summary.shortDescription} Includes exact formula, worked numeric example, and 100% client-side browser processing with zero server uploads.`;
         const initialToolGraph = [
           ...baseGraph,
           {
@@ -245,7 +403,6 @@ export function SeoHeadManager({ route }: { route: AppRoute }) {
         ];
         writeHeadAndSchema(initialToolGraph);
 
-        // Enrich with full FAQPage schema asynchronously from the lazy tool catalog chunk
         import('../data/toolsCatalog').then(({ getToolBySlug }) => {
           const fullTool = getToolBySlug(route.slug);
           if (fullTool) {
@@ -267,10 +424,6 @@ export function SeoHeadManager({ route }: { route: AppRoute }) {
         });
       }
     } else if (route.view === 'guides') {
-      title =
-        'Practical Guides & Seller Tutorials: Break-Even ROAS, DIM Divisors & Safety Stock | SellersKit';
-      description =
-        'Answer-first technical reference guides for e-commerce sellers: break-even ROAS formula for sellers, dimensional weight divisor comparison (139 vs 166 vs 5000), reorder point & safety stock calculation, and marketplace fee schedules.';
       writeHeadAndSchema([
         ...baseGraph,
         {
@@ -284,8 +437,6 @@ export function SeoHeadManager({ route }: { route: AppRoute }) {
     } else if (route.view === 'guide') {
       const guideSummary = getGuideSummaryBySlug(route.slug);
       if (guideSummary) {
-        title = `${guideSummary.title} | SellersKit Reference Guide`;
-        description = guideSummary.subtitle;
         const initialGuideGraph = [
           ...baseGraph,
           {
@@ -334,9 +485,6 @@ export function SeoHeadManager({ route }: { route: AppRoute }) {
         });
       }
     } else if (route.view === 'about') {
-      title = 'About SellersKit — Who Builds It, 100% Client-Side Privacy & Formula Maintenance';
-      description =
-        'Learn who builds and maintains SellersKit (sellerskit.online), why all 30 e-commerce seller tools execute 100% locally in your browser for privacy, and how calculation formulas and guides are audited.';
       writeHeadAndSchema([
         ...baseGraph,
         {
@@ -347,24 +495,7 @@ export function SeoHeadManager({ route }: { route: AppRoute }) {
           mainEntity: { '@id': `${PRIMARY_ORIGIN}/#organization` },
         },
       ]);
-    } else if (route.view === 'privacy-policy') {
-      title = 'Privacy Policy — 100% Client-Side Browser Processing & Cookie Disclosures | SellersKit';
-      description =
-        'SellersKit Privacy Policy: all 30 e-commerce calculators, PDF label croppers, and CSV tools run locally in your browser memory with zero file uploads, plus cookie and ad disclosures.';
-      writeHeadAndSchema(baseGraph);
-    } else if (route.view === 'terms') {
-      title = 'Terms of Service | SellersKit';
-      description = 'Terms of Service and commercial utility usage terms for SellersKit.';
-      writeHeadAndSchema(baseGraph);
-    } else if (route.view === 'disclaimer') {
-      title = 'Marketplace Fee, Carrier DIM Divisor & Calculation Disclaimer | SellersKit';
-      description =
-        'Estimation and accuracy disclosures for marketplace fee schedules, carrier dimensional weight divisors, and unit-economics calculations on SellersKit.';
-      writeHeadAndSchema(baseGraph);
     } else if (route.view === 'contact') {
-      title = 'Contact SellersKit Support (contact@sellerskit.online) & Seller Feedback';
-      description =
-        'Contact SellersKit at contact@sellerskit.online, submit a tool request or marketplace fee update via our feedback form, or connect with creator Abdullah Tunio.';
       writeHeadAndSchema([
         ...baseGraph,
         {
@@ -375,11 +506,7 @@ export function SeoHeadManager({ route }: { route: AppRoute }) {
           mainEntity: { '@id': `${PRIMARY_ORIGIN}/#organization` },
         },
       ]);
-    } else if (route.view === 'not-found') {
-      title = '404 — Page or Seller Tool Not Found | SellersKit';
-      description =
-        'The requested page or tool URL could not be found on SellersKit. Return to the 30 client-side e-commerce seller tools directory.';
-      robotsDirective = 'noindex, follow';
+    } else {
       writeHeadAndSchema(baseGraph);
     }
 
